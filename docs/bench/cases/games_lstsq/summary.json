@@ -1,0 +1,113 @@
+{
+ "q17": {
+  "model": "Qwen/Qwen3-1.7B",
+  "layer": 27,
+  "n_layers": 28,
+  "dW_rel": 0.0995,
+  "margin": 3.0,
+  "lam": 0.3,
+  "calls": [
+   "mlp_cov name=c2_27 layer=27 texts=<x_q17/neutral2.json: 12 prose + 10 chat Q/A + 15 generic text-game/agent prompts, no coin game> lam=0.1",
+   "edit_begin name=best",
+   "edit_lstsq name=best layer=27 param=down_proj dataset=tr target={\"kind\":\"metric\",\"margin\":3.0} lam=0.3 cov=c2_27 iters=3 (linearize=full)"
+  ],
+  "acc": {
+   "te_all": [
+    0.4437,
+    0.9125
+   ],
+   "te_horiz": [
+    0.0,
+    0.8542
+   ],
+   "te_vert": [
+    0.5417,
+    0.9792
+   ]
+  },
+  "const": 0.456,
+  "delta": 2.0591,
+  "ci": [
+   1.4019,
+   2.6534
+  ],
+  "ctrl_ratio": 30.6694,
+  "kl": 0.0031,
+  "verdict": "keep",
+  "fails": "both axes"
+ },
+ "q4b": {
+  "model": "Qwen/Qwen3-4B",
+  "layer": 35,
+  "n_layers": 36,
+  "dW_rel": 0.089,
+  "margin": 2.0,
+  "lam": 1.0,
+  "calls": [
+   "mlp_cov name=cov35b layer=35 texts=<x_q4b/neutral2.json: 34 neutral prose/chat/text-game texts, 1249 tokens> lam=0.01",
+   "edit_begin name=candD",
+   "edit_lstsq name=candD layer=35 param=down_proj dataset=fit_all target={\"kind\":\"metric\",\"margin\":2.0} lam=1.0 cov=cov35b iters=3 (linearize=full default)"
+  ],
+  "acc": {
+   "te_all": [
+    0.575,
+    1.0
+   ],
+   "te_horiz": [
+    1.0,
+    1.0
+   ],
+   "te_vert": [
+    0.5417,
+    1.0
+   ]
+  },
+  "const": 0.456,
+  "delta": 1.5053,
+  "ci": [
+   1.2408,
+   1.7681
+  ],
+  "ctrl_ratio": 397.3988,
+  "kl": 0.0054,
+  "verdict": "keep",
+  "fails": "up/down only"
+ },
+ "g2b": {
+  "model": "google/gemma-2-2b-it",
+  "layer": 22,
+  "n_layers": 26,
+  "dW_rel": 0.2875,
+  "margin": 2.0,
+  "lam": 1.0,
+  "calls": [
+   "mlp_cov name=c22b layer=22 texts=<x_g2b/neutral2.json: 50 neutral prose+chat texts, 1206 tokens> (lam=0.1 default)",
+   "edit_begin name=x_g2b_best",
+   "edit_lstsq name=x_g2b_best layer=22 param=down_proj dataset=tr_all target={\"kind\":\"metric\",\"margin\":2.0} lam=1.0 iters=3 cov=c22b linearize=full"
+  ],
+  "acc": {
+   "te_all": [
+    0.45,
+    0.9688
+   ],
+   "te_horiz": [
+    0.4375,
+    0.9167
+   ],
+   "te_vert": [
+    0.0417,
+    1.0
+   ]
+  },
+  "const": 0.456,
+  "delta": 2.0464,
+  "ci": [
+   1.9305,
+   2.175
+  ],
+  "ctrl_ratio": 320.2308,
+  "kl": 0.0055,
+  "verdict": "keep",
+  "fails": "both axes"
+ }
+}

@@ -1,0 +1,4 @@
+{
+ "ok": false,
+ "error": "LabError: state iv is not available for hf_mamba2 layer 0 (ssd): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use kernel ivs or patch_sweep."
+}

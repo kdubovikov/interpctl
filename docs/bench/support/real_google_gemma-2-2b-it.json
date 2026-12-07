@@ -1,0 +1,506 @@
+{
+ "model": "google/gemma-2-2b-it",
+ "family": "hf_softmax",
+ "kinds": [
+  "softmax"
+ ],
+ "device": "cuda",
+ "dtype": "float32",
+ "ops": {
+  "ablate_sweep": {
+   "op": "ablate_sweep",
+   "status": "ran",
+   "secs": 0.18
+  },
+  "atp": {
+   "op": "atp",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |metric change| = 0.00e+00 (max |recovery| 0.00e+00; patch where src == dst)",
+   "secs": 0.61
+  },
+  "attn": {
+   "op": "attn",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "attention mass over all positions - 1 (fp16 weights): 1.68e-04",
+   "secs": 0.12
+  },
+  "attrib": {
+   "op": "attrib",
+   "status": "ran",
+   "secs": 0.16
+  },
+  "cand_logprobs": {
+   "op": "cand_logprobs",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "claim_register": {
+   "op": "claim_register",
+   "status": "ran",
+   "secs": 0.05
+  },
+  "claim_test": {
+   "op": "claim_test",
+   "status": "ran",
+   "secs": 0.2
+  },
+  "claims": {
+   "op": "claims",
+   "status": "ran",
+   "secs": 0.06
+  },
+  "compare": {
+   "op": "compare",
+   "status": "ran",
+   "secs": 0.12
+  },
+  "composition": {
+   "op": "composition",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "folded W_Q/W_K/W_V/W_O vs the model's q/k/v/o paths (up to per-position RMS scalars): rel dev 1.1e-06",
+   "secs": 82.36
+  },
+  "controls": {
+   "op": "controls",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "{\"patch\": true}",
+   "secs": 0.84
+  },
+  "conv_sweep": {
+   "op": "conv_sweep",
+   "status": "refused",
+   "error": "conv_tap is not available for hf_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use kernel ivs.",
+   "secs": 0.09
+  },
+  "ctx_add": {
+   "op": "ctx_add",
+   "status": "ran",
+   "secs": 0.05
+  },
+  "ctx_positions": {
+   "op": "ctx_positions",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "moves=[] vs plain context: 0.00e+00",
+   "secs": 0.26
+  },
+  "ctx_positions_show": {
+   "op": "ctx_positions_show",
+   "status": "ran",
+   "secs": 0.05
+  },
+  "ctx_show": {
+   "op": "ctx_show",
+   "status": "ran",
+   "secs": 0.05
+  },
+  "das": {
+   "op": "das",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "training path vs engine forward (no interchange / full patch / das subspace): max |d metric| 3.8e-06",
+   "secs": 1.07
+  },
+  "dataset_acts": {
+   "op": "dataset_acts",
+   "status": "ran",
+   "secs": 0.05
+  },
+  "dataset_add": {
+   "op": "dataset_add",
+   "status": "ran",
+   "secs": 0.05
+  },
+  "dataset_drop": {
+   "op": "dataset_drop",
+   "status": "ran",
+   "secs": 0.05
+  },
+  "dataset_eval": {
+   "op": "dataset_eval",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "|dataset mean (one item) - run metric| = 0.00e+00",
+   "secs": 0.16
+  },
+  "dataset_from_contexts": {
+   "op": "dataset_from_contexts",
+   "status": "ran",
+   "secs": 0.05
+  },
+  "dataset_show": {
+   "op": "dataset_show",
+   "status": "ran",
+   "secs": 0.05
+  },
+  "diff_run": {
+   "op": "diff_run",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max per-layer rel change for a zero-diff fine-tune = 0.00e+00",
+   "secs": 13.74
+  },
+  "dir_cos": {
+   "op": "dir_cos",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "cos(d, d) - 1 = 1.19e-07",
+   "secs": 0.05
+  },
+  "dir_diffmeans": {
+   "op": "dir_diffmeans",
+   "status": "ran",
+   "secs": 1.89
+  },
+  "dir_jlens": {
+   "op": "dir_jlens",
+   "status": "ran",
+   "secs": 1.41
+  },
+  "dir_lda": {
+   "op": "dir_lda",
+   "status": "ran",
+   "secs": 0.19
+  },
+  "dir_optimize": {
+   "op": "dir_optimize",
+   "status": "ran",
+   "secs": 1.21
+  },
+  "dir_project": {
+   "op": "dir_project",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "proj(p) - proj(q) - ||diffmeans(p, q)|| = 0.00e+00",
+   "secs": 1.82
+  },
+  "dir_save": {
+   "op": "dir_save",
+   "status": "ran",
+   "secs": 0.05
+  },
+  "dir_show": {
+   "op": "dir_show",
+   "status": "ran",
+   "secs": 0.45
+  },
+  "dir_tokens": {
+   "op": "dir_tokens",
+   "status": "ran",
+   "secs": 0.05
+  },
+  "dir_vocab": {
+   "op": "dir_vocab",
+   "status": "ran",
+   "secs": 1.88
+  },
+  "dla": {
+   "op": "dla",
+   "status": "refused",
+   "error": "dla assumes head/MLP outputs add straight into the residual; this model normalises them first (Gemma-2 post-attention / post-feedforward norms), so per-head DLA is not additive. Use ablate_sweep or head_sweep instead",
+   "secs": 0.05
+  },
+  "edit_apply": {
+   "op": "edit_apply",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.15
+  },
+  "edit_begin": {
+   "op": "edit_begin",
+   "status": "ran",
+   "secs": 0.05
+  },
+  "edit_check_inert": {
+   "op": "edit_check_inert",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "zero-delta session: inert=True, max |d logp| = 0.0",
+   "secs": 0.56
+  },
+  "edit_eval": {
+   "op": "edit_eval",
+   "status": "ran",
+   "secs": 0.18
+  },
+  "edit_export": {
+   "op": "edit_export",
+   "status": "ran",
+   "secs": 0.48
+  },
+  "edit_export_lora": {
+   "op": "edit_export_lora",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "verify reproduced=True",
+   "secs": 0.53
+  },
+  "edit_from_model": {
+   "op": "edit_from_model",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 11.82
+  },
+  "edit_head_dir": {
+   "op": "edit_head_dir",
+   "status": "refused",
+   "error": "space='resid' takes W_O z as the head's write into the residual stream; this model normalises the attention output first (Gemma-2 post-attention norm), so it is not. Use space='z' (pre-o_proj output)",
+   "secs": 0.05
+  },
+  "edit_import": {
+   "op": "edit_import",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "reproduced=True; max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.25
+  },
+  "edit_ivs": {
+   "op": "edit_ivs",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "delta ivs of a zero-delta edit: |intervened - clean| = 0.00e+00",
+   "secs": 0.21
+  },
+  "edit_keep": {
+   "op": "edit_keep",
+   "status": "ran",
+   "secs": 0.1
+  },
+  "edit_lstsq": {
+   "op": "edit_lstsq",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.24
+  },
+  "edit_rollback": {
+   "op": "edit_rollback",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "bit_exact_base=True; max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.14
+  },
+  "edit_status": {
+   "op": "edit_status",
+   "status": "ran",
+   "secs": 0.1
+  },
+  "eraser_fit": {
+   "op": "eraser_fit",
+   "status": "ran",
+   "secs": 0.45
+  },
+  "generate": {
+   "op": "generate",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "generate text == run(generate=3): ' is the apple' vs ' is the apple'",
+   "secs": 0.34
+  },
+  "head_ov": {
+   "op": "head_ov",
+   "status": "ran",
+   "secs": 2.2
+  },
+  "head_part_patch": {
+   "op": "head_part_patch",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |metric change| of every part patched where src == dst = 8.49e-05",
+   "secs": 0.36
+  },
+  "head_qk": {
+   "op": "head_qk",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "logits vs the model's layer-0 logit on [src, .., dst] rows: rel err 6.8e-07",
+   "secs": 0.26
+  },
+  "head_sources": {
+   "op": "head_sources",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "sum A - 1 = -1.8e-07; head output recon rel err 3.7e-07; contrib 3.8e-07; weights vs the model's attention 1.8e-07",
+   "secs": 0.13
+  },
+  "head_stats": {
+   "op": "head_stats",
+   "status": "refused",
+   "error": "head_stats is not available for hf_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use head_sweep / patch_sweep / dla.",
+   "secs": 0.05
+  },
+  "head_sweep": {
+   "op": "head_sweep",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |metric change| = 1.14e-05 (max |recovery| 1.44e-05; patch where src == dst)",
+   "secs": 0.23
+  },
+  "info": {
+   "op": "info",
+   "status": "ran",
+   "secs": 0.05
+  },
+  "journal": {
+   "op": "journal",
+   "status": "ran",
+   "secs": 0.05
+  },
+  "kernel_sweep": {
+   "op": "kernel_sweep",
+   "status": "refused",
+   "error": "kernel_sweep is not available for hf_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use head_sweep / patch_sweep.",
+   "secs": 0.05
+  },
+  "lens": {
+   "op": "lens",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "last-layer lens logit diff vs run metric: 2.22e-04",
+   "secs": 0.16
+  },
+  "lens_fit": {
+   "op": "lens_fit",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "tuned lens at identity init (steps=0) vs logit lens: 0.00e+00",
+   "secs": 0.97
+  },
+  "metric_add": {
+   "op": "metric_add",
+   "status": "ran",
+   "secs": 0.07
+  },
+  "metric_show": {
+   "op": "metric_show",
+   "status": "ran",
+   "secs": 0.06
+  },
+  "mlp_cov": {
+   "op": "mlp_cov",
+   "status": "ran",
+   "secs": 9.07
+  },
+  "mlp_key": {
+   "op": "mlp_key",
+   "status": "ran",
+   "secs": 0.06
+  },
+  "neuron": {
+   "op": "neuron",
+   "status": "ran",
+   "secs": 4.64
+  },
+  "note": {
+   "op": "note",
+   "status": "ran",
+   "secs": 0.06
+  },
+  "patch_sweep": {
+   "op": "patch_sweep",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "prefix patch max |metric change| = 9.54e-07; full layer-0 patch: |m - m_src| = 4.77e-06 (rec 1.000006)",
+   "secs": 0.19
+  },
+  "path_patch": {
+   "op": "path_patch",
+   "status": "refused",
+   "error": "path patching assumes sender outputs add straight into the residual; this model normalises them first (Gemma-2 sandwich norms), so path effects are not additive (measured on Gemma-2-2B: all receivers 0.53 vs the plain head patch 0.26). Use head_sweep / ablate_sweep",
+   "secs": 0.06
+  },
+  "path_sweep": {
+   "op": "path_sweep",
+   "status": "refused",
+   "error": "path patching assumes sender outputs add straight into the residual; this model normalises them first (Gemma-2 sandwich norms), so path effects are not additive (measured on Gemma-2-2B: all receivers 0.53 vs the plain head patch 0.26). Use head_sweep / ablate_sweep",
+   "secs": 0.06
+  },
+  "precision": {
+   "op": "precision",
+   "status": "ran",
+   "secs": 0.06
+  },
+  "probe_train": {
+   "op": "probe_train",
+   "status": "ran",
+   "secs": 0.81
+  },
+  "qk_attrib": {
+   "op": "qk_attrib",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "score recon rel err 0.0e+00; softmax(recomputed) vs eager 0.0e+00; vs model logits (pre-softcap): sum of components rel err 1.2e-06, mass 3.6e-07 (0 masked keys)",
+   "secs": 0.61
+  },
+  "run": {
+   "op": "run",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "|metric with prefix self-patch - clean| = 2.86e-06",
+   "secs": 0.13
+  },
+  "state_attn": {
+   "op": "state_attn",
+   "status": "refused",
+   "error": "state_attn is not available for hf_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use attn / head_sources (softmax) or head_sweep.",
+   "secs": 0.06
+  },
+  "state_sweep": {
+   "op": "state_sweep",
+   "status": "refused",
+   "error": "state iv is not available for hf_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use kernel ivs or patch_sweep.",
+   "secs": 0.09
+  },
+  "trace": {
+   "op": "trace",
+   "status": "ran",
+   "secs": 0.06
+  },
+  "unembed_dir": {
+   "op": "unembed_dir",
+   "status": "ran",
+   "secs": 3.39
+  },
+  "verbalize": {
+   "op": "verbalize",
+   "status": "ran",
+   "secs": 0.28
+  },
+  "weights_edit": {
+   "op": "weights_edit",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.12
+  },
+  "weights_reset": {
+   "op": "weights_reset",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.11
+  },
+  "write_gain": {
+   "op": "write_gain",
+   "status": "ran",
+   "secs": 0.41
+  },
+  "write_strength": {
+   "op": "write_strength",
+   "status": "refused",
+   "error": "write_strength is not available for hf_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use state_attn (Mamba2: beta = Delta).",
+   "secs": 0.06
+  }
+ },
+ "job": "378360",
+ "secs": 176.1,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "torch": "2.15.0+cu132",
+ "when": "2026-11-27T11:43:03"
+}

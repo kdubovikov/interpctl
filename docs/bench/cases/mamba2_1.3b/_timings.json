@@ -1,0 +1,12 @@
+{
+ "ctx_red": 0.32,
+ "ctx_blue": 0.27,
+ "tokens_red": 0.29,
+ "run_red": 1.78,
+ "run_blue": 0.88,
+ "controls": 36.35,
+ "patch_sweep": 523.06,
+ "state_attn_all": 0.55,
+ "state_sweep": 0.67,
+ "info": 0.26
+}

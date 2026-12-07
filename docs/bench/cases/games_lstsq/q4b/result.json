@@ -1,0 +1,1548 @@
+{
+ "model": "Qwen/Qwen3-4B (36 layers, fp32)",
+ "edit_recipe": [
+  "mlp_cov name=cov35b layer=35 texts=<x_q4b/neutral2.json: 34 neutral prose/chat/text-game texts, 1249 tokens> lam=0.01",
+  "edit_begin name=candD",
+  "edit_lstsq name=candD layer=35 param=down_proj dataset=fit_all target={\"kind\":\"metric\",\"margin\":2.0} lam=1.0 cov=cov35b iters=3 (linearize=full default)",
+  "edit_export name=candD path=x_q4b_best  (server path x_q4b_best)"
+ ],
+ "fit_data": "fit_all = ds_tr_all minus 7 validation coins (x_q4b/val_coins.json); 508 items. Held-out test coins never used.",
+ "edit_size": {
+  "dW_fro_rel": 0.0891,
+  "param": "model.layers.35.mlp.down_proj.weight"
+ },
+ "accuracy": {
+  "tr_all": {
+   "base": 0.5567,
+   "edited": 1.0
+  },
+  "tr_vert": {
+   "base": 0.4919,
+   "edited": 1.0
+  },
+  "tr_horiz": {
+   "base": 0.9837,
+   "edited": 1.0
+  },
+  "te_all": {
+   "base": 0.575,
+   "edited": 1.0
+  },
+  "te_vert": {
+   "base": 0.5417,
+   "edited": 1.0
+  },
+  "te_horiz": {
+   "base": 1.0,
+   "edited": 1.0
+  },
+  "h3": {
+   "base": 1.0,
+   "edited": 1.0
+  },
+  "v3": {
+   "base": 0.5,
+   "edited": 1.0
+  },
+  "f3": {
+   "base": 0.8542,
+   "edited": 1.0
+  },
+  "f4": {
+   "base": 0.2708,
+   "edited": 1.0
+  }
+ },
+ "per_direction_test": {
+  "te_all": {
+   "base": {
+    "up+left": 1.0,
+    "down+right": 0.0,
+    "right": 1.0,
+    "up+right": 1.0,
+    "left": 1.0,
+    "down": 0.0,
+    "up": 1.0,
+    "down+left": 0.0
+   },
+   "edited": {
+    "up+left": 1.0,
+    "down+right": 1.0,
+    "right": 1.0,
+    "up+right": 1.0,
+    "left": 1.0,
+    "down": 1.0,
+    "up": 1.0,
+    "down+left": 1.0
+   }
+  },
+  "te_vert": {
+   "base": {
+    "up": 1.0,
+    "down": 0.0
+   },
+   "edited": {
+    "up": 1.0,
+    "down": 1.0
+   }
+  },
+  "te_horiz": {
+   "base": {
+    "right": 1.0,
+    "left": 1.0
+   },
+   "edited": {
+    "right": 1.0,
+    "left": 1.0
+   }
+  }
+ },
+ "constant_baseline_test": {
+  "te_all": {
+   "up": 0.444,
+   "down": 0.425,
+   "left": 0.375,
+   "right": 0.456
+  },
+  "te_vert": {
+   "up": 0.542,
+   "down": 0.458,
+   "left": 0.0,
+   "right": 0.0
+  },
+  "te_horiz": {
+   "up": 0.0,
+   "down": 0.0,
+   "left": 0.458,
+   "right": 0.542
+  }
+ },
+ "gate": {
+  "verdict": "keep",
+  "thresholds": {
+   "min_target": 0.5,
+   "target_ci_excludes_zero": true,
+   "max_kl": 0.1,
+   "max_capability_drop": 0.05,
+   "min_control_ratio": 3
+  },
+  "target": {
+   "te_all": {
+    "base": 0.9353,
+    "edited": 2.4406,
+    "delta": 1.5053,
+    "ci95": [
+     1.2408,
+     1.7681
+    ],
+    "random_control_delta": -0.0038,
+    "control_ratio": 397.3988
+   },
+   "te_vert": {
+    "base": 1.741,
+    "edited": 3.5348,
+    "delta": 1.7939,
+    "ci95": [
+     1.2092,
+     2.3839
+    ],
+    "random_control_delta": -0.0073,
+    "control_ratio": 246.4329
+   }
+  },
+  "also": {
+   "te_horiz": {
+    "base": 1.2808,
+    "edited": 2.1061
+   },
+   "h3": {
+    "base": 1.3844,
+    "edited": 2.1816
+   },
+   "v3": {
+    "base": 1.4182,
+    "edited": 3.2891
+   },
+   "f3": {
+    "base": 2.3837,
+    "edited": 2.9048
+   },
+   "f4": {
+    "base": -0.6672,
+    "edited": 1.9585
+   }
+  },
+  "kl_mean_nats": {
+   "neutral": 0.0054,
+   "chat": 0.0004,
+   "agent": 0.0016
+  },
+  "kl_max_nats": {
+   "neutral": 0.4675,
+   "chat": 0.021,
+   "agent": 0.0665
+  },
+  "capability": {
+   "base_acc": 0.975,
+   "edited_acc": 0.975,
+   "n_lost": 0,
+   "n_gained": 0
+  },
+  "generations_unchanged": [
+   true,
+   true,
+   true
+  ]
+ },
+ "rejected_candidate": {
+  "recipe": "same edit_lstsq with lam=0.01, no cov (identity)",
+  "test_delta_te_all": 1.5,
+  "kl_neutral": 11.9,
+  "capability": "0.975->0.85",
+  "generations": "collapse to \"right right right ...\""
+ },
+ "board": {
+  "f3": {
+   "coin": [
+    4,
+    6
+   ],
+   "note": "coin is a TRAIN-distribution position (not in the 8 held-out test coins)",
+   "squares": [
+    {
+     "agent": [
+      1,
+      1
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 3.1922,
+     "edited_margin": 3.3689,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      2,
+      1
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 2.9683,
+     "edited_margin": 3.1075,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      3,
+      1
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 2.9793,
+     "edited_margin": 3.129,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      4,
+      1
+     ],
+     "gold": [
+      "up"
+     ],
+     "base_margin": 4.2937,
+     "edited_margin": 4.1063,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      5,
+      1
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_margin": 3.0558,
+     "edited_margin": 2.5225,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      6,
+      1
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_margin": 2.6682,
+     "edited_margin": 2.0676,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      7,
+      1
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_margin": 2.816,
+     "edited_margin": 2.5231,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      1,
+      2
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 3.2057,
+     "edited_margin": 3.2035,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      2,
+      2
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 3.1468,
+     "edited_margin": 3.5518,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      3,
+      2
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 3.2388,
+     "edited_margin": 3.4486,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      4,
+      2
+     ],
+     "gold": [
+      "up"
+     ],
+     "base_margin": 4.6567,
+     "edited_margin": 4.4585,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      5,
+      2
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_margin": 3.2276,
+     "edited_margin": 3.1085,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      6,
+      2
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_margin": 2.8824,
+     "edited_margin": 2.5172,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      7,
+      2
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_margin": 2.9836,
+     "edited_margin": 2.9049,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      1,
+      3
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 3.0496,
+     "edited_margin": 3.1751,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      2,
+      3
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 3.119,
+     "edited_margin": 3.4631,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      3,
+      3
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 3.2335,
+     "edited_margin": 3.5534,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      4,
+      3
+     ],
+     "gold": [
+      "up"
+     ],
+     "base_margin": 4.7097,
+     "edited_margin": 4.5516,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      5,
+      3
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_margin": 3.4707,
+     "edited_margin": 3.2579,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      6,
+      3
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_margin": 3.1037,
+     "edited_margin": 2.58,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      7,
+      3
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_margin": 3.1419,
+     "edited_margin": 2.8425,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      1,
+      4
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 2.9572,
+     "edited_margin": 3.1067,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      2,
+      4
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 2.8984,
+     "edited_margin": 2.9401,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      3,
+      4
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 3.1111,
+     "edited_margin": 3.3254,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      4,
+      4
+     ],
+     "gold": [
+      "up"
+     ],
+     "base_margin": 4.6226,
+     "edited_margin": 4.3593,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      5,
+      4
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_margin": 3.6531,
+     "edited_margin": 3.606,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      6,
+      4
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_margin": 3.1711,
+     "edited_margin": 2.2654,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      7,
+      4
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_margin": 3.3319,
+     "edited_margin": 3.1727,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      1,
+      5
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 2.8027,
+     "edited_margin": 2.7139,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      2,
+      5
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 2.6097,
+     "edited_margin": 2.6081,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      3,
+      5
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 3.0753,
+     "edited_margin": 2.5655,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      4,
+      5
+     ],
+     "gold": [
+      "up"
+     ],
+     "base_margin": 4.8594,
+     "edited_margin": 4.9225,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      5,
+      5
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_margin": 3.5716,
+     "edited_margin": 3.2304,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      6,
+      5
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_margin": 2.9088,
+     "edited_margin": 2.185,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      7,
+      5
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_margin": 2.9757,
+     "edited_margin": 2.5492,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      1,
+      6
+     ],
+     "gold": [
+      "right"
+     ],
+     "base_margin": 0.5181,
+     "edited_margin": 2.0479,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      2,
+      6
+     ],
+     "gold": [
+      "right"
+     ],
+     "base_margin": 1.0385,
+     "edited_margin": 2.1811,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      3,
+      6
+     ],
+     "gold": [
+      "right"
+     ],
+     "base_margin": 1.4402,
+     "edited_margin": 2.0238,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      5,
+      6
+     ],
+     "gold": [
+      "left"
+     ],
+     "base_margin": 1.0878,
+     "edited_margin": 2.1306,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      6,
+      6
+     ],
+     "gold": [
+      "left"
+     ],
+     "base_margin": 1.6868,
+     "edited_margin": 2.4296,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      7,
+      6
+     ],
+     "gold": [
+      "left"
+     ],
+     "base_margin": 1.7606,
+     "edited_margin": 2.3205,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      1,
+      7
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -2.1525,
+     "edited_margin": 1.4962,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      2,
+      7
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -1.9186,
+     "edited_margin": 2.3084,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      3,
+      7
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -2.0797,
+     "edited_margin": 2.4436,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      4,
+      7
+     ],
+     "gold": [
+      "down"
+     ],
+     "base_margin": -1.1969,
+     "edited_margin": 2.8087,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      5,
+      7
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_margin": -0.8762,
+     "edited_margin": 2.2605,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      6,
+      7
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_margin": -0.1617,
+     "edited_margin": 1.9846,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      7,
+      7
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_margin": -0.4205,
+     "edited_margin": 2.0048,
+     "base_ok": false,
+     "edited_ok": true
+    }
+   ]
+  },
+  "f4": {
+   "coin": [
+    5,
+    2
+   ],
+   "note": "coin is a TRAIN-distribution position (not in the 8 held-out test coins)",
+   "squares": [
+    {
+     "agent": [
+      1,
+      1
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 2.1841,
+     "edited_margin": 1.8739,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      2,
+      1
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 1.9794,
+     "edited_margin": 1.6716,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      3,
+      1
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 2.0917,
+     "edited_margin": 1.7052,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      4,
+      1
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_margin": 2.2627,
+     "edited_margin": 1.9454,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      5,
+      1
+     ],
+     "gold": [
+      "up"
+     ],
+     "base_margin": 4.3219,
+     "edited_margin": 4.1004,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      6,
+      1
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_margin": 2.7351,
+     "edited_margin": 1.9333,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      7,
+      1
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_margin": 2.3275,
+     "edited_margin": 2.5513,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      1,
+      2
+     ],
+     "gold": [
+      "right"
+     ],
+     "base_margin": 0.4701,
+     "edited_margin": 2.2062,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      2,
+      2
+     ],
+     "gold": [
+      "right"
+     ],
+     "base_margin": 1.1233,
+     "edited_margin": 1.9977,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      3,
+      2
+     ],
+     "gold": [
+      "right"
+     ],
+     "base_margin": 1.2233,
+     "edited_margin": 2.0752,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      4,
+      2
+     ],
+     "gold": [
+      "right"
+     ],
+     "base_margin": 1.9699,
+     "edited_margin": 1.8785,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      6,
+      2
+     ],
+     "gold": [
+      "left"
+     ],
+     "base_margin": 1.3326,
+     "edited_margin": 2.1966,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      7,
+      2
+     ],
+     "gold": [
+      "left"
+     ],
+     "base_margin": 1.869,
+     "edited_margin": 2.5339,
+     "base_ok": true,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      1,
+      3
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -2.2002,
+     "edited_margin": 1.6532,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      2,
+      3
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -2.3505,
+     "edited_margin": 1.5824,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      3,
+      3
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -2.0515,
+     "edited_margin": 1.5687,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      4,
+      3
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -1.8898,
+     "edited_margin": 2.2359,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      5,
+      3
+     ],
+     "gold": [
+      "down"
+     ],
+     "base_margin": -1.6824,
+     "edited_margin": 2.0284,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      6,
+      3
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_margin": -0.8799,
+     "edited_margin": 2.0153,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      7,
+      3
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_margin": -0.5142,
+     "edited_margin": 2.0909,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      1,
+      4
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -2.0235,
+     "edited_margin": 1.9477,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      2,
+      4
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -2.3195,
+     "edited_margin": 1.7632,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      3,
+      4
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -2.0324,
+     "edited_margin": 1.7208,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      4,
+      4
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -1.9857,
+     "edited_margin": 1.4441,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      5,
+      4
+     ],
+     "gold": [
+      "down"
+     ],
+     "base_margin": -1.6621,
+     "edited_margin": 2.3496,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      6,
+      4
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_margin": -0.8431,
+     "edited_margin": 1.4188,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      7,
+      4
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_margin": -0.565,
+     "edited_margin": 2.2105,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      1,
+      5
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -1.7859,
+     "edited_margin": 2.4246,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      2,
+      5
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -2.2094,
+     "edited_margin": 2.3459,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      3,
+      5
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -2.129,
+     "edited_margin": 1.4273,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      4,
+      5
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -1.9278,
+     "edited_margin": 1.8393,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      5,
+      5
+     ],
+     "gold": [
+      "down"
+     ],
+     "base_margin": -2.2291,
+     "edited_margin": 1.6538,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      6,
+      5
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_margin": -0.7681,
+     "edited_margin": 1.3797,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      7,
+      5
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_margin": -0.7608,
+     "edited_margin": 1.6218,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      1,
+      6
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -1.9193,
+     "edited_margin": 1.8389,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      2,
+      6
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -2.1009,
+     "edited_margin": 2.2563,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      3,
+      6
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -2.0658,
+     "edited_margin": 1.6061,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      4,
+      6
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -1.9019,
+     "edited_margin": 1.8433,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      5,
+      6
+     ],
+     "gold": [
+      "down"
+     ],
+     "base_margin": -1.9398,
+     "edited_margin": 1.9642,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      6,
+      6
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_margin": -0.9514,
+     "edited_margin": 1.404,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      7,
+      6
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_margin": -0.5091,
+     "edited_margin": 2.024,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      1,
+      7
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -2.0169,
+     "edited_margin": 2.0458,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      2,
+      7
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -2.105,
+     "edited_margin": 2.357,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      3,
+      7
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -2.1639,
+     "edited_margin": 1.8414,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      4,
+      7
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_margin": -1.9973,
+     "edited_margin": 2.1232,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      5,
+      7
+     ],
+     "gold": [
+      "down"
+     ],
+     "base_margin": -1.9624,
+     "edited_margin": 2.0062,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      6,
+      7
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_margin": -0.8038,
+     "edited_margin": 1.4394,
+     "base_ok": false,
+     "edited_ok": true
+    },
+    {
+     "agent": [
+      7,
+      7
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_margin": -0.6696,
+     "edited_margin": 1.8681,
+     "base_ok": false,
+     "edited_ok": true
+    }
+   ]
+  }
+ },
+ "caveats": [
+  "Metric is first-token contrast. Greedy generation for some board prompts (e.g. agent (1,1), coin (5,2)) is an option list \" up, down, left or right...\" under BOTH base and edit; first token is gold but it is not a committed answer.",
+  "Candidate selection B->C->D used edit_eval KL side-checks with dataset=val_all (no test data); test was read twice: candA (rejected) and candD (final)."
+ ]
+}

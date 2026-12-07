@@ -1,0 +1,8 @@
+26 24 8.4763 22.9905 {"top": ["\u53f3\u4fa7", "\u53f3", "\u53f3\u8fb9", "\u6e29\u6696", " warmth", " warming", "\u6696", " warm", " warmed", "\u4ef7\u
+24 29 11.1301 19.6129 {"top": ["-r", "-R", "_r", " R", "*R", "R", ".R", "\uff32", "_R", "\tR", ".r", "\tr"], "bottom": ["LError", " \u043b", "_l", " L
+26 26 10.0684 12.329 {"top": ["\u53f3\u4fa7", "\u53f3", "\u53f3\u8fb9", "\u5357", " Right", "Right", "\u53f3\u624b", "_right", "[right", "\tright", "\
+24 31 8.1038 14.1797 {"top": ["-r", "\u745e", " radiator", "_r", " R", "_radius", " reef", " radius", "\u53f3\u8fb9", "*R", "_R", "_rc"], "bottom": ["
+30 11 10.6907 18.6612 {"top": ["\u6743\u5229", " rights", "rights", " right", "\u7684\u6743\u5229", " Right", " Rights", "-rights", "Rights", "\u6b0a\
+30 5 9.4694 19.7671 {"top": ["\u53f3\u4fa7", "\u53f3", "\u53f3\u8fb9", "<L", "\u8089", ".right", "[l", "(ld", "_right", "\u53f3\u624b", "[L", "\"L"], 
+33 16 9.843 18.5565 {"top": [" right", " Right", "right", "Right", "\u53f3", " RIGHT", "(right", "_right", "-right", "\tright", "RIGHT", ".right"], "b
+32 10 6.0597 10.5313 {"top": [" right", "\u53f3", "right", " Right", "R", "\tright", "Right", "\u53f3\u4fa7", "\u7b2c\u4e94", " R", " RIGHT", " fifth"

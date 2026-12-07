@@ -1,0 +1,334 @@
+{
+ "model": "mock-mamba2",
+ "family": "hf_mamba2",
+ "kinds": [
+  "ssd"
+ ],
+ "device": "cpu",
+ "dtype": "float32",
+ "family_col": "mamba2",
+ "ops": {
+  "ablate_sweep": {
+   "status": "ran"
+  },
+  "atp": {
+   "status": "ok",
+   "identity": "max |metric change| = 0.00e+00 (max |recovery| 0.00e+00; patch where src == dst)",
+   "identity_ok": true
+  },
+  "attn": {
+   "status": "ran"
+  },
+  "attrib": {
+   "status": "ran"
+  },
+  "cand_logprobs": {
+   "status": "ran"
+  },
+  "claim_register": {
+   "status": "ran"
+  },
+  "claim_test": {
+   "status": "ran"
+  },
+  "claims": {
+   "status": "ran"
+  },
+  "compare": {
+   "status": "ran"
+  },
+  "composition": {
+   "status": "refused",
+   "error": "composition is not available for hf_mamba2 models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use path_patch with MLP / logits receivers."
+  },
+  "controls": {
+   "status": "ok",
+   "identity": "{\"patch\": true}",
+   "identity_ok": true
+  },
+  "conv_sweep": {
+   "status": "refused",
+   "error": "conv_tap is not available for hf_mamba2 layer 0 (ssd): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use kernel ivs."
+  },
+  "ctx_add": {
+   "status": "ran"
+  },
+  "ctx_positions": {
+   "status": "refused",
+   "error": "ctx_positions is not available for hf_mamba2 models: there are no RoPE position ids to remap. Use ctx_add with the edited text."
+  },
+  "ctx_positions_show": {
+   "status": "refused",
+   "error": "ctx_positions_show is not available for hf_mamba2 models: there are no RoPE position ids to remap. Use ctx_add with the edited text."
+  },
+  "ctx_show": {
+   "status": "ran"
+  },
+  "das": {
+   "status": "refused",
+   "error": "das is not available for hf_mamba2 models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use probe_train / dir_diffmeans with patch_sweep (residual-level)."
+  },
+  "dataset_acts": {
+   "status": "ran"
+  },
+  "dataset_add": {
+   "status": "ran"
+  },
+  "dataset_drop": {
+   "status": "ran"
+  },
+  "dataset_eval": {
+   "status": "ok",
+   "identity": "|dataset mean (one item) - run metric| = 0.00e+00",
+   "identity_ok": true
+  },
+  "dataset_from_contexts": {
+   "status": "ran"
+  },
+  "dataset_show": {
+   "status": "ran"
+  },
+  "diff_run": {
+   "status": "ok",
+   "identity": "max per-layer rel change for a zero-diff fine-tune = 0.00e+00",
+   "identity_ok": true
+  },
+  "dir_cos": {
+   "status": "ok",
+   "identity": "cos(d, d) - 1 = -1.19e-07",
+   "identity_ok": true
+  },
+  "dir_diffmeans": {
+   "status": "ran"
+  },
+  "dir_jlens": {
+   "status": "ran"
+  },
+  "dir_lda": {
+   "status": "ran"
+  },
+  "dir_optimize": {
+   "status": "ran"
+  },
+  "dir_project": {
+   "status": "ok",
+   "identity": "proj(p) - proj(q) - ||diffmeans(p, q)|| = 0.00e+00",
+   "identity_ok": true
+  },
+  "dir_save": {
+   "status": "ran"
+  },
+  "dir_show": {
+   "status": "ran"
+  },
+  "dir_tokens": {
+   "status": "ran"
+  },
+  "dir_vocab": {
+   "status": "ran"
+  },
+  "dla": {
+   "status": "ok",
+   "identity": "|sum(contrib) + embed + const - actual| = 3.95e-07",
+   "identity_ok": true
+  },
+  "edit_apply": {
+   "status": "ok",
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "identity_ok": true
+  },
+  "edit_begin": {
+   "status": "ran"
+  },
+  "edit_check_inert": {
+   "status": "ok",
+   "identity": "zero-delta session: inert=True, max |d logp| = 0.0",
+   "identity_ok": true
+  },
+  "edit_eval": {
+   "status": "ran"
+  },
+  "edit_export": {
+   "status": "ran"
+  },
+  "edit_export_lora": {
+   "status": "refused",
+   "error": "edit_export_lora is not available for hf_mamba2 models: this export / edit-as-intervention path is written for HF softmax decoder layers. Use edit_export (full weights)."
+  },
+  "edit_from_model": {
+   "status": "ok",
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "identity_ok": true
+  },
+  "edit_head_dir": {
+   "status": "ok",
+   "identity": "pos_ctxs == neg_ctxs gives norm 0.00e+00",
+   "identity_ok": true
+  },
+  "edit_import": {
+   "status": "ok",
+   "identity": "reproduced=True; max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "identity_ok": true
+  },
+  "edit_ivs": {
+   "status": "refused",
+   "error": "edit_ivs is not available for hf_mamba2 models: this export / edit-as-intervention path is written for HF softmax decoder layers. Use the engine's own run / head_sweep."
+  },
+  "edit_keep": {
+   "status": "ran"
+  },
+  "edit_lstsq": {
+   "status": "ok",
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "identity_ok": true
+  },
+  "edit_rollback": {
+   "status": "ok",
+   "identity": "bit_exact_base=True; max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "identity_ok": true
+  },
+  "edit_status": {
+   "status": "ran"
+  },
+  "eraser_fit": {
+   "status": "ran"
+  },
+  "generate": {
+   "status": "refused",
+   "error": "generate is not available for hf_mamba2 models: its cache API is not past_key_values. Use run (metric and top tokens at the decision position)."
+  },
+  "head_ov": {
+   "status": "refused",
+   "error": "head_ov is not available for hf_mamba2 layer 0 (ssd): the layer is not softmax attention (no pattern, no per-head q/k/v scores). Use dla (per-head direct effect)."
+  },
+  "head_part_patch": {
+   "status": "refused",
+   "error": "head_part_patch is not available for hf_mamba2 models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use head_sweep (whole-head patch)."
+  },
+  "head_qk": {
+   "status": "refused",
+   "error": "head_qk is not available for hf_mamba2 models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use dla and head_sweep."
+  },
+  "head_sources": {
+   "status": "ok",
+   "identity": "recon rel err 1.5e-08; |dla sum - actual| 1.5e-08",
+   "identity_ok": true
+  },
+  "head_stats": {
+   "status": "ok",
+   "identity": "recon rel err 2.62e-08",
+   "identity_ok": true
+  },
+  "head_sweep": {
+   "status": "ok",
+   "identity": "max |metric change| = 0.00e+00 (max |recovery| 0.00e+00; patch where src == dst)",
+   "identity_ok": true
+  },
+  "info": {
+   "status": "ran"
+  },
+  "journal": {
+   "status": "ran"
+  },
+  "kernel_sweep": {
+   "status": "ok",
+   "identity": "max |metric change| = 0.00e+00 (max |recovery| 0.00e+00; patch where src == dst)",
+   "identity_ok": true
+  },
+  "lens": {
+   "status": "ok",
+   "identity": "last-layer lens logit diff vs run metric: 4.63e-04",
+   "identity_ok": true
+  },
+  "lens_fit": {
+   "status": "ok",
+   "identity": "tuned lens at identity init (steps=0) vs logit lens: 0.00e+00",
+   "identity_ok": true
+  },
+  "metric_add": {
+   "status": "ran"
+  },
+  "metric_show": {
+   "status": "ran"
+  },
+  "mlp_cov": {
+   "status": "refused",
+   "error": "mlp site is not available for hf_mamba2 layer 0 (ssd): the layer has no MLP. Use the attn or resid site."
+  },
+  "mlp_key": {
+   "status": "refused",
+   "error": "mlp site is not available for hf_mamba2 layer 0 (ssd): the layer has no MLP. Use the attn or resid site."
+  },
+  "neuron": {
+   "status": "refused",
+   "error": "mlp site is not available for hf_mamba2 layer 0 (ssd): the layer has no MLP. Use the attn or resid site."
+  },
+  "note": {
+   "status": "ran"
+  },
+  "patch_sweep": {
+   "status": "ok",
+   "identity": "prefix patch max |metric change| = 0.00e+00; full layer-0 patch: |m - m_src| = 0.00e+00 (rec 1.000000)",
+   "identity_ok": true
+  },
+  "path_patch": {
+   "status": "ok",
+   "identity": "max |metric change| = 0.00e+00 (max |recovery| 0.00e+00; patch where src == dst)",
+   "identity_ok": true
+  },
+  "path_sweep": {
+   "status": "ok",
+   "identity": "max |metric change| = 0.00e+00 (max |recovery| 0.00e+00; patch where src == dst)",
+   "identity_ok": true
+  },
+  "precision": {
+   "status": "ran"
+  },
+  "probe_train": {
+   "status": "ran"
+  },
+  "qk_attrib": {
+   "status": "refused",
+   "error": "qk_attrib is not available for hf_mamba2 models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use dla and head_sweep."
+  },
+  "run": {
+   "status": "ok",
+   "identity": "|metric with prefix self-patch - clean| = 0.00e+00",
+   "identity_ok": true
+  },
+  "state_attn": {
+   "status": "ran"
+  },
+  "state_sweep": {
+   "status": "refused",
+   "error": "state iv is not available for hf_mamba2 layer 0 (ssd): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use kernel ivs or patch_sweep."
+  },
+  "trace": {
+   "status": "ran"
+  },
+  "unembed_dir": {
+   "status": "ran"
+  },
+  "verbalize": {
+   "status": "refused",
+   "error": "generate is not available for hf_mamba2 models: its cache API is not past_key_values. Use run (metric and top tokens at the decision position)."
+  },
+  "weights_edit": {
+   "status": "ok",
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "identity_ok": true
+  },
+  "weights_reset": {
+   "status": "ok",
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "identity_ok": true
+  },
+  "write_gain": {
+   "status": "ran"
+  },
+  "write_strength": {
+   "status": "refused",
+   "error": "write_strength is not available for hf_mamba2 layer 0 (ssd): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use state_attn (Mamba2: beta = Delta)."
+  }
+ }
+}

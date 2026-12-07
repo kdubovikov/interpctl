@@ -1,0 +1,330 @@
+{
+ "model": "/var/folders/c3/z6v167_51_g8kn45n5dghzz40000gq/T/sup_olmo2__s932xc5/olmo2_ckpt",
+ "family": "hf_softmax",
+ "kinds": [
+  "softmax"
+ ],
+ "device": "cpu",
+ "dtype": "float32",
+ "family_col": "olmo2",
+ "ops": {
+  "ablate_sweep": {
+   "status": "ran"
+  },
+  "atp": {
+   "status": "ok",
+   "identity": "max |metric change| = 0.00e+00 (max |recovery| 0.00e+00; patch where src == dst)",
+   "identity_ok": true
+  },
+  "attn": {
+   "status": "ok",
+   "identity": "attention mass over all positions - 1 (fp16 weights): 9.92e-05",
+   "identity_ok": true
+  },
+  "attrib": {
+   "status": "ran"
+  },
+  "cand_logprobs": {
+   "status": "ran"
+  },
+  "claim_register": {
+   "status": "ran"
+  },
+  "claim_test": {
+   "status": "ran"
+  },
+  "claims": {
+   "status": "ran"
+  },
+  "compare": {
+   "status": "ran"
+  },
+  "composition": {
+   "status": "refused",
+   "error": "composition is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama and Gemma-2 decoder layers (support matrix: docs/support_matrix.md). Use path_patch with MLP / logits receivers."
+  },
+  "controls": {
+   "status": "ok",
+   "identity": "{\"patch\": true}",
+   "identity_ok": true
+  },
+  "conv_sweep": {
+   "status": "refused",
+   "error": "conv_tap is not available for hf_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use kernel ivs."
+  },
+  "ctx_add": {
+   "status": "ran"
+  },
+  "ctx_positions": {
+   "status": "ok",
+   "identity": "moves=[] vs plain context: 0.00e+00",
+   "identity_ok": true
+  },
+  "ctx_positions_show": {
+   "status": "ran"
+  },
+  "ctx_show": {
+   "status": "ran"
+  },
+  "das": {
+   "status": "refused",
+   "error": "das is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama and Gemma-2 decoder layers (support matrix: docs/support_matrix.md). Use probe_train / dir_diffmeans with patch_sweep (residual-level)."
+  },
+  "dataset_acts": {
+   "status": "ran"
+  },
+  "dataset_add": {
+   "status": "ran"
+  },
+  "dataset_drop": {
+   "status": "ran"
+  },
+  "dataset_eval": {
+   "status": "ok",
+   "identity": "|dataset mean (one item) - run metric| = 0.00e+00",
+   "identity_ok": true
+  },
+  "dataset_from_contexts": {
+   "status": "ran"
+  },
+  "dataset_show": {
+   "status": "ran"
+  },
+  "diff_run": {
+   "status": "ok",
+   "identity": "max per-layer rel change for a zero-diff fine-tune = 0.00e+00",
+   "identity_ok": true
+  },
+  "dir_cos": {
+   "status": "ok",
+   "identity": "cos(d, d) - 1 = 0.00e+00",
+   "identity_ok": true
+  },
+  "dir_diffmeans": {
+   "status": "ran"
+  },
+  "dir_jlens": {
+   "status": "ran"
+  },
+  "dir_lda": {
+   "status": "ran"
+  },
+  "dir_optimize": {
+   "status": "ran"
+  },
+  "dir_project": {
+   "status": "ok",
+   "identity": "proj(p) - proj(q) - ||diffmeans(p, q)|| = 7.45e-09",
+   "identity_ok": true
+  },
+  "dir_save": {
+   "status": "ran"
+  },
+  "dir_show": {
+   "status": "ran"
+  },
+  "dir_tokens": {
+   "status": "ran"
+  },
+  "dir_vocab": {
+   "status": "ran"
+  },
+  "dla": {
+   "status": "refused",
+   "error": "dla assumes head/MLP outputs add straight into the residual; this model normalises them first (Gemma-2 post-attention / post-feedforward norms), so per-head DLA is not additive. Use ablate_sweep or head_sweep instead"
+  },
+  "edit_apply": {
+   "status": "ok",
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "identity_ok": true
+  },
+  "edit_begin": {
+   "status": "ran"
+  },
+  "edit_check_inert": {
+   "status": "ok",
+   "identity": "zero-delta session: inert=True, max |d logp| = 0.0",
+   "identity_ok": true
+  },
+  "edit_eval": {
+   "status": "ran"
+  },
+  "edit_export": {
+   "status": "ran"
+  },
+  "edit_export_lora": {
+   "status": "ok",
+   "identity": "verify reproduced=True",
+   "identity_ok": true
+  },
+  "edit_from_model": {
+   "status": "ok",
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "identity_ok": true
+  },
+  "edit_head_dir": {
+   "status": "refused",
+   "error": "space='resid' takes W_O z as the head's write into the residual stream; this model normalises the attention output first (Gemma-2 post-attention norm), so it is not. Use space='z' (pre-o_proj output)"
+  },
+  "edit_import": {
+   "status": "ok",
+   "identity": "reproduced=True; max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "identity_ok": true
+  },
+  "edit_ivs": {
+   "status": "ok",
+   "identity": "delta ivs of a zero-delta edit: |intervened - clean| = 0.00e+00",
+   "identity_ok": true
+  },
+  "edit_keep": {
+   "status": "ran"
+  },
+  "edit_lstsq": {
+   "status": "ok",
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "identity_ok": true
+  },
+  "edit_rollback": {
+   "status": "ok",
+   "identity": "bit_exact_base=True; max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "identity_ok": true
+  },
+  "edit_status": {
+   "status": "ran"
+  },
+  "eraser_fit": {
+   "status": "ran"
+  },
+  "generate": {
+   "status": "ok",
+   "identity": "generate text == run(generate=3): ' Bans Bans unl' vs ' Bans Bans unl'",
+   "identity_ok": true
+  },
+  "head_ov": {
+   "status": "refused",
+   "error": "head_ov is not available for hf_softmax layer 0 (softmax): it has no norm in front of the attention (the norm sits after it), and this view reads the normed attention input. Use dla (per-head direct effect)."
+  },
+  "head_part_patch": {
+   "status": "ok",
+   "identity": "max |metric change| of every part patched where src == dst = 0.00e+00",
+   "identity_ok": true
+  },
+  "head_qk": {
+   "status": "refused",
+   "error": "head_qk is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama and Gemma-2 decoder layers (support matrix: docs/support_matrix.md). Use dla and head_sweep."
+  },
+  "head_sources": {
+   "status": "refused",
+   "error": "head_sources is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama and Gemma-2 decoder layers (support matrix: docs/support_matrix.md). Use dla and head_sweep (per-head output)."
+  },
+  "head_stats": {
+   "status": "refused",
+   "error": "head_stats is not available for hf_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use head_sweep / patch_sweep / dla."
+  },
+  "head_sweep": {
+   "status": "ok",
+   "identity": "max |metric change| = 0.00e+00 (max |recovery| 0.00e+00; patch where src == dst)",
+   "identity_ok": true
+  },
+  "info": {
+   "status": "ran"
+  },
+  "journal": {
+   "status": "ran"
+  },
+  "kernel_sweep": {
+   "status": "refused",
+   "error": "kernel_sweep is not available for hf_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use head_sweep / patch_sweep."
+  },
+  "lens": {
+   "status": "ok",
+   "identity": "last-layer lens logit diff vs run metric: 1.31e-05",
+   "identity_ok": true
+  },
+  "lens_fit": {
+   "status": "ok",
+   "identity": "tuned lens at identity init (steps=0) vs logit lens: 0.00e+00",
+   "identity_ok": true
+  },
+  "metric_add": {
+   "status": "ran"
+  },
+  "metric_show": {
+   "status": "ran"
+  },
+  "mlp_cov": {
+   "status": "ran"
+  },
+  "mlp_key": {
+   "status": "ran"
+  },
+  "neuron": {
+   "status": "ran"
+  },
+  "note": {
+   "status": "ran"
+  },
+  "patch_sweep": {
+   "status": "ok",
+   "identity": "prefix patch max |metric change| = 0.00e+00; full layer-0 patch: |m - m_src| = 0.00e+00 (rec 1.000000)",
+   "identity_ok": true
+  },
+  "path_patch": {
+   "status": "refused",
+   "error": "path patching assumes sender outputs add straight into the residual; this model normalises them first (Gemma-2 sandwich norms), so path effects are not additive (measured on Gemma-2-2B: all receivers 0.53 vs the plain head patch 0.26). Use head_sweep / ablate_sweep"
+  },
+  "path_sweep": {
+   "status": "refused",
+   "error": "path patching assumes sender outputs add straight into the residual; this model normalises them first (Gemma-2 sandwich norms), so path effects are not additive (measured on Gemma-2-2B: all receivers 0.53 vs the plain head patch 0.26). Use head_sweep / ablate_sweep"
+  },
+  "precision": {
+   "status": "ran"
+  },
+  "probe_train": {
+   "status": "ran"
+  },
+  "qk_attrib": {
+   "status": "refused",
+   "error": "qk_attrib is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama and Gemma-2 decoder layers (support matrix: docs/support_matrix.md). Use dla and head_sweep."
+  },
+  "run": {
+   "status": "ok",
+   "identity": "|metric with prefix self-patch - clean| = 0.00e+00",
+   "identity_ok": true
+  },
+  "state_attn": {
+   "status": "refused",
+   "error": "state_attn is not available for hf_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use attn / head_sources (softmax) or head_sweep."
+  },
+  "state_sweep": {
+   "status": "refused",
+   "error": "state iv is not available for hf_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use kernel ivs or patch_sweep."
+  },
+  "trace": {
+   "status": "ran"
+  },
+  "unembed_dir": {
+   "status": "ran"
+  },
+  "verbalize": {
+   "status": "ran"
+  },
+  "weights_edit": {
+   "status": "ok",
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "identity_ok": true
+  },
+  "weights_reset": {
+   "status": "ok",
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "identity_ok": true
+  },
+  "write_gain": {
+   "status": "ran"
+  },
+  "write_strength": {
+   "status": "refused",
+   "error": "write_strength is not available for hf_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use state_attn (Mamba2: beta = Delta)."
+  }
+ }
+}

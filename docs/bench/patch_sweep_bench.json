@@ -1,0 +1,48 @@
+{
+ "machine": {
+  "platform": "macOS 15 (arm64)",
+  "processor": "Apple M4 Pro (12 cores), 24 GB",
+  "torch": "2.15.0",
+  "threads": 8
+ },
+ "model": {
+  "layers": 8,
+  "d": 512,
+  "heads": 8,
+  "head_dim": 64,
+  "tokens": 128,
+  "vocab": 151669,
+  "dtype": "float32",
+  "weights": "random (seed 0)"
+ },
+ "sweep": "64 heads, one at a time, last position",
+ "repeats": 3,
+ "timings_s": {
+  "interpctl_head_sweep_prefix_reuse": {
+   "min": 0.3335,
+   "median": 0.3369,
+   "max_abs_diff_vs_first": 0.0
+  },
+  "interpctl_head_sweep_no_reuse": {
+   "min": 0.8331,
+   "median": 0.8501,
+   "max_abs_diff_vs_first": 2.86102294921875e-06
+  },
+  "hooks_batched16_full_forward": {
+   "min": 0.6559,
+   "median": 0.6573,
+   "max_abs_diff_vs_first": 2.86102294921875e-06
+  },
+  "hooks_unbatched_full_forward": {
+   "min": 1.8212,
+   "median": 1.8279,
+   "max_abs_diff_vs_first": 2.86102294921875e-06
+  },
+  "nnsight_one_trace_per_head": {
+   "min": 0.9886,
+   "median": 0.9938,
+   "max_abs_diff_vs_first": 1.9073486328125e-06,
+   "nnsight": "0.8.3"
+  }
+ }
+}

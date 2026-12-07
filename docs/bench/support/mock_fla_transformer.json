@@ -1,0 +1,5 @@
+{
+ "family_col": "fla_transformer",
+ "model": "mock-fla-transformer",
+ "unavailable": "fla is not installed (laptop); the fla mocks also need CUDA"
+}

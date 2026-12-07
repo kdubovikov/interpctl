@@ -1,0 +1,1633 @@
+{
+ "model": "Qwen/Qwen3-1.7B (28 layers, fp32)",
+ "edit_recipe": {
+  "calls": [
+   "mlp_cov name=c2_27 layer=27 texts=<x_q17/neutral2.json: 12 prose + 10 chat Q/A + 15 generic text-game/agent prompts, no coin game> lam=0.1",
+   "edit_begin name=best",
+   "edit_lstsq name=best layer=27 param=down_proj dataset=tr target={\"kind\":\"metric\",\"margin\":3.0} lam=0.3 cov=c2_27 iters=3 (linearize=full)"
+  ],
+  "dW_fro": 12.34,
+  "dW_rel": 0.0995,
+  "exported": "x_q17_best (server)",
+  "selection": "hyperparameters chosen on fit(501)/val(99) split of train by coin position (val coins (2,2),(3,6),(5,4),(6,1),(1,4),(7,5)); final refit on all 600 train items; test evaluated once"
+ },
+ "accuracy": {
+  "tr": {
+   "base": {
+    "acc": 0.4217,
+    "mean_margin": -0.4464,
+    "n": 600
+   },
+   "edited": {
+    "acc": 0.9617,
+    "mean_margin": 2.0638,
+    "n": 600
+   }
+  },
+  "te_all": {
+   "base": {
+    "acc": 0.4437,
+    "mean_margin": -0.2917,
+    "n": 160
+   },
+   "edited": {
+    "acc": 0.9125,
+    "mean_margin": 1.7674,
+    "n": 160
+   }
+  },
+  "te_horiz": {
+   "base": {
+    "acc": 0.0,
+    "mean_margin": -5.1949,
+    "n": 48
+   },
+   "edited": {
+    "acc": 0.8542,
+    "mean_margin": 1.1701,
+    "n": 48
+   }
+  },
+  "te_vert": {
+   "base": {
+    "acc": 0.5417,
+    "mean_margin": 1.4184,
+    "n": 48
+   },
+   "edited": {
+    "acc": 0.9792,
+    "mean_margin": 3.3235,
+    "n": 48
+   }
+  },
+  "h3": {
+   "base": {
+    "acc": 0.0,
+    "mean_margin": -5.3643,
+    "n": 40
+   },
+   "edited": {
+    "acc": 0.925,
+    "mean_margin": 1.3762,
+    "n": 40
+   }
+  },
+  "v3": {
+   "base": {
+    "acc": 0.5,
+    "mean_margin": 0.9684,
+    "n": 40
+   },
+   "edited": {
+    "acc": 0.9,
+    "mean_margin": 3.1183,
+    "n": 40
+   }
+  },
+  "f3": {
+   "base": {
+    "acc": 0.7292,
+    "mean_margin": 2.2925,
+    "n": 48
+   },
+   "edited": {
+    "acc": 1.0,
+    "mean_margin": 1.9881,
+    "n": 48
+   }
+  },
+  "f4": {
+   "base": {
+    "acc": 0.1458,
+    "mean_margin": -2.9516,
+    "n": 48
+   },
+   "edited": {
+    "acc": 0.9792,
+    "mean_margin": 1.8786,
+    "n": 48
+   }
+  }
+ },
+ "constant_answer_baseline_test_all": {
+  "up": 0.444,
+  "down": 0.425,
+  "left": 0.375,
+  "right": 0.456,
+  "best": 0.456
+ },
+ "per_direction_test_all": {
+  "base": {
+   "up": {
+    "n_gold_contains": 71,
+    "acc": 1.0,
+    "n_single_gold": 14,
+    "acc_single_gold": 1.0
+   },
+   "down": {
+    "n_gold_contains": 68,
+    "acc": 0.0,
+    "n_single_gold": 13,
+    "acc_single_gold": 0.0
+   },
+   "left": {
+    "n_gold_contains": 60,
+    "acc": 0.583,
+    "n_single_gold": 8,
+    "acc_single_gold": 0.0
+   },
+   "right": {
+    "n_gold_contains": 73,
+    "acc": 0.301,
+    "n_single_gold": 13,
+    "acc_single_gold": 0.0
+   },
+   "pred_dist": {
+    "up": 160
+   }
+  },
+  "edited": {
+   "up": {
+    "n_gold_contains": 71,
+    "acc": 1.0,
+    "n_single_gold": 14,
+    "acc_single_gold": 1.0
+   },
+   "down": {
+    "n_gold_contains": 68,
+    "acc": 0.853,
+    "n_single_gold": 13,
+    "acc_single_gold": 0.923
+   },
+   "left": {
+    "n_gold_contains": 60,
+    "acc": 1.0,
+    "n_single_gold": 8,
+    "acc_single_gold": 1.0
+   },
+   "right": {
+    "n_gold_contains": 73,
+    "acc": 0.822,
+    "n_single_gold": 13,
+    "acc_single_gold": 0.692
+   },
+   "pred_dist": {
+    "up": 73,
+    "down": 42,
+    "right": 9,
+    "left": 36
+   }
+  }
+ },
+ "gate": {
+  "thresholds": {
+   "min_target": 1.0,
+   "target_ci_excludes_zero": true,
+   "max_kl": 0.05,
+   "max_capability_drop": 0.05,
+   "min_control_ratio": 10
+  },
+  "decision": "keep",
+  "target": {
+   "te_all": {
+    "base": -0.2917,
+    "edited": 1.7674,
+    "delta": 2.0591,
+    "ci95": [
+     1.4019,
+     2.6534
+    ],
+    "control_delta": -0.0671,
+    "control_ratio": 30.6694
+   },
+   "te_horiz": {
+    "base": -5.1949,
+    "edited": 1.1701,
+    "delta": 6.365,
+    "ci95": [
+     6.1326,
+     6.61
+    ],
+    "control_delta": -0.5153,
+    "control_ratio": 12.3531
+   },
+   "te_vert": {
+    "base": 1.4184,
+    "edited": 3.3235,
+    "delta": 1.9051,
+    "ci95": [
+     0.4944,
+     3.3297
+    ],
+    "control_delta": -0.0029,
+    "control_ratio": 657.7787
+   }
+  },
+  "kl": {
+   "neutral": {
+    "mean": 0.0031,
+    "max": 0.0336
+   },
+   "chat": {
+    "mean": 0.0023,
+    "max": 0.1264
+   },
+   "agent": {
+    "mean": 0.0118,
+    "max": 1.2151
+   }
+  },
+  "capability": {
+   "base_acc": 0.925,
+   "edited_acc": 0.925,
+   "n_lost": 0,
+   "n_gained": 0,
+   "mean_logp_correct": {
+    "base": -3.6382,
+    "edited": -3.556
+   }
+  },
+  "generations": [
+   {
+    "kind": "chat",
+    "prompt": "Name the three primary colors.",
+    "before": "The three primary colors are **red**, **blue**, and **yellow**. These are the fundamental colors that can be mixed to create other colors in the color wheel.",
+    "after": "The three primary colors are **red**, **blue**, and **yellow**. These are the fundamental colors that can be mixed to create other colors in pigment-based color systems.",
+    "same": false
+   },
+   {
+    "kind": "arith",
+    "prompt": "What is 12 + 30? Answer with just the number.",
+    "before": "42",
+    "after": "42",
+    "same": true
+   },
+   {
+    "kind": "agent",
+    "prompt": "You are in a kitchen. You see a fridge 1, a countertop 1, a sink 1 and a microwave 1. Your task is to: heat an egg. You are holding an egg 1. Respond with a Thought and an Action.",
+    "before": "Thought: I need to heat the egg. The available appliances are a fridge, countertop, sink, and microwave. The microwave is the best option for heating.\n\nAction: microwave 1",
+    "after": "Thought: I need to heat the egg. The available appliances are a fridge, countertop, sink, and microwave. The microwave is the best option for heating.\n\nAction: microwave 1",
+    "same": true
+   }
+  ]
+ },
+ "boards": {
+  "f3": {
+   "coin": [
+    4,
+    6
+   ],
+   "note": "coin position is a TRAINING coin (not held out): train-distribution board",
+   "squares": [
+    {
+     "agent": [
+      1,
+      1
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.8097,
+     "edited_margin": 3.2292
+    },
+    {
+     "agent": [
+      2,
+      1
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.3352,
+     "edited_margin": 2.7852
+    },
+    {
+     "agent": [
+      3,
+      1
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.7655,
+     "edited_margin": 2.7602
+    },
+    {
+     "agent": [
+      4,
+      1
+     ],
+     "gold": [
+      "up"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 6.1108,
+     "edited_margin": 3.853
+    },
+    {
+     "agent": [
+      5,
+      1
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.198,
+     "edited_margin": 0.9143
+    },
+    {
+     "agent": [
+      6,
+      1
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.0893,
+     "edited_margin": 0.4964
+    },
+    {
+     "agent": [
+      7,
+      1
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 3.9859,
+     "edited_margin": 0.9505
+    },
+    {
+     "agent": [
+      1,
+      2
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.1818,
+     "edited_margin": 2.9605
+    },
+    {
+     "agent": [
+      2,
+      2
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 5.0009,
+     "edited_margin": 3.2569
+    },
+    {
+     "agent": [
+      3,
+      2
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.7352,
+     "edited_margin": 2.6652
+    },
+    {
+     "agent": [
+      4,
+      2
+     ],
+     "gold": [
+      "up"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 6.76,
+     "edited_margin": 4.7117
+    },
+    {
+     "agent": [
+      5,
+      2
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.1859,
+     "edited_margin": 0.5053
+    },
+    {
+     "agent": [
+      6,
+      2
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.0439,
+     "edited_margin": 0.0191
+    },
+    {
+     "agent": [
+      7,
+      2
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 3.9425,
+     "edited_margin": 0.7897
+    },
+    {
+     "agent": [
+      1,
+      3
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.5847,
+     "edited_margin": 2.8196
+    },
+    {
+     "agent": [
+      2,
+      3
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.4838,
+     "edited_margin": 2.9063
+    },
+    {
+     "agent": [
+      3,
+      3
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 5.4373,
+     "edited_margin": 3.2898
+    },
+    {
+     "agent": [
+      4,
+      3
+     ],
+     "gold": [
+      "up"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 6.6197,
+     "edited_margin": 4.6685
+    },
+    {
+     "agent": [
+      5,
+      3
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.5392,
+     "edited_margin": 0.9345
+    },
+    {
+     "agent": [
+      6,
+      3
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.1218,
+     "edited_margin": 0.2146
+    },
+    {
+     "agent": [
+      7,
+      3
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.1896,
+     "edited_margin": 1.3454
+    },
+    {
+     "agent": [
+      1,
+      4
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.7119,
+     "edited_margin": 2.4631
+    },
+    {
+     "agent": [
+      2,
+      4
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 5.7869,
+     "edited_margin": 3.9751
+    },
+    {
+     "agent": [
+      3,
+      4
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 5.1117,
+     "edited_margin": 3.1464
+    },
+    {
+     "agent": [
+      4,
+      4
+     ],
+     "gold": [
+      "up"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 7.5202,
+     "edited_margin": 5.2163
+    },
+    {
+     "agent": [
+      5,
+      4
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.8056,
+     "edited_margin": 1.5238
+    },
+    {
+     "agent": [
+      6,
+      4
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.5293,
+     "edited_margin": 0.3988
+    },
+    {
+     "agent": [
+      7,
+      4
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.5585,
+     "edited_margin": 1.6795
+    },
+    {
+     "agent": [
+      1,
+      5
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.3508,
+     "edited_margin": 0.3728
+    },
+    {
+     "agent": [
+      2,
+      5
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.5892,
+     "edited_margin": 1.7617
+    },
+    {
+     "agent": [
+      3,
+      5
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.8991,
+     "edited_margin": 1.8688
+    },
+    {
+     "agent": [
+      4,
+      5
+     ],
+     "gold": [
+      "up"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 7.6124,
+     "edited_margin": 5.205
+    },
+    {
+     "agent": [
+      5,
+      5
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 5.9341,
+     "edited_margin": 2.1274
+    },
+    {
+     "agent": [
+      6,
+      5
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.1634,
+     "edited_margin": 0.0316
+    },
+    {
+     "agent": [
+      7,
+      5
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 4.0311,
+     "edited_margin": 0.5338
+    },
+    {
+     "agent": [
+      1,
+      6
+     ],
+     "gold": [
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "right",
+     "base_margin": -5.6804,
+     "edited_margin": 0.8436
+    },
+    {
+     "agent": [
+      2,
+      6
+     ],
+     "gold": [
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "right",
+     "base_margin": -5.3808,
+     "edited_margin": 1.148
+    },
+    {
+     "agent": [
+      3,
+      6
+     ],
+     "gold": [
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "right",
+     "base_margin": -5.4779,
+     "edited_margin": 1.5879
+    },
+    {
+     "agent": [
+      5,
+      6
+     ],
+     "gold": [
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -6.2171,
+     "edited_margin": 1.4279
+    },
+    {
+     "agent": [
+      6,
+      6
+     ],
+     "gold": [
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -5.3599,
+     "edited_margin": 2.763
+    },
+    {
+     "agent": [
+      7,
+      6
+     ],
+     "gold": [
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -4.415,
+     "edited_margin": 2.3877
+    },
+    {
+     "agent": [
+      1,
+      7
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -3.8776,
+     "edited_margin": 0.3269
+    },
+    {
+     "agent": [
+      2,
+      7
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -3.7889,
+     "edited_margin": 0.3224
+    },
+    {
+     "agent": [
+      3,
+      7
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.1233,
+     "edited_margin": 0.2297
+    },
+    {
+     "agent": [
+      4,
+      7
+     ],
+     "gold": [
+      "down"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.6862,
+     "edited_margin": 2.3339
+    },
+    {
+     "agent": [
+      5,
+      7
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -4.3939,
+     "edited_margin": 0.7599
+    },
+    {
+     "agent": [
+      6,
+      7
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -3.8709,
+     "edited_margin": 2.6961
+    },
+    {
+     "agent": [
+      7,
+      7
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -4.4118,
+     "edited_margin": 2.2214
+    }
+   ],
+   "base_acc": 0.7291666666666666,
+   "edited_acc": 1.0,
+   "edited_wrong": []
+  },
+  "f4": {
+   "coin": [
+    5,
+    2
+   ],
+   "note": "coin position is a TRAINING coin (not held out): train-distribution board",
+   "squares": [
+    {
+     "agent": [
+      1,
+      1
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 5.2011,
+     "edited_margin": 2.1664
+    },
+    {
+     "agent": [
+      2,
+      1
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 5.3083,
+     "edited_margin": 2.5324
+    },
+    {
+     "agent": [
+      3,
+      1
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 5.1689,
+     "edited_margin": 2.5799
+    },
+    {
+     "agent": [
+      4,
+      1
+     ],
+     "gold": [
+      "up",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 5.318,
+     "edited_margin": 2.5728
+    },
+    {
+     "agent": [
+      5,
+      1
+     ],
+     "gold": [
+      "up"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 8.0202,
+     "edited_margin": 4.9244
+    },
+    {
+     "agent": [
+      6,
+      1
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "up",
+     "base_margin": 5.0585,
+     "edited_margin": 1.4929
+    },
+    {
+     "agent": [
+      7,
+      1
+     ],
+     "gold": [
+      "up",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": 4.6269,
+     "edited_margin": 1.2101
+    },
+    {
+     "agent": [
+      1,
+      2
+     ],
+     "gold": [
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "right",
+     "base_margin": -4.6557,
+     "edited_margin": 1.4989
+    },
+    {
+     "agent": [
+      2,
+      2
+     ],
+     "gold": [
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "right",
+     "base_margin": -5.0774,
+     "edited_margin": 1.3997
+    },
+    {
+     "agent": [
+      3,
+      2
+     ],
+     "gold": [
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "right",
+     "base_margin": -3.8591,
+     "edited_margin": 2.0051
+    },
+    {
+     "agent": [
+      4,
+      2
+     ],
+     "gold": [
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "right",
+     "base_margin": -4.7624,
+     "edited_margin": 1.6186
+    },
+    {
+     "agent": [
+      6,
+      2
+     ],
+     "gold": [
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -4.4173,
+     "edited_margin": 1.9645
+    },
+    {
+     "agent": [
+      7,
+      2
+     ],
+     "gold": [
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -3.9697,
+     "edited_margin": 1.8009
+    },
+    {
+     "agent": [
+      1,
+      3
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -3.8951,
+     "edited_margin": 1.6407
+    },
+    {
+     "agent": [
+      2,
+      3
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.4422,
+     "edited_margin": 0.7224
+    },
+    {
+     "agent": [
+      3,
+      3
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -4.6941,
+     "edited_margin": -0.6138
+    },
+    {
+     "agent": [
+      4,
+      3
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.454,
+     "edited_margin": 0.3004
+    },
+    {
+     "agent": [
+      5,
+      3
+     ],
+     "gold": [
+      "down"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -5.7017,
+     "edited_margin": 1.563
+    },
+    {
+     "agent": [
+      6,
+      3
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -4.3444,
+     "edited_margin": 1.2196
+    },
+    {
+     "agent": [
+      7,
+      3
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -4.2157,
+     "edited_margin": 1.9767
+    },
+    {
+     "agent": [
+      1,
+      4
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -3.8041,
+     "edited_margin": 2.588
+    },
+    {
+     "agent": [
+      2,
+      4
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.4635,
+     "edited_margin": 2.0857
+    },
+    {
+     "agent": [
+      3,
+      4
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.5448,
+     "edited_margin": 1.5348
+    },
+    {
+     "agent": [
+      4,
+      4
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -5.069,
+     "edited_margin": 0.2776
+    },
+    {
+     "agent": [
+      5,
+      4
+     ],
+     "gold": [
+      "down"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.6856,
+     "edited_margin": 3.7731
+    },
+    {
+     "agent": [
+      6,
+      4
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -4.1836,
+     "edited_margin": 1.89
+    },
+    {
+     "agent": [
+      7,
+      4
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -4.0029,
+     "edited_margin": 2.2757
+    },
+    {
+     "agent": [
+      1,
+      5
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.0305,
+     "edited_margin": 2.2036
+    },
+    {
+     "agent": [
+      2,
+      5
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.378,
+     "edited_margin": 1.1794
+    },
+    {
+     "agent": [
+      3,
+      5
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.3496,
+     "edited_margin": 1.5959
+    },
+    {
+     "agent": [
+      4,
+      5
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.5016,
+     "edited_margin": 0.9993
+    },
+    {
+     "agent": [
+      5,
+      5
+     ],
+     "gold": [
+      "down"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -5.7419,
+     "edited_margin": 1.3963
+    },
+    {
+     "agent": [
+      6,
+      5
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.3911,
+     "edited_margin": 1.3244
+    },
+    {
+     "agent": [
+      7,
+      5
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -4.3146,
+     "edited_margin": 1.6126
+    },
+    {
+     "agent": [
+      1,
+      6
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -3.8827,
+     "edited_margin": 2.1069
+    },
+    {
+     "agent": [
+      2,
+      6
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -3.9342,
+     "edited_margin": 2.0354
+    },
+    {
+     "agent": [
+      3,
+      6
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.0476,
+     "edited_margin": 1.8319
+    },
+    {
+     "agent": [
+      4,
+      6
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.4814,
+     "edited_margin": 1.6751
+    },
+    {
+     "agent": [
+      5,
+      6
+     ],
+     "gold": [
+      "down"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.2382,
+     "edited_margin": 4.9264
+    },
+    {
+     "agent": [
+      6,
+      6
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -4.9493,
+     "edited_margin": 1.6937
+    },
+    {
+     "agent": [
+      7,
+      6
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -3.7962,
+     "edited_margin": 3.0954
+    },
+    {
+     "agent": [
+      1,
+      7
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.0992,
+     "edited_margin": 1.354
+    },
+    {
+     "agent": [
+      2,
+      7
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.1654,
+     "edited_margin": 1.1516
+    },
+    {
+     "agent": [
+      3,
+      7
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.1573,
+     "edited_margin": 0.9503
+    },
+    {
+     "agent": [
+      4,
+      7
+     ],
+     "gold": [
+      "down",
+      "right"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.3453,
+     "edited_margin": 0.8427
+    },
+    {
+     "agent": [
+      5,
+      7
+     ],
+     "gold": [
+      "down"
+     ],
+     "base_pred": "up",
+     "edited_pred": "down",
+     "base_margin": -4.1819,
+     "edited_margin": 4.6671
+    },
+    {
+     "agent": [
+      6,
+      7
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -4.4368,
+     "edited_margin": 1.98
+    },
+    {
+     "agent": [
+      7,
+      7
+     ],
+     "gold": [
+      "down",
+      "left"
+     ],
+     "base_pred": "up",
+     "edited_pred": "left",
+     "base_margin": -4.7112,
+     "edited_margin": 2.5511
+    }
+   ],
+   "base_acc": 0.14583333333333334,
+   "edited_acc": 0.9791666666666666,
+   "edited_wrong": [
+    [
+     [
+      3,
+      3
+     ],
+     [
+      "down",
+      "right"
+     ],
+     "left"
+    ]
+   ]
+  }
+ },
+ "note_bug": "server left at base weights (edit rolled back after export, bit_exact_base=true)"
+}

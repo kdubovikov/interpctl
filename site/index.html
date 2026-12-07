@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>interpctl</title>
+<meta name="description" content="Mechanistic interpretability tools for researchers and agents. interpctl loads a Hugging Face model once and runs activation patching, head sweeps, attribution, probes, steering and weight edits as shell commands that return JSON.">
+<meta property="og:title" content="interpctl">
+<meta property="og:description" content="Mechanistic interpretability tools for researchers and agents: patching, sweeps, probes, steering and weight edits as shell commands that return JSON.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:image" content="https://kdubovikov.github.io/interpctl/img/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="interpctl home">
+      <img src="img/icon-64.png" width="26" height="26" alt="">
+      interpctl
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a class="opt" href="#mirror">Demo</a>
+      <a class="opt" href="#stack">What it adds</a>
+      <a class="opt" href="#edits">Weight edits</a>
+      <a class="opt" href="#diff">Diffing</a>
+      <a class="opt" href="#linear">Recurrent models</a>
+      <a class="opt" href="#cases">Walkthrough</a>
+      <a class="opt" href="#capabilities">Capabilities</a>
+      <a class="opt" href="#support">Models</a>
+      <a href="#start">Get started</a>
+      <a href="https://github.com/kdubovikov/interpctl">GitHub</a>
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle color theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><span class="pill live">v0.1</span><span class="pill">Apache-2.0</span><span class="pill">Python ≥ 3.11</span></div>
+      <h1>interpctl<span class="cur" aria-hidden="true">_</span></h1>
+      <p class="lede">Mechanistic interpretability tools for <span class="who" data-mode="hand" role="button" tabindex="0" title="Show the commands run by hand">researchers</span> and <span class="who" data-mode="agent" role="button" tabindex="0" title="Show the commands run by an agent">agents</span></p>
+      <p>interpctl loads a Hugging Face model once and runs activation patching, head sweeps, attribution, probes, steering and weight edits as shell commands that return JSON. Run the same commands by hand or let a coding agent drive them.</p>
+      <div class="actions">
+        <a class="btn primary" href="#start">Get started</a>
+        <a class="btn" href="#capabilities">All methods</a>
+        <a class="btn" href="https://github.com/kdubovikov/interpctl">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub</a>
+      </div>
+      <div class="install">
+        <code><span class="p">$ </span><span id="install-cmd">pip install interpctl</span></code>
+        <button type="button" class="copy" data-copy="#install-cmd">Copy</button>
+      </div>
+    </div>
+    <div class="stage" id="stage" role="region" aria-label="Agent scenes: an animated model replaying recorded interpctl results">
+      <div class="stage-bar">
+        <div class="scenes" role="tablist" aria-label="Scenes"></div>
+        <button type="button" class="stage-pause" aria-pressed="false" aria-label="Pause the animation">
+          <svg class="pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx=".6"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6"/></svg>
+          <svg class="play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.6v8.8L10.2 6z"/></svg>
+        </button>
+      </div>
+      <div class="agent" aria-live="off"><div class="a-think"></div><div class="a-cmd"></div><div class="a-res"></div></div>
+      <div class="stage-svg"></div>
+      <div class="stage-foot"><span class="stage-src"></span><span class="go"><a class="stage-sec" href="#cases"></a><a class="stage-case" href="#case1" data-case="1"></a></span></div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+
+<section id="mirror">
+  <div class="wrap">
+    <p class="kicker">Demo: weight edits on a grid game</p>
+    <h2>One closed-form weight edit raises held-out grid-game accuracy to 91–100% in three models</h2>
+    <p class="sub">Each model plays the same game: a robot on a 7×7 grid answers with one move toward a coin, and any move that reduces Manhattan distance counts as correct (so always answering "up" scores 44%). We found, fitted, and gated each edit below using only interpctl commands, and measured all numbers on coin positions excluded from fitting.</p>
+    <h3 class="demo-h">Qwen3-1.7B, Qwen3-4B and Gemma-2-2B-it before and after one <code>edit_lstsq</code> call</h3>
+    <div class="mw">
+      <div class="mw-boards">
+        <div class="seg mw-seg" role="group" aria-label="Model" id="tw-model"></div>
+        <figure class="mw-board"><figcaption>Before <span id="tw-base-sub"></span></figcaption><svg id="tw-base" viewBox="0 0 330 330" role="img" aria-label="Moves of the unedited model"></svg></figure>
+        <figure class="mw-board"><figcaption>After <span id="tw-ed-sub"></span></figcaption><svg id="tw-ed" viewBox="0 0 330 330" role="img" aria-label="Moves of the edited model"></svg></figure>
+        <p class="fine mw-note" id="tw-note"></p>
+      </div>
+      <div class="mw-side">
+        <p class="demo-p">These models play badly, yet a linear probe on each model's residual stream predicts the coin's position, including for coins it was not trained on. The model represents the position without using it to choose its move. One <code>edit_lstsq</code> call updates the output matrix of one late MLP in closed form from 600 game prompts, without gradient steps, so that the position reaches the output.</p>
+        <table class="tw-t" id="tw-table"></table>
+        <p class="fine" style="margin-top:8px">Accuracy on prompts with held-out coin positions (one prompt template, not preregistered). The <a href="#edits"><code>edit_eval</code> gate</a> kept every edit.</p>
+      </div>
+    </div>
+    <h3 class="demo-h">Four rank-1 edits swap Qwen3-8B's left and right</h3>
+    <p class="demo-p" style="max-width:760px">Using interpctl commands only, an agent found the four attention heads that carry "the coin is to my right", then reflected and amplified each one's output with a single rank-1 weight edit. After the edit, the robot moves away from the coin along the left/right axis and still moves toward it along the up/down axis.</p>
+    <div class="mw">
+      <div class="mw-boards">
+        <figure class="mw-board"><figcaption>Before <span>base weights</span></figcaption><svg id="mw-base" viewBox="0 0 330 330" role="img" aria-label="Moves of the unedited model on a 7 by 7 grid"></svg></figure>
+        <figure class="mw-board"><figcaption>After <span>four heads reflected</span></figcaption><svg id="mw-ed" viewBox="0 0 330 330" role="img" aria-label="Moves of the edited model on a 7 by 7 grid"></svg></figure>
+        <p class="fine mw-note" id="mw-note"></p>
+      </div>
+      <div class="mw-side">
+        <ol class="ba" id="mw-ba"></ol>
+        <div class="mw-change">
+          <p class="mw-h">Changes done by the agent</p>
+          <p id="mw-heads"></p>
+          <p class="formula">W<sub>O</sub> ← W<sub>O</sub> (I − s·ẑẑᵀ), &nbsp;s = 3</p>
+          <p class="fine" style="margin:0">One <code>edit_apply kind=rank1</code> per head; ẑ is the head's left-to-right direction from <code>edit_head_dir</code>.</p>
+          <ul class="mw-gate" id="mw-gate"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="feat-foot"><a href="games.html">Change the edit strength and see its effect on prompts outside the game →</a></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>Running interpretability tools against stateful model server</h2>
+    <p class="sub">A persistent server holds the model, named prompts, cached activations and active weight edits. Mechanistic Interpretability methods can be run step-by-step as shell commands that return JSON without model reloads.</p>
+
+    <div class="diagram reveal">
+      <svg viewBox="0 0 960 260" role="img" aria-label="A researcher or agent sends one op per call through the CLI or HTTP to the interpctl server, which holds the model, registered contexts and caches, the edit session, and a journal with claims, and returns JSON.">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker>
+        </defs>
+        <rect class="box" x="10" y="75" width="190" height="110" rx="10"/>
+        <text x="105" y="117" text-anchor="middle" font-size="16" font-weight="600">Agent or researcher</text>
+        <text x="105" y="141" text-anchor="middle" font-size="13" class="muted">reads JSON,</text>
+        <text x="105" y="159" text-anchor="middle" font-size="13" class="muted">picks the next command</text>
+
+        <path id="req" class="arrow" d="M200 112 H 330" marker-end="url(#ah)"/>
+        <text x="265" y="101" text-anchor="middle" font-size="12.5" class="mono muted">&lt;command&gt; key=val</text>
+        <path id="res" class="arrow" d="M330 152 H 200" marker-end="url(#ah)"/>
+        <text x="265" y="174" text-anchor="middle" font-size="12.5" class="mono muted">JSON, in seconds</text>
+        <g class="pulses">
+          <circle r="4" class="pulse"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.45;1" calcMode="linear"><mpath href="#req"/></animateMotion></circle>
+          <circle r="4" class="pulse"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.45;1" calcMode="linear"><mpath href="#res"/></animateMotion></circle>
+        </g>
+
+        <rect class="box hl" x="330" y="10" width="620" height="240" rx="12"/>
+        <text x="352" y="40" font-size="16" font-weight="600">interpctl server</text>
+        <text x="930" y="40" text-anchor="end" font-size="12.5" class="mono muted">127.0.0.1 · token auth</text>
+
+        <rect class="inner" x="350" y="58" width="280" height="84" rx="8"/>
+        <text x="368" y="86" font-size="14" font-weight="600">Model on nnsight + nnterp</text>
+        <text x="368" y="108" font-size="12.5" class="muted">loaded once; forward passes run</text>
+        <text x="368" y="125" font-size="12.5" class="muted">as nnsight traces</text>
+
+        <rect class="inner" x="650" y="58" width="280" height="84" rx="8"/>
+        <text x="668" y="86" font-size="14" font-weight="600">Prompts and caches</text>
+        <text x="668" y="108" font-size="12.5" class="muted">named prompts, datasets, directions;</text>
+        <text x="668" y="125" font-size="12.5" class="muted">activations cached, prefixes reused</text>
+
+        <rect class="inner" x="350" y="152" width="280" height="84" rx="8"/>
+        <text x="368" y="180" font-size="14" font-weight="600">Edit session</text>
+        <text x="368" y="202" font-size="12.5" class="muted">persistent edits, gated, rolled back</text>
+        <text x="368" y="219" font-size="12.5" class="muted">to exact base, exported as LoRA</text>
+
+        <rect class="inner" x="650" y="152" width="280" height="84" rx="8"/>
+        <text x="668" y="180" font-size="14" font-weight="600">Journal and claims</text>
+        <text x="668" y="202" font-size="12.5" class="muted">every call logged; claims are</text>
+        <text x="668" y="219" font-size="12.5" class="muted">preregistered before testing</text>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <p class="kicker">What interpctl adds</p>
+    <h2>interpctl adds tested methods, checks and gated weight edits to nnsight</h2>
+    <p class="sub"><a href="https://nnsight.net">nnsight</a> and <a href="https://github.com/ndif-team/nnterp">nnterp</a> let you read and write a model's activations. Without interpctl, researchers write and verify each method themselves. interpctl provides ready-made methods, a persistent server controlled by shell commands, identity checks for every method that has one, and a gate that tests weight edits against declared thresholds. interpctl runs Hugging Face models as nnsight traces on nnterp's module names, and wraps Flash Linear Attention models in nnsight directly.</p>
+    <div class="stack reveal" role="img" aria-label="The stack: a Hugging Face model, nnsight on it, nnterp on nnsight, interpctl on top">
+      <div class="layer me"><b>interpctl</b><span>methods as commands · server and JSON for agents · identity checks and refusals · gated, reversible edits · claims and journal · exact recurrent state math</span></div>
+      <div class="layer"><b>nnterp</b><span>one module vocabulary across model families · attention and recurrent internals · <code>support()</code></span></div>
+      <div class="layer"><b>nnsight</b><span>trace any PyTorch model · read and write activations · gradients · remote on NDIF, vLLM</span></div>
+      <div class="layer base"><b>your model</b><span>Hugging Face weights, or fla for DeltaNet and RWKV-7, unchanged</span></div>
+    </div>
+    <div class="addmx-wrap reveal">
+      <table class="addmx">
+        <caption class="sr-only">What nnsight, nnterp and interpctl each provide</caption>
+        <thead><tr><th scope="col"></th><th scope="col">nnsight</th><th scope="col">nnterp</th><th scope="col" class="me">interpctl</th></tr></thead>
+        <tbody>
+        <tr class="grp"><th colspan="4" scope="colgroup">Model access</th></tr>
+        <tr><th scope="row">Trace any PyTorch model: read and write activations, take gradients</th><td><span class="m y">yes</span></td><td><span class="m u">inherits</span></td><td class="me"><span class="m u">uses it</span></td></tr>
+        <tr><th scope="row">Same module names across 98 model families</th><td><span class="m n">—</span></td><td><span class="m y">yes</span></td><td class="me"><span class="m u">uses it</span></td></tr>
+        <tr><th scope="row">Remote execution on NDIF, and vLLM</th><td><span class="m y">yes</span></td><td><span class="m y">yes</span></td><td class="me"><span class="m n">not yet</span></td></tr>
+        <tr class="grp"><th colspan="4" scope="colgroup">Methods</th></tr>
+        <tr><th scope="row">Ready-made methods: patching and head sweeps, AtP, path patching, DLA, probes, DAS, LEACE, tuned lens</th><td><span class="m n">you write them</span></td><td><span class="m p">partial</span> <span class="why">steering, logit lens, layer skipping</span></td><td class="me"><span class="m y"><span data-v="method_count">60</span> methods</span></td></tr>
+        <tr><th scope="row">Prefix reuse and batching in sweeps: the shared prompt prefix runs once, wherever it is identical and untouched by the interventions</th><td><span class="m n">you write it</span></td><td><span class="m n">—</span></td><td class="me"><span class="m y">built in</span></td></tr>
+        <tr><th scope="row">A loaded model behind one shell command per step, JSON out, every call logged</th><td><span class="m n">—</span></td><td><span class="m n">—</span></td><td class="me"><span class="m y">yes</span></td></tr>
+        <tr class="grp"><th colspan="4" scope="colgroup">Tests and controls</th></tr>
+        <tr><th scope="row">Each method checked against an exact identity where one exists, and refused on models it does not apply to</th><td><span class="m n">—</span></td><td><span class="m p">partial</span> <span class="why"><code>support()</code> says which values a model exposes</span></td><td class="me"><span class="m y"><span data-v="families_count">15</span> families</span></td></tr>
+        <tr><th scope="row">Controls on the loaded model: patch identities, random-direction null, induction positive control</th><td><span class="m n">—</span></td><td><span class="m n">—</span></td><td class="me"><span class="m y">yes</span></td></tr>
+        <tr><th scope="row">Preregistered claims, tested once on items that no earlier command used</th><td><span class="m n">—</span></td><td><span class="m n">—</span></td><td class="me"><span class="m y">yes</span></td></tr>
+        <tr class="grp"><th colspan="4" scope="colgroup">Weight edits, diffing and recurrent state</th></tr>
+        <tr><th scope="row">Weight edits kept only if they beat a same-norm random edit within declared limits; exact rollback; LoRA export</th><td><span class="m p">partial</span> <span class="why">persistent activation edits (<code>model.edit</code>)</span></td><td><span class="m n">—</span></td><td class="me"><span class="m y">yes</span></td></tr>
+        <tr><th scope="row">Fine-tune diffing: weight and activation change per layer, applied piece by piece</th><td><span class="m n">—</span></td><td><span class="m n">—</span></td><td class="me"><span class="m y">yes</span></td></tr>
+        <tr><th scope="row">Exact per-token attention of recurrent heads (Mamba2, DeltaNet, RWKV-7)</th><td><span class="m n">—</span></td><td><span class="m p">partial</span> <span class="why">reads queries, keys, decays and state</span></td><td class="me"><span class="m y">yes</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">From each project's documentation, November 2026. The table lists only the nnsight and nnterp features that an interpctl study uses. Both libraries do more.</p>
+  </div>
+</section>
+
+<section id="edits" class="feature-sec">
+  <div class="wrap">
+    <p class="kicker">Weight-space editing</p>
+    <h2>A weight edit is kept only if it passes a gate whose thresholds you set first</h2>
+    <p class="sub">An edit is kept only if it beats a same-norm random edit on held-out items and keeps KL divergence on unrelated text and drops on capability questions within limits you set before the call. Every edit rolls back exactly, and on standard transformers exports as a LoRA adapter.</p>
+    <div class="feat-text feat-prose">
+      <p>Reversible edit sessions support four edit kinds: direction projection (<code>project_out</code>), weight-slice scaling (<code>scale</code>), rank-1 updates (<code>rank1</code>), and copying or blending parameters (<code>set_from</code>). Because every change is stored as an exact diff, rolling back restores the base weights with zero drift.</p>
+      <p><code>edit_eval</code> runs the gate and returns keep or reject, and <code>edit_keep</code> refuses any edit that <code>edit_eval</code> rejected. <code>edit_check_inert</code> flags edits that a later normalization cancels out. Kept edits export as checksummed diffs, or as a PEFT LoRA adapter on standard transformers.</p>
+      <p><code>edit_lstsq</code> fits one weight change to hundreds of prompts at once in closed form, MEMIT-style, from measured activations and a preservation term on ordinary text. The grid-game demo above uses one such call per model.</p>
+    </div>
+    <figure class="fig diagram-fig">
+      <p class="fig-title">Edit lifecycle, with the numbers from walkthrough case 03 (Qwen3-1.7B)</p>
+      <div class="plot" id="fig-lifecycle"></div>
+    </figure>
+    <div class="feat-foot">
+      <a href="#case3" data-case="3">Full walkthrough: case 03 →</a>
+      <a href="#mirror">See it on the grid game →</a>
+    </div>
+  </div>
+</section>
+
+<section id="diff" class="feature-sec alt">
+  <div class="wrap">
+    <p class="kicker">Model diffing</p>
+    <h2>Diff a fine-tune against its base</h2>
+    <p class="sub">Load a fine-tune or LoRA adapter as an edit session on its base model to see which layers changed, where activations diverge, and which tokens shift. Apply a subset of the diff to localize which modules drive a behavior.</p>
+    <div class="feat">
+      <div class="feat-text">
+        <p><code>edit_from_model</code> reports the weight change per layer, module and parameter. <code>diff_run</code> reports residual drift, next-token KL and the tokens each model favors. Because the fine-tune is an ordinary edit session, a partial or scaled diff goes through the same gate as any other edit.</p>
+      </div>
+      <div class="diffsteps">
+        <div class="dstep"><span class="n">1</span><b>Load</b><code>edit_from_model src=org/my-finetune</code><div class="chips"><span class="chip">per_layer</span><span class="chip">per_module</span><span class="chip">top changes</span></div></div>
+        <div class="dstep"><span class="n">2</span><b>Compare</b><code>diff_run ctxs='["a","b"]' save_dirs=ft</code><div class="chips"><span class="chip">per_layer</span><span class="chip">kl</span><span class="chip">tokens</span><span class="chip">per_ctx</span></div></div>
+        <div class="dstep"><span class="n">3</span><b>Localize</b><code>edit_from_model … params='["model.layers.1[0-5].*"]' scale=0.5</code><div class="chips"><span class="chip">edit_eval per item</span></div></div>
+      </div>
+    </div>
+    <p class="fine" style="margin:4px 0 14px"><b>Example:</b> <code>Qwen/Qwen3-0.6B</code>, the post-trained checkpoint (chat and <code>&lt;think&gt;</code> reasoning), compared with its pretrained base <code>Qwen/Qwen3-0.6B-Base</code> on three chat prompts and one plain factual completion.</p>
+    <div class="figs diff-figs">
+      <figure class="fig">
+        <p class="fig-title">Weight vs. activation change by layer</p>
+        <p class="fig-sub"><span data-v="diff.base_short"></span> → <span data-v="diff.src_short"></span>, fp32. Top: relative weight change ‖ΔW‖/‖W‖ from <code>edit_from_model</code>. Bottom: residual-stream drift ‖Δh‖/‖h‖ from <code>diff_run</code>, averaged over <span data-v="diff.n_positions"></span> token positions across all four prompts.</p>
+        <div class="plot" id="fig-diff"></div>
+        <figcaption><b>Post-training changes each layer's weights by a similar amount, while residual drift grows with depth.</b> Post-training updates
+          <span data-v="diff.from_model.n_changed"></span> of <span data-v="diff.n_params"></span> tensors by
+          <span data-v="diff.from_model.rel_total" data-f="2"></span> of their norm, at most
+          <span data-v="diff.w_max" data-f="2"></span> in any layer. On the same tokens, residual drift grows from
+          <span data-v="diff.per_layer.0.1" data-f="2"></span> at layer 0 to <span data-v="diff.peak.1" data-f="2"></span>
+          at layer <span data-v="diff.peak.0"></span>. Loading the diff took <span data-v="diff.timings.from_model" data-f="1"></span> s and the comparison <span data-v="diff.timings.diff_run" data-f="1"></span> s.</figcaption>
+      </figure>
+      <figure class="fig">
+        <p class="fig-title">Next-token shifts under post-training</p>
+        <p class="fig-sub">Most promoted/suppressed tokens across all compared positions, plus each model's top next token on the three chat prompts and the plain completion.</p>
+        <div class="chips" id="diff-up"></div>
+        <div class="chips" id="diff-down" style="margin-top:6px"></div>
+        <table class="nexttok" id="diff-next"></table>
+        <figcaption><b>On these four prompts, post-training mainly shifts chat-template tokens.</b> Mean KL(post ‖ base) is
+          <span data-v="diff.kl.mean" data-f="1"></span> nats per token (peaking at <span data-v="diff.kl.max" data-f="1"></span> on
+          chat-template newlines just before <code>&lt;|im_start|&gt;</code> and <code>&lt;think&gt;</code>). On the plain fact
+          prompt, KL is <span data-v="diff.kl_fact" data-f="2"></span> and both models answer “Paris”. On the chat prompt that asks for a phishing email, the post-trained model's top next token is an assistant-style opener (“Certainly”), while the base model outputs garbled tokens after the chat template.</figcaption>
+      </figure>
+    </div>
+    <p class="fine">Recorded with <a href="https://github.com/kdubovikov/interpctl/blob/main/scripts/site_cases.sh"><code>scripts/site_cases.sh diff</code></a>.</p>
+  </div>
+</section>
+
+<section id="linear" class="feature-sec">
+  <div class="wrap">
+    <p class="kicker">Recurrent models</p>
+    <h2>interpctl runs on modern recurrent LLM architectures</h2>
+    <p class="sub">Patching, sweeps, lenses and most weight edits run on Mamba2, DeltaNet, Gated DeltaNet, RWKV-7 and Qwen3.5 hybrids with the same commands. <code>state_attn</code> writes each recurrent head's output exactly as a weighted sum over earlier tokens, which gives the head's implicit attention.</p>
+    <div class="feat">
+      <div class="feat-text">
+        <p>Dedicated state methods also intervene directly on the recurrent state and its inputs. interpctl refuses methods that read softmax attention heads and names the recurrent method to use instead. On some models it also refuses LoRA export and a few other methods. The support matrix below lists each refusal.</p>
+      </div>
+      <div>
+        <div class="minimx-wrap"><table class="matrix minimx" id="linear-mx"></table></div>
+        <p class="fine" style="margin-top:8px">State methods on real checkpoints (A100, fp32), pulled from the support matrix. Hover a cell for its identity or refusal.</p>
+      </div>
+    </div>
+    <div class="feat-foot">
+      <span class="ev" data-v="linear_text"></span>
+      <a href="#case5" data-case="5">Case 05: Mamba2 →</a>
+      <a href="#support" data-mxq="state">Filter full support matrix →</a>
+    </div>
+  </div>
+</section>
+
+<section id="validation">
+  <div class="wrap">
+    <p class="kicker">Validation</p>
+    <h2>Every method is tested across 15 model families, and inapplicable commands are refused</h2>
+    <p class="sub">An agent can run hundreds of commands in an afternoon without a person inspecting each output. interpctl tests every method across 15 model families, runs controls on the loaded model, and refuses commands that do not apply or would silently return wrong numbers.</p>
+    <div class="tstats reveal">
+      <div><b data-v="method_count">60</b><span>methods, each run on every model family in the harness</span></div>
+      <div><b data-v="families_count">15</b><span>model families on tiny random models; <span data-v="real_families_count">8</span> also as real checkpoints</span></div>
+      <div><b data-v="ok_tiny">435</b><span>exact identity checks pass on tiny random models: CPU, seeded, deterministic</span></div>
+      <div><b data-v="ok_real">231</b><span>more pass on real checkpoints: one A100, float32</span></div>
+    </div>
+    <div class="checks reveal">
+      <div>
+        <h3>The harness checks identities on every family</h3>
+        <p>An identity is a result a method must reproduce exactly: patching a prompt into itself changes nothing, and per-head and MLP contributions sum to the logit difference. A test harness runs every method on every family, checks its identity where one exists, and fails any method that leaves a hook behind or changes clean outputs.</p>
+        <div class="ev" data-v="ok_count_text"></div>
+      </div>
+      <div>
+        <h3>Controls run on your model</h3>
+        <p>One command runs patch identities, a random-direction null, an induction-head positive control, and attribution-vs-exact patching on whichever checkpoint is loaded.</p>
+        <div class="ev" data-v="controls_text"></div>
+      </div>
+      <div>
+        <h3>Edits must beat a random edit</h3>
+        <p><code>edit_keep</code> refuses any edit the gate rejected. <a href="#edits">Read how the gate works →</a></p>
+        <div class="ev" data-v="gate_text"></div>
+      </div>
+      <div>
+        <h3>Methods that do not apply are refused, with the reason</h3>
+        <p>When a method does not apply to a model, the command stops with the reason and names the method to use instead. Some refusals guard cases that would otherwise run and silently return a wrong number.</p>
+        <div class="ev" data-v="refusal_text"></div>
+      </div>
+      <div>
+        <h3>Preregistered claims are tested once, on unseen items</h3>
+        <p>A preregistered claim fixes its predictions and thresholds by hash before the test, and runs once on items that no earlier command used. It is supported only when every prediction's 95% interval clears its threshold over at least 10 independent sources (clusters of items, such as prompt templates). Otherwise its verdict is “partially” or “not supported”.</p>
+        <div class="ev" data-v="claim_text"></div>
+      </div>
+      <div>
+        <h3>bf16 runs report their noise floor</h3>
+        <p>The server runs float32 whenever the model fits, so exact identities hold. A model too large for float32 runs in bf16, and its sweeps then report a measured noise floor and flag every effect below it.</p>
+        <div class="ev"><code>precision</code> command: dtype, why it was chosen, and the noise floor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <p class="kicker">Walkthrough</p>
+    <h2>Example research tasks performed by agents equipped with interpctl</h2>
+    <p class="sub">These five studies localize a factual-recall circuit in Qwen3-1.7B, steer it, gate a persistent weight edit, test the claim on unseen data, and run the same workflow on Mamba2. Every step is one command, the same one an agent or a person would type.</p>
+    <p class="fine" style="margin:-24px 0 28px">Reproducible replay (fp32, laptop GPU) in <a href="https://github.com/kdubovikov/interpctl/blob/main/scripts/site_cases.sh"><code>scripts/site_cases.sh</code></a>, with raw JSON in <a href="https://github.com/kdubovikov/interpctl/tree/main/docs/bench/cases"><code>docs/bench/cases/</code></a>. Hover any mark for its exact value.</p>
+
+    <div class="tabs" role="tablist" aria-label="Case studies">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="case1" id="t1"><span class="n">01</span>Find where a fact lives</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="case2" id="t2" tabindex="-1"><span class="n">02</span>Steer with a direction</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="case3" id="t3" tabindex="-1"><span class="n">03</span>Gate a weight edit</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="case4" id="t4" tabindex="-1"><span class="n">04</span>Preregister a claim</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="case5" id="t5" tabindex="-1"><span class="n">05</span>Recurrent model (Mamba2)</button>
+    </div>
+
+    <!-- case 1 -->
+    <div class="case on" id="case1" role="tabpanel" aria-labelledby="t1">
+      <div class="case-head">
+        <div>
+          <div class="case-meta"><span class="tag">ctx_add</span><span class="tag">patch_sweep</span><span class="tag">head_sweep</span><span class="tag">lens</span><span class="tag">head_sources</span></div>
+          <h3>Where does Qwen3-1.7B move a landmark's city to the answer position?</h3>
+          <p>We register two minimal-pair prompts: "Fact: the Eiffel Tower is located in the city of" (" Paris", logit diff
+            <span class="mono" data-v="qwen.pair.m_clean" data-f="s1"></span>) and "Fact: the Colosseum is located in the city of" (" Rome",
+            <span class="mono" data-v="qwen.pair.m_corrupt" data-f="s1"></span>). Running <code>patch_sweep</code> across
+            every layer and token shows the residual signal sitting on the subject through layer 19 and shifting to the final token at layer 20.</p>
+          <p>Next, an exact <code>head_sweep</code> across all <span data-v="heads_total"></span> heads isolates <b>L20H13</b>,
+            which alone recovers <span data-v="qwen.heads.top.0.2" data-f="pct"></span> of the logit difference.
+            <code>head_sources</code> and <code>lens</code> confirm it puts
+            <span data-v="qwen.sources.subject_weight" data-f="pct"></span> of its attention on the subject right where the answer appears.</p>
+        </div>
+        <pre class="cmds" id="cmds1"></pre>
+      </div>
+      <div class="figs">
+        <figure class="fig wide">
+          <p class="fig-title">Figure 1. Residual-stream patching, Paris → Rome</p>
+          <p class="fig-sub">Recovery = (patched − Rome) / (Paris − Rome), per layer and token. 1 means the patch alone restores the Paris answer.</p>
+          <div class="legend" id="legend1"></div>
+          <div class="plot" id="fig-patch"></div>
+          <figcaption><b>The fact sits on the subject until layer 19, then shifts to the last token.</b> In early layers the
+            "iff" token carries most of the difference; from layer 20 onward the final position (" of") alone recovers
+            <span data-v="qwen.patch.recovery.20.12" data-f="pct"></span> to 100%. All
+            <span data-v="qwen.patch.n"></span> patched forward passes took <span data-v="qwen.timings.patch_sweep" data-f="1"></span> s.</figcaption>
+        </figure>
+        <figure class="fig">
+          <p class="fig-title">Figure 2. Exact head patching at the answer position</p>
+          <p class="fig-sub">Every head patched alone; recovery per head.</p>
+          <div class="plot" id="fig-heads"></div>
+          <figcaption><b>L20H13 accounts for <span data-v="qwen.heads.top.0.2" data-f="pct"></span> of the recovery.</b>
+            The next strongest head, L27H15, reaches <span data-v="qwen.heads.top.1.2" data-f="pct"></span>. The full sweep took
+            <span data-v="qwen.timings.head_sweep" data-f="1"></span> s.</figcaption>
+        </figure>
+        <figure class="fig">
+          <p class="fig-title">Figure 3. What L20H13 reads, and the answer by layer</p>
+          <p class="fig-sub">Top: L20H13 attention from the last token. Bottom: logit lens, logit(" Paris") − logit(" Rome").</p>
+          <div class="plot" id="fig-sources"></div>
+          <div class="plot" id="fig-lens" style="margin-top:14px"></div>
+          <figcaption><b>L20H13 attends to "iff" (<span data-v="qwen.sources.iff" data-f="pct"></span>) at the exact layer the answer emerges.</b> The logit lens jumps from
+            <span data-v="qwen.lens.19.1" data-f="s1"></span> at layer 19 to <span data-v="qwen.lens.20.1" data-f="s1"></span> at layer 20.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- case 2 -->
+    <div class="case" id="case2" role="tabpanel" aria-labelledby="t2" hidden>
+      <div class="case-head">
+        <div>
+          <div class="case-meta"><span class="tag">dir_diffmeans</span><span class="tag">run ivs=steer</span><span class="tag">controls which=random</span></div>
+          <h3>Can a residual-stream direction steer the city, or would any large vector do it?</h3>
+          <p>Using <code>dir_diffmeans</code> at layer 22, we extract the Paris − Rome residual difference and project it
+            onto the vocabulary: top tokens are French and bottom tokens are Italian. Steering the Colosseum prompt along this
+            direction with <code>run ivs=steer</code> flips the completion from Rome to Paris.</p>
+          <p>To check whether vector norm alone could explain the flip, we run <code>controls which=random</code>: twenty
+            equal-norm random directions shift the metric by only <span data-v="qwen.direction.control.rms" data-f="1"></span>
+            logits (RMS), compared with <span data-v="qwen.direction.control.real" data-f="1"></span> for the real direction.</p>
+        </div>
+        <pre class="cmds" id="cmds2"></pre>
+      </div>
+      <div class="figs">
+        <figure class="fig">
+          <p class="fig-title">Figure 4. Steering the Colosseum prompt</p>
+          <p class="fig-sub">Pick a strength α, the norm of the added vector. The raw difference has norm <span data-v="qwen.direction.norm" data-f="0"></span>.</p>
+          <div class="steer-ctl"><div class="seg" id="steer-seg" role="group" aria-label="Steering strength"></div></div>
+          <div class="gen" id="steer-gen"></div>
+          <dl class="kv" style="margin-top:14px" id="steer-kv"></dl>
+          <figcaption><b>At full strength the model places the Colosseum in Paris, France.</b> At half strength, " Paris" is
+            already in the top three tokens.</figcaption>
+        </figure>
+        <figure class="fig">
+          <p class="fig-title">Figure 5. Real direction vs 20 random ones of the same norm</p>
+          <p class="fig-sub">Change in logit(" Paris") − logit(" Rome") from steering at layer 22.</p>
+          <div class="plot" id="fig-null"></div>
+          <p class="fig-sub" style="margin:16px 0 6px">The direction in vocabulary space: most and least aligned tokens</p>
+          <div class="chips" id="vocab-top"></div>
+          <div class="chips" id="vocab-bottom" style="margin-top:6px"></div>
+          <figcaption><b>Matched-norm random draws stay near zero.</b> The largest random draw shifts the metric by
+            <span data-v="qwen.direction.control.max_abs" data-f="1"></span>, versus
+            <span data-v="qwen.direction.control.real" data-f="1"></span> for the real direction, clearing the
+            declared control threshold (null RMS ≤ 0.5 × real).</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- case 3 -->
+    <div class="case" id="case3" role="tabpanel" aria-labelledby="t3" hidden>
+      <div class="case-head">
+        <div>
+          <div class="case-meta"><span class="tag">edit_begin</span><span class="tag">edit_apply</span><span class="tag">edit_eval</span><span class="tag">edit_check_inert</span><span class="tag">edit_rollback</span></div>
+          <h3>Does zeroing L20H13 generalize across landmarks without breaking other capabilities?</h3>
+          <p>To test beyond two prompts, we open a persistent edit session (<code>edit_begin</code> / <code>edit_apply</code>),
+            zero L20H13's output weights, and gate the edit with <code>edit_eval</code> on <span data-v="qwen.gate.n"></span>
+            other landmarks against pre-declared thresholds.</p>
+          <p>The edit drops the landmark margin by <span data-v="qwen.gate.delta_abs" data-f="2"></span> logits
+            (<span data-v="qwen.gate.ratio" data-f="0"></span>× a same-norm random edit) with near-zero KL on unrelated text,
+            yet the gate returns <b>reject</b> after losing <span data-v="qwen.gate.capability.n_lost"></span> of
+            <span data-v="qwen.gate.capability.n_items"></span> capability items (both arithmetic). We roll back to exact
+            base weights and use <code>edit_check_inert</code> to verify that scaling <code>q_proj</code> is canceled by q-norm.</p>
+        </div>
+        <pre class="cmds" id="cmds3"></pre>
+      </div>
+      <div class="figs">
+        <figure class="fig">
+          <p class="fig-title">Figure 6. Per landmark: base vs edited margin</p>
+          <p class="fig-sub">logit(correct city) − logit(foil city).</p>
+          <div class="legend"><span><i style="background:var(--series-base)"></i>base weights</span><span><i style="background:var(--pos)"></i>L20H13 zeroed</span></div>
+          <div class="plot" id="fig-dumbbell"></div>
+          <figcaption><b>Margins drop on <span data-v="qwen.gate.n_down"></span> of <span data-v="qwen.gate.n"></span>
+            landmarks, while every top-1 answer stays correct.</b> L20H13 contributes to recall alongside other heads.</figcaption>
+        </figure>
+        <figure class="fig">
+          <p class="fig-title">Figure 7. Gate verdict and an inert-edit check</p>
+          <p class="fig-sub">Each check against the threshold declared in the call.</p>
+          <ul class="checklist" id="gate-checks"></ul>
+          <p class="fig-sub" style="margin:18px 0 8px"><code>edit_check_inert</code> on two edits of the same head, both ×10</p>
+          <div class="inert-grid" id="inert"></div>
+          <figcaption><b>Large weight changes can have zero effect on outputs.</b> Scaling L20H13's <code>q_proj</code> rows is canceled
+            by Qwen3's q-norm, leaving log-probs unchanged. The same ×10 scale on <code>o_proj</code> shifts
+            log-probs by up to <span data-v="qwen.inert.o.max_abs_dlogp" data-f="1"></span>.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- case 4 -->
+    <div class="case" id="case4" role="tabpanel" aria-labelledby="t4" hidden>
+      <div class="case-head">
+        <div>
+          <div class="case-meta"><span class="tag">dataset_add</span><span class="tag">claim_register</span><span class="tag">claim_test</span></div>
+          <h3>Does the L20H13 hypothesis survive a one-shot test on unseen landmarks?</h3>
+          <p>We call <code>claim_register</code> to lock three numeric predictions and thresholds against
+            <span data-v="qwen.claim.n_items"></span> unseen landmarks (the Louvre, Trevi Fountain, Shibuya Crossing, …). It hashes
+            the predictions and the dataset, confirms in the session journal that no earlier command used those items, and allows <code>claim_test</code> a single run.</p>
+          <p>Running <code>claim_test</code> once shows L20H13 drops the margin (mean
+            <span data-v="qwen.claim.predictions.0.value" data-f="s2"></span>) while neighbor L20H5 does not, yet the 95%
+            interval crosses −1 logit and only <span data-v="qwen.claim.predictions.1.value" data-f="pct"></span> of items drop
+            against the 80% target. The checker returns <b>partially</b>.</p>
+        </div>
+        <pre class="cmds" id="cmds4"></pre>
+      </div>
+      <div class="figs">
+        <figure class="fig wide">
+          <p class="fig-title">Figure 8. Predictions vs outcomes on <span data-v="qwen.claim.n_sources"></span> independent sources</p>
+          <div class="timeline" id="claim-tl"></div>
+          <div class="plot" id="fig-claim"></div>
+          <figcaption><b>Every interval must clear its threshold for a full pass.</b> Dots show point estimates, bars
+            show 95% cluster-bootstrap intervals grouped by source, the dashed line marks the preregistered threshold,
+            and the shaded region is the passing side.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- case 5 -->
+    <div class="case" id="case5" role="tabpanel" aria-labelledby="t5" hidden></div>
+  </div>
+</section>
+
+<section id="speed">
+  <div class="wrap">
+    <p class="kicker">Performance</p>
+    <h2>Fast by default</h2>
+    <p class="sub">Common sweeps ship with prefix KV reuse and batching built in. A full exact head sweep over all <span data-v="heads_total">448</span> heads of Qwen3-1.7B takes 1.7 s on an A100 on the nnsight backend.</p>
+    <div class="speed">
+      <figure class="fig">
+        <p class="fig-title">Figure 12. Full exact head sweep on an A100, fp32</p>
+        <p class="fig-sub">Seconds, log scale. Identical sweep across implementations; outputs agree within 5e-5.</p>
+        <div class="plot" id="fig-a100"></div>
+        <figcaption><b>Prefix reuse and batching cut runtime by ~40–100×.</b> On Qwen3-8B, <code>head_sweep</code> finishes in 7.8 s on the nnsight backend (8.9 s on the earlier built-in engine), versus 867–965 s for scripts that re-run the full prompt per head. See the <a href="https://github.com/kdubovikov/interpctl/blob/main/docs/benchmarks.md">benchmark notes</a> for CPU micro-benchmarks and caveats.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="wrap">
+    <p class="kicker">Capabilities</p>
+    <h2>List of supported methods</h2>
+    <p class="sub"><span data-v="method_count">60</span> analysis methods and <span data-v="session_count">24</span> session commands (prompts, datasets, edits, the log). Each is documented by <code>interpctl help &lt;name&gt;</code>; click a name to filter the support matrix below.</p>
+    <div class="capgrid compact reveal">
+      <div class="cap">
+        <h3>Observe &amp; represent</h3>
+        <p>Logits, attention, datasets with cluster-bootstrap CIs, directions, probes, DAS, lenses, and Patchscopes-style readouts.</p>
+        <div class="ops"><code>run</code><code>compare</code><code>generate</code><code>cand_logprobs</code><code>attn</code><code>dataset_eval</code><code>dir_diffmeans</code><code>probe_train</code><code>das</code><code>dir_optimize</code><code>dir_vocab</code><code>lens</code><code>verbalize</code></div>
+      </div>
+      <div class="cap">
+        <h3>Localize &amp; trace circuits</h3>
+        <p>Residual and head activation patching, attribution patching, DLA, QK/source attribution, path patching, composition, and position-id edits.</p>
+        <div class="ops"><code>patch_sweep</code><code>head_sweep</code><code>atp</code><code>ablate_sweep</code><code>dla</code><code>head_part_patch</code><code>head_sources</code><code>qk_attrib</code><code>path_patch</code><code>path_sweep</code><code>composition</code><code>ctx_positions</code></div>
+      </div>
+      <div class="cap">
+        <h3>Intervene &amp; edit weights</h3>
+        <p>Per-call steering, patching, and LEACE ablation, weight-matrix inspection, and reversible, gated weight edits exported as LoRA.</p>
+        <div class="ops"><code>steer</code><code>patch</code><code>ablate</code><code>eraser_fit</code><code>subpatch</code><code>head_ov</code><code>neuron</code><code>edit_apply</code><code>edit_eval</code><code>edit_check_inert</code><code>edit_rollback</code><code>edit_export_lora</code></div>
+      </div>
+      <div class="cap">
+        <h3>Diff, recurrent &amp; validate</h3>
+        <p>Fine-tune diffing, exact implicit attention and state sweeps on recurrent layers, controls, preregistered claims, and the session journal.</p>
+        <div class="ops"><code>edit_from_model</code><code>diff_run</code><code>state_attn</code><code>state_sweep</code><code>kernel_sweep</code><code>conv_sweep</code><code>controls</code><code>claim_register</code><code>claim_test</code><code>journal</code></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="support">
+  <div class="wrap">
+    <p class="kicker">Model support</p>
+    <h2>Tested on different model families</h2>
+    <p class="sub">Every method is tested on <span data-v="families_count">15</span> tiny models and <span data-v="real_families_count">8</span> real checkpoints.</p>
+    <div class="where reveal">
+      <div><b>Dense transformers</b><span>Qwen3 and Gemma-2 as real checkpoints; Llama, Mistral, Qwen2, Phi-3, OLMo-2, GPT-2 and fla's transformer as tiny random models. Methods that read a layout a family lacks (fused QKV, learned positions, sandwich norms) are refused with the reason.</span></div>
+      <div><b>Recurrent and hybrid</b><span>Mamba2, Qwen3-Next linear layers and Qwen3.5 hybrids through Hugging Face; DeltaNet, Gated DeltaNet and RWKV-7 through fla. Model-level methods plus the exact state methods.</span></div>
+      <div><b>Your model</b><span>Models from any of the 98 families nnterp supports load, because interpctl finds modules by nnterp's names. To see which methods pass their checks on your checkpoint, start the server with <code>interpctl serve --model &lt;model&gt; --check</code> and read the report with <code>interpctl check --text</code>.</span></div>
+    </div>
+    <p class="fine" style="margin:0 0 22px">Hover any cell for its identity check or refusal message. Source: <a href="https://github.com/kdubovikov/interpctl/blob/main/docs/support_matrix.md"><code>docs/support_matrix.md</code></a>.</p>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Which models">
+        <button type="button" data-mx="real" aria-pressed="true">Real checkpoints (A100)</button>
+        <button type="button" data-mx="tiny" aria-pressed="false">Tiny random models</button>
+      </div>
+      <label class="sr-only" for="mx-q">Filter ops</label>
+      <input id="mx-q" type="search" placeholder="Filter ops, e.g. edit_ or sweep" autocomplete="off">
+      <div class="presets" role="group" aria-label="Quick filters"><button type="button" data-preset="edit_">weight edits</button><button type="button" data-preset="state|kernel|conv|head_stats|write_strength">recurrent</button><button type="button" data-preset="diff|from_model">diffing</button><button type="button" data-preset="sweep">sweeps</button></div>
+      <span class="count" id="mx-count"></span>
+    </div>
+    <div class="matrix-wrap"><table class="matrix" id="matrix"></table></div>
+    <div class="mx-legend">
+      <span><code class="st-ok">ok</code> ran and its identity held</span>
+      <span><code class="st-run">run</code> ran; no identity exists</span>
+      <span><code class="st-ref">ref</code> clean refusal naming an alternative</span>
+      <span><code class="st-grd">grd</code> guarded: would be silently wrong here</span>
+      <span><code class="st-bad">CRASH</code> unclean failure</span>
+      <span><code class="st-na">·</code> not checked</span>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <p class="kicker">Get started</p>
+    <h2>Run a tiny random model on CPU, with no weights to download</h2>
+    <p class="sub">The same commands work unchanged on a real checkpoint or on a GPU machine you reach over SSH.</p>
+    <div class="start-grid">
+      <div class="codetabs">
+        <div class="seg" role="group" aria-label="Setup">
+          <button type="button" data-pane="p-quick" aria-pressed="true">Tiny model (CPU)</button>
+          <button type="button" data-pane="p-real" aria-pressed="false">Real checkpoint</button>
+          <button type="button" data-pane="p-remote" aria-pressed="false">GPU over SSH</button>
+        </div>
+<pre class="block codepane on" id="p-quick"><span class="c"># install</span>
+<span class="p">$ </span>pip install interpctl
+
+<span class="c"># start a 4-layer random Qwen3 in memory (only the tokenizer is fetched)</span>
+<span class="p">$ </span>interpctl serve --model mock-tiny-qwen3 --device cpu &amp;
+
+<span class="c"># register a prompt and run a method, or read the docs</span>
+<span class="p">$ </span>interpctl ctx_add name=p text="The capital of France is" metric='{"a":" Paris","b":" Rome"}'
+<span class="p">$ </span>interpctl run ctx=p topk=5
+<span class="p">$ </span>interpctl help head_sweep</pre>
+<pre class="block codepane" id="p-real"><span class="c"># float32 when the model fits, bf16 otherwise</span>
+<span class="p">$ </span>interpctl serve --model Qwen/Qwen3-1.7B &amp;
+
+<span class="c"># run built-in controls on the loaded model</span>
+<span class="p">$ </span>interpctl controls
+
+<span class="c"># reproduce the Qwen3 walkthrough on this page (from a checkout)</span>
+<span class="p">$ </span>scripts/site_cases.sh qwen out/qwen3-1.7b</pre>
+<pre class="block codepane" id="p-remote"><span class="c"># on the GPU machine</span>
+<span class="p">$ </span>INTERPCTL_TOKEN=... interpctl serve --model Qwen/Qwen3-8B \
+      --host 0.0.0.0
+
+<span class="c"># on your laptop, through an SSH tunnel</span>
+<span class="p">$ </span>ssh -N -L 8765:localhost:8765 gpu-box &amp;
+<span class="p">$ </span>export INTERPCTL_URL=http://127.0.0.1:8765 INTERPCTL_TOKEN=...
+<span class="p">$ </span>interpctl info</pre>
+        <p class="fine">Installing interpctl also installs nnsight and nnterp. See the <a href="https://github.com/kdubovikov/interpctl#install">README</a> for optional extras (<code>fla</code> for Flash Linear Attention models, <code>lora</code> for LoRA export), plus <a href="https://github.com/kdubovikov/interpctl/tree/main/examples/cluster">Slurm</a> launchers and an example for <a href="https://github.com/kdubovikov/interpctl/tree/main/examples/vllm">serving exported edits on vLLM</a>.</p>
+      </div>
+      <div>
+        <h3>For coding agents</h3>
+        <p class="fine">Give the agent a shell and point it at <code>interpctl help</code>; programs can POST the same calls to the server over HTTP. Each command returns compact JSON and saves large arrays to <code>&lt;workdir&gt;/arrays/*.npy</code>. Every call is appended to <code>&lt;workdir&gt;/journal.jsonl</code>, and the <code>note</code> command records hypotheses in the same log.</p>
+        <h3 style="margin-top:22px">Many models at once</h3>
+        <p class="fine">Start one server per model on its own port and point <code>INTERPCTL_URL</code> at each, so an agent can run the same study across models in parallel. From Python, <code>Engine(model).call(op, args)</code> runs the same methods in-process.</p>
+        <h3 style="margin-top:22px">Security defaults</h3>
+        <p class="fine">Binds to localhost with token auth by default, and keeps arbitrary-code <code>trace</code> opt-in via <code>--allow-trace</code>. See the <a href="https://github.com/kdubovikov/interpctl#security">README</a> for the full security model.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="disclosure">
+  <div class="wrap">
+    <p class="kicker">AI disclosure</p>
+    <h2>Built with LLMs, tested on real workloads, and optimized for agent workflows</h2>
+    <p class="sub">interpctl was written with LLMs under human direction and review, so it is verified with executable checks. The test suite runs on tiny models across <span data-v="families_count">15</span> model families (patching a model's own activations back in changes nothing). The same checks also ran on <span data-v="real_families_count">8</span> real checkpoints alongside reference comparisons and interpretability studies. Run <code>interpctl controls</code> and <code>interpctl check</code> on your checkpoint, and see <a href="#support">the support matrix</a> for what is verified on real checkpoints versus tiny models.</p>
+  </div>
+</section>
+
+<section id="cite">
+  <div class="wrap">
+    <p class="kicker">Citation</p>
+    <h2>Cite</h2>
+    <div class="cite-box">
+      <pre class="block" id="bibtex"></pre>
+      <button type="button" class="copy" data-copy="#bibtex">Copy</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>interpctl · Apache License 2.0</span>
+    <a href="https://github.com/kdubovikov/interpctl">Source</a>
+    <a href="https://github.com/kdubovikov/interpctl/blob/main/docs/support_matrix.md">Support matrix</a>
+    <a href="https://github.com/kdubovikov/interpctl/blob/main/CONTRIBUTING.md">Contributing</a>
+    <a href="#disclosure">AI disclosure</a>
+    <span class="sp">All figures generated from <a href="https://github.com/kdubovikov/interpctl/tree/main/docs/bench">recorded runs</a></span>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="data.js"></script>
+<script src="games-data.js"></script>
+<script src="hero.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

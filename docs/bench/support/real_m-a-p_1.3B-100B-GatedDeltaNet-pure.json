@@ -1,0 +1,505 @@
+{
+ "model": "m-a-p/1.3B-100B-GatedDeltaNet-pure",
+ "family": "fla_delta",
+ "kinds": [
+  "delta"
+ ],
+ "device": "cuda",
+ "dtype": "float32",
+ "ops": {
+  "ablate_sweep": {
+   "op": "ablate_sweep",
+   "status": "ran",
+   "secs": 12.86
+  },
+  "atp": {
+   "op": "atp",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |metric change| = 0.00e+00 (max |recovery| 0.00e+00; patch where src == dst)",
+   "secs": 1.14
+  },
+  "attn": {
+   "op": "attn",
+   "status": "ran",
+   "secs": 0.07
+  },
+  "attrib": {
+   "op": "attrib",
+   "status": "ran",
+   "secs": 0.6
+  },
+  "cand_logprobs": {
+   "op": "cand_logprobs",
+   "status": "ran",
+   "secs": 0.07
+  },
+  "claim_register": {
+   "op": "claim_register",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "claim_test": {
+   "op": "claim_test",
+   "status": "ran",
+   "secs": 0.17
+  },
+  "claims": {
+   "op": "claims",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "compare": {
+   "op": "compare",
+   "status": "ran",
+   "secs": 0.1
+  },
+  "composition": {
+   "op": "composition",
+   "status": "refused",
+   "error": "composition is not available for fla_delta models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use path_patch with MLP / logits receivers.",
+   "secs": 0.04
+  },
+  "controls": {
+   "op": "controls",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "{\"patch\": true}",
+   "secs": 1.32
+  },
+  "conv_sweep": {
+   "op": "conv_sweep",
+   "status": "ran",
+   "secs": 0.2
+  },
+  "ctx_add": {
+   "op": "ctx_add",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "ctx_positions": {
+   "op": "ctx_positions",
+   "status": "refused",
+   "error": "ctx_positions is not available for fla_delta models: there are no RoPE position ids to remap. Use ctx_add with the edited text.",
+   "secs": 0.04
+  },
+  "ctx_positions_show": {
+   "op": "ctx_positions_show",
+   "status": "refused",
+   "error": "ctx_positions_show is not available for fla_delta models: there are no RoPE position ids to remap. Use ctx_add with the edited text.",
+   "secs": 0.04
+  },
+  "ctx_show": {
+   "op": "ctx_show",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "das": {
+   "op": "das",
+   "status": "refused",
+   "error": "das is not available for fla_delta models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use probe_train / dir_diffmeans with patch_sweep (residual-level).",
+   "secs": 0.04
+  },
+  "dataset_acts": {
+   "op": "dataset_acts",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "dataset_add": {
+   "op": "dataset_add",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "dataset_drop": {
+   "op": "dataset_drop",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "dataset_eval": {
+   "op": "dataset_eval",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "|dataset mean (one item) - run metric| = 0.00e+00",
+   "secs": 0.14
+  },
+  "dataset_from_contexts": {
+   "op": "dataset_from_contexts",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "dataset_show": {
+   "op": "dataset_show",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "diff_run": {
+   "op": "diff_run",
+   "status": "refused",
+   "error": "24 checkpoint tensors have no parameter in the base (e.g. ['model.layers.0.attn.D', 'model.layers.1.attn.D', 'model.layers.10.attn.D', 'model.layers.11.attn.D', 'model.layers.12.attn.D']): another architecture? strict=false skips them",
+   "in_setup": true,
+   "secs": 0.06
+  },
+  "dir_cos": {
+   "op": "dir_cos",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "cos(d, d) - 1 = -5.96e-08",
+   "secs": 0.04
+  },
+  "dir_diffmeans": {
+   "op": "dir_diffmeans",
+   "status": "ran",
+   "secs": 0.23
+  },
+  "dir_jlens": {
+   "op": "dir_jlens",
+   "status": "ran",
+   "secs": 0.78
+  },
+  "dir_lda": {
+   "op": "dir_lda",
+   "status": "ran",
+   "secs": 0.2
+  },
+  "dir_optimize": {
+   "op": "dir_optimize",
+   "status": "ran",
+   "secs": 1.83
+  },
+  "dir_project": {
+   "op": "dir_project",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "proj(p) - proj(q) - ||diffmeans(p, q)|| = 3.58e-07",
+   "secs": 0.07
+  },
+  "dir_save": {
+   "op": "dir_save",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "dir_show": {
+   "op": "dir_show",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "dir_tokens": {
+   "op": "dir_tokens",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "dir_vocab": {
+   "op": "dir_vocab",
+   "status": "ran",
+   "secs": 0.07
+  },
+  "dla": {
+   "op": "dla",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "|sum(contrib) + embed + const - actual| = 1.01e-06",
+   "secs": 0.21
+  },
+  "edit_apply": {
+   "op": "edit_apply",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.12
+  },
+  "edit_begin": {
+   "op": "edit_begin",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "edit_check_inert": {
+   "op": "edit_check_inert",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "zero-delta session: inert=True, max |d logp| = 0.0",
+   "secs": 0.16
+  },
+  "edit_eval": {
+   "op": "edit_eval",
+   "status": "ran",
+   "secs": 0.16
+  },
+  "edit_export": {
+   "op": "edit_export",
+   "status": "ran",
+   "secs": 0.1
+  },
+  "edit_export_lora": {
+   "op": "edit_export_lora",
+   "status": "refused",
+   "error": "edit_export_lora is not available for fla_delta models: this export / edit-as-intervention path is written for HF softmax decoder layers. Use edit_export (full weights).",
+   "secs": 0.08
+  },
+  "edit_from_model": {
+   "op": "edit_from_model",
+   "status": "refused",
+   "error": "24 checkpoint tensors have no parameter in the base (e.g. ['model.layers.0.attn.D', 'model.layers.1.attn.D', 'model.layers.10.attn.D', 'model.layers.11.attn.D', 'model.layers.12.attn.D']): another architecture? strict=false skips them",
+   "secs": 0.06
+  },
+  "edit_head_dir": {
+   "op": "edit_head_dir",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "pos_ctxs == neg_ctxs gives norm 0.00e+00",
+   "secs": 0.11
+  },
+  "edit_import": {
+   "op": "edit_import",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "reproduced=True; max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.21
+  },
+  "edit_ivs": {
+   "op": "edit_ivs",
+   "status": "refused",
+   "error": "edit_ivs is not available for fla_delta models: this export / edit-as-intervention path is written for HF softmax decoder layers. Use the engine's own run / head_sweep.",
+   "secs": 0.32
+  },
+  "edit_keep": {
+   "op": "edit_keep",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "edit_lstsq": {
+   "op": "edit_lstsq",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.25
+  },
+  "edit_rollback": {
+   "op": "edit_rollback",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "bit_exact_base=True; max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.12
+  },
+  "edit_status": {
+   "op": "edit_status",
+   "status": "ran",
+   "secs": 0.41
+  },
+  "eraser_fit": {
+   "op": "eraser_fit",
+   "status": "ran",
+   "secs": 0.42
+  },
+  "generate": {
+   "op": "generate",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "generate text == run(generate=3): 'No, it' vs 'No, it'",
+   "secs": 0.59
+  },
+  "head_ov": {
+   "op": "head_ov",
+   "status": "refused",
+   "error": "head_ov is not available for fla_delta layer 0 (delta): the layer is not softmax attention (no pattern, no per-head q/k/v scores). Use dla (per-head direct effect).",
+   "secs": 0.04
+  },
+  "head_part_patch": {
+   "op": "head_part_patch",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |metric change| of every part patched where src == dst = 0.00e+00",
+   "secs": 0.45
+  },
+  "head_qk": {
+   "op": "head_qk",
+   "status": "refused",
+   "error": "head_qk is not available for fla_delta models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use dla and head_sweep.",
+   "secs": 0.04
+  },
+  "head_sources": {
+   "op": "head_sources",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "recon rel err 1.3e-07; |dla sum - actual| 1.5e-11",
+   "secs": 0.08
+  },
+  "head_stats": {
+   "op": "head_stats",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "recon rel err 3.99e-07",
+   "secs": 0.11
+  },
+  "head_sweep": {
+   "op": "head_sweep",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |metric change| = 2.86e-06 (max |recovery| 2.27e-05; patch where src == dst)",
+   "secs": 0.18
+  },
+  "info": {
+   "op": "info",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "journal": {
+   "op": "journal",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "kernel_sweep": {
+   "op": "kernel_sweep",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |metric change| = 0.00e+00 (max |recovery| 0.00e+00; patch where src == dst)",
+   "secs": 0.14
+  },
+  "lens": {
+   "op": "lens",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "last-layer lens logit diff vs run metric: 4.44e-04",
+   "secs": 0.14
+  },
+  "lens_fit": {
+   "op": "lens_fit",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "tuned lens at identity init (steps=0) vs logit lens: 0.00e+00",
+   "secs": 0.52
+  },
+  "metric_add": {
+   "op": "metric_add",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "metric_show": {
+   "op": "metric_show",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "mlp_cov": {
+   "op": "mlp_cov",
+   "status": "refused",
+   "error": "layer 0's MLP never calls its down_proj module (fused MLP kernel, e.g. fla GatedMLP), so its input cannot be read here. Use the mlp site (patch_sweep site=mlp / dir_diffmeans site=mlp)",
+   "secs": 0.04
+  },
+  "mlp_key": {
+   "op": "mlp_key",
+   "status": "refused",
+   "error": "layer 0's MLP never calls its down_proj module (fused MLP kernel, e.g. fla GatedMLP), so its input cannot be read here. Use the mlp site (patch_sweep site=mlp / dir_diffmeans site=mlp)",
+   "secs": 0.04
+  },
+  "neuron": {
+   "op": "neuron",
+   "status": "ran",
+   "secs": 0.51
+  },
+  "note": {
+   "op": "note",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "patch_sweep": {
+   "op": "patch_sweep",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "prefix patch max |metric change| = 2.86e-06; full layer-0 patch: |m - m_src| = 3.81e-06 (rec 1.000030)",
+   "secs": 0.14
+  },
+  "path_patch": {
+   "op": "path_patch",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |metric change| = 0.00e+00 (max |recovery| 0.00e+00; patch where src == dst)",
+   "secs": 0.25
+  },
+  "path_sweep": {
+   "op": "path_sweep",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |metric change| = 2.86e-06 (max |recovery| 2.27e-05; patch where src == dst)",
+   "secs": 0.18
+  },
+  "precision": {
+   "op": "precision",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "probe_train": {
+   "op": "probe_train",
+   "status": "ran",
+   "secs": 0.86
+  },
+  "qk_attrib": {
+   "op": "qk_attrib",
+   "status": "refused",
+   "error": "qk_attrib is not available for fla_delta models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use dla and head_sweep.",
+   "secs": 0.04
+  },
+  "run": {
+   "op": "run",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "|metric with prefix self-patch - clean| = 9.54e-07",
+   "secs": 0.11
+  },
+  "state_attn": {
+   "op": "state_attn",
+   "status": "ran",
+   "secs": 0.09
+  },
+  "state_sweep": {
+   "op": "state_sweep",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "removing an empty entry set: max |change| = 0.00e+00",
+   "secs": 0.1
+  },
+  "trace": {
+   "op": "trace",
+   "status": "ran",
+   "secs": 0.04
+  },
+  "unembed_dir": {
+   "op": "unembed_dir",
+   "status": "ran",
+   "secs": 0.38
+  },
+  "verbalize": {
+   "op": "verbalize",
+   "status": "ran",
+   "secs": 0.31
+  },
+  "weights_edit": {
+   "op": "weights_edit",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.08
+  },
+  "weights_reset": {
+   "op": "weights_reset",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.08
+  },
+  "write_gain": {
+   "op": "write_gain",
+   "status": "ran",
+   "secs": 0.49
+  },
+  "write_strength": {
+   "op": "write_strength",
+   "status": "ran",
+   "secs": 0.09
+  }
+ },
+ "job": "378359",
+ "secs": 46.9,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "torch": "2.15.0+cu132",
+ "when": "2026-11-27T11:47:02",
+ "fla": "0.6.0"
+}

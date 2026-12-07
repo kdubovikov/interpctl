@@ -1,0 +1,503 @@
+{
+ "model": "Qwen/Qwen3.5-0.8B",
+ "family": "hf_linear",
+ "kinds": [
+  "delta",
+  "softmax"
+ ],
+ "device": "cuda",
+ "dtype": "float32",
+ "ops": {
+  "ablate_sweep": {
+   "op": "ablate_sweep",
+   "status": "ran",
+   "secs": 0.2
+  },
+  "atp": {
+   "op": "atp",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |metric change| = 0.00e+00 (max |recovery| 0.00e+00; patch where src == dst)",
+   "secs": 0.58
+  },
+  "attn": {
+   "op": "attn",
+   "status": "ran",
+   "secs": 0.13
+  },
+  "attrib": {
+   "op": "attrib",
+   "status": "ran",
+   "secs": 0.25
+  },
+  "cand_logprobs": {
+   "op": "cand_logprobs",
+   "status": "ran",
+   "secs": 0.21
+  },
+  "claim_register": {
+   "op": "claim_register",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "claim_test": {
+   "op": "claim_test",
+   "status": "ran",
+   "secs": 0.27
+  },
+  "claims": {
+   "op": "claims",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "compare": {
+   "op": "compare",
+   "status": "ran",
+   "secs": 0.17
+  },
+  "composition": {
+   "op": "composition",
+   "status": "refused",
+   "error": "composition is not available for hf_linear models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use path_patch with MLP / logits receivers.",
+   "secs": 0.08
+  },
+  "controls": {
+   "op": "controls",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "{\"patch\": true}",
+   "secs": 1.37
+  },
+  "conv_sweep": {
+   "op": "conv_sweep",
+   "status": "ran",
+   "secs": 0.24
+  },
+  "ctx_add": {
+   "op": "ctx_add",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "ctx_positions": {
+   "op": "ctx_positions",
+   "status": "refused",
+   "error": "ctx_positions is not available for hf_linear models: there are no RoPE position ids to remap. Use ctx_add with the edited text.",
+   "secs": 0.41
+  },
+  "ctx_positions_show": {
+   "op": "ctx_positions_show",
+   "status": "refused",
+   "error": "ctx_positions_show is not available for hf_linear models: there are no RoPE position ids to remap. Use ctx_add with the edited text.",
+   "secs": 0.43
+  },
+  "ctx_show": {
+   "op": "ctx_show",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "das": {
+   "op": "das",
+   "status": "refused",
+   "error": "das is not available for hf_linear models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use probe_train / dir_diffmeans with patch_sweep (residual-level).",
+   "secs": 0.08
+  },
+  "dataset_acts": {
+   "op": "dataset_acts",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "dataset_add": {
+   "op": "dataset_add",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "dataset_drop": {
+   "op": "dataset_drop",
+   "status": "ran",
+   "secs": 0.28
+  },
+  "dataset_eval": {
+   "op": "dataset_eval",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "|dataset mean (one item) - run metric| = 0.00e+00",
+   "secs": 0.22
+  },
+  "dataset_from_contexts": {
+   "op": "dataset_from_contexts",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "dataset_show": {
+   "op": "dataset_show",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "diff_run": {
+   "op": "diff_run",
+   "status": "refused",
+   "error": "488 checkpoint tensors have no parameter in the base (e.g. ['model.language_model.embed_tokens.weight', 'model.language_model.layers.0.input_layernorm.weight', 'model.language_model.layers.0.linear_attn.A_log', 'model.language_model.layers.0.linear_attn.conv1d.weight', 'model.language_model.layers.0.linear_attn.dt_bias']): another architecture? strict=false skips them",
+   "in_setup": true,
+   "secs": 0.46
+  },
+  "dir_cos": {
+   "op": "dir_cos",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "cos(d, d) - 1 = 1.19e-07",
+   "secs": 0.08
+  },
+  "dir_diffmeans": {
+   "op": "dir_diffmeans",
+   "status": "ran",
+   "secs": 1.15
+  },
+  "dir_jlens": {
+   "op": "dir_jlens",
+   "status": "ran",
+   "secs": 0.63
+  },
+  "dir_lda": {
+   "op": "dir_lda",
+   "status": "ran",
+   "secs": 0.19
+  },
+  "dir_optimize": {
+   "op": "dir_optimize",
+   "status": "ran",
+   "secs": 2.06
+  },
+  "dir_project": {
+   "op": "dir_project",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "proj(p) - proj(q) - ||diffmeans(p, q)|| = 5.96e-08",
+   "secs": 0.84
+  },
+  "dir_save": {
+   "op": "dir_save",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "dir_show": {
+   "op": "dir_show",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "dir_tokens": {
+   "op": "dir_tokens",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "dir_vocab": {
+   "op": "dir_vocab",
+   "status": "ran",
+   "secs": 0.82
+  },
+  "dla": {
+   "op": "dla",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "|sum(contrib) + embed + const - actual| = 2.64e-06",
+   "secs": 0.26
+  },
+  "edit_apply": {
+   "op": "edit_apply",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.19
+  },
+  "edit_begin": {
+   "op": "edit_begin",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "edit_check_inert": {
+   "op": "edit_check_inert",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "zero-delta session: inert=True, max |d logp| = 0.0",
+   "secs": 0.24
+  },
+  "edit_eval": {
+   "op": "edit_eval",
+   "status": "ran",
+   "secs": 0.21
+  },
+  "edit_export": {
+   "op": "edit_export",
+   "status": "ran",
+   "secs": 0.12
+  },
+  "edit_export_lora": {
+   "op": "edit_export_lora",
+   "status": "refused",
+   "error": "edit_export_lora is not available for hf_linear models: this export / edit-as-intervention path is written for HF softmax decoder layers. Use edit_export (full weights).",
+   "secs": 0.1
+  },
+  "edit_from_model": {
+   "op": "edit_from_model",
+   "status": "refused",
+   "error": "488 checkpoint tensors have no parameter in the base (e.g. ['model.language_model.embed_tokens.weight', 'model.language_model.layers.0.input_layernorm.weight', 'model.language_model.layers.0.linear_attn.A_log', 'model.language_model.layers.0.linear_attn.conv1d.weight', 'model.language_model.layers.0.linear_attn.dt_bias']): another architecture? strict=false skips them",
+   "secs": 0.09
+  },
+  "edit_head_dir": {
+   "op": "edit_head_dir",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "pos_ctxs == neg_ctxs gives norm 0.00e+00",
+   "secs": 0.88
+  },
+  "edit_import": {
+   "op": "edit_import",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "reproduced=True; max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.23
+  },
+  "edit_ivs": {
+   "op": "edit_ivs",
+   "status": "refused",
+   "error": "edit_ivs is not available for hf_linear models: this export / edit-as-intervention path is written for HF softmax decoder layers. Use the engine's own run / head_sweep.",
+   "secs": 0.12
+  },
+  "edit_keep": {
+   "op": "edit_keep",
+   "status": "ran",
+   "secs": 0.1
+  },
+  "edit_lstsq": {
+   "op": "edit_lstsq",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.28
+  },
+  "edit_rollback": {
+   "op": "edit_rollback",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "bit_exact_base=True; max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.18
+  },
+  "edit_status": {
+   "op": "edit_status",
+   "status": "ran",
+   "secs": 0.11
+  },
+  "eraser_fit": {
+   "op": "eraser_fit",
+   "status": "ran",
+   "secs": 0.39
+  },
+  "generate": {
+   "op": "generate",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "generate text == run(generate=3): ' Yes, the' vs ' Yes, the'",
+   "secs": 0.46
+  },
+  "head_ov": {
+   "op": "head_ov",
+   "status": "refused",
+   "error": "head_ov is not available for hf_linear layer 0 (delta): the layer is not softmax attention (no pattern, no per-head q/k/v scores). Use dla (per-head direct effect).",
+   "secs": 0.08
+  },
+  "head_part_patch": {
+   "op": "head_part_patch",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |metric change| of every part patched where src == dst = 0.00e+00",
+   "secs": 0.36
+  },
+  "head_qk": {
+   "op": "head_qk",
+   "status": "refused",
+   "error": "head_qk is not available for hf_linear models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use dla and head_sweep.",
+   "secs": 0.08
+  },
+  "head_sources": {
+   "op": "head_sources",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "recon rel err 1.5e-07; |dla sum - actual| 7.5e-09",
+   "secs": 0.13
+  },
+  "head_stats": {
+   "op": "head_stats",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "recon rel err 5.08e-07",
+   "secs": 0.28
+  },
+  "head_sweep": {
+   "op": "head_sweep",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |metric change| = 7.63e-06 (max |recovery| 3.09e-05; patch where src == dst)",
+   "secs": 0.3
+  },
+  "info": {
+   "op": "info",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "journal": {
+   "op": "journal",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "kernel_sweep": {
+   "op": "kernel_sweep",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |metric change| = 0.00e+00 (max |recovery| 0.00e+00; patch where src == dst)",
+   "secs": 0.22
+  },
+  "lens": {
+   "op": "lens",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "last-layer lens logit diff vs run metric: 3.38e-04",
+   "secs": 0.22
+  },
+  "lens_fit": {
+   "op": "lens_fit",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "tuned lens at identity init (steps=0) vs logit lens: 0.00e+00",
+   "secs": 0.53
+  },
+  "metric_add": {
+   "op": "metric_add",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "metric_show": {
+   "op": "metric_show",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "mlp_cov": {
+   "op": "mlp_cov",
+   "status": "ran",
+   "secs": 0.8
+  },
+  "mlp_key": {
+   "op": "mlp_key",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "neuron": {
+   "op": "neuron",
+   "status": "ran",
+   "secs": 1.71
+  },
+  "note": {
+   "op": "note",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "patch_sweep": {
+   "op": "patch_sweep",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "prefix patch max |metric change| = 3.81e-06; full layer-0 patch: |m - m_src| = 3.81e-06 (rec 0.999985)",
+   "secs": 0.22
+  },
+  "path_patch": {
+   "op": "path_patch",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |metric change| = 0.00e+00 (max |recovery| 0.00e+00; patch where src == dst)",
+   "secs": 0.36
+  },
+  "path_sweep": {
+   "op": "path_sweep",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |metric change| = 9.54e-07 (max |recovery| 3.86e-06; patch where src == dst)",
+   "secs": 0.27
+  },
+  "precision": {
+   "op": "precision",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "probe_train": {
+   "op": "probe_train",
+   "status": "ran",
+   "secs": 0.52
+  },
+  "qk_attrib": {
+   "op": "qk_attrib",
+   "status": "refused",
+   "error": "qk_attrib is not available for hf_linear models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use dla and head_sweep.",
+   "secs": 0.08
+  },
+  "run": {
+   "op": "run",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "|metric with prefix self-patch - clean| = 2.86e-06",
+   "secs": 0.18
+  },
+  "state_attn": {
+   "op": "state_attn",
+   "status": "ran",
+   "secs": 0.13
+  },
+  "state_sweep": {
+   "op": "state_sweep",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "removing an empty entry set: max |change| = 0.00e+00",
+   "secs": 0.17
+  },
+  "trace": {
+   "op": "trace",
+   "status": "ran",
+   "secs": 0.08
+  },
+  "unembed_dir": {
+   "op": "unembed_dir",
+   "status": "ran",
+   "secs": 1.46
+  },
+  "verbalize": {
+   "op": "verbalize",
+   "status": "ran",
+   "secs": 0.34
+  },
+  "weights_edit": {
+   "op": "weights_edit",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.17
+  },
+  "weights_reset": {
+   "op": "weights_reset",
+   "status": "ok",
+   "identity_ok": true,
+   "identity": "max |d logp| = 0.00e+00 vs base (zero-delta edit)",
+   "secs": 0.16
+  },
+  "write_gain": {
+   "op": "write_gain",
+   "status": "ran",
+   "secs": 0.56
+  },
+  "write_strength": {
+   "op": "write_strength",
+   "status": "ran",
+   "secs": 0.33
+  }
+ },
+ "job": "378360",
+ "secs": 36.0,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "torch": "2.15.0+cu132",
+ "when": "2026-11-27T11:44:44"
+}

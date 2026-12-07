@@ -1,0 +1,421 @@
+{
+ "environment": {
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "precision": "fp32 (TF32 off)",
+  "torch": "2.15.0+cu132",
+  "transformers": "5.22.1",
+  "nnsight": "0.8.4",
+  "nnterp": "2.0.0",
+  "interpctl_commit": "0.1.0 (pre-release tree e7b184e)",
+  "date": "2026-11-27",
+  "python": "3.11.14",
+  "same_gpu_all_runs": true,
+  "protocol": "one untimed warm-up run, then the median / min of n_runs timed runs (5; 1 if the warm-up took > 600 s); each run = every forward from token ids to the [layers, heads] recovery array; interpctl's activation cache cleared before each run"
+ },
+ "entries": [
+  {
+   "model": "Qwen/Qwen3-1.7B",
+   "context": "case1",
+   "context_label": "case 1: Eiffel Tower -> Colosseum, ' Paris' vs ' Rome' (short prompt)",
+   "context_tokens": 13,
+   "layers": 28,
+   "heads_per_layer": 16,
+   "heads": 448,
+   "metric": "logit(' Paris') - logit(' Rome') at the last token",
+   "m_src": 22.484851837158203,
+   "m_dst": -18.578426361083984,
+   "top3_heads_interpctl": [
+    [
+     20,
+     13,
+     0.4046
+    ],
+    [
+     27,
+     15,
+     0.1287
+    ],
+    [
+     26,
+     0,
+     0.0811
+    ]
+   ],
+   "implementations": [
+    {
+     "key": "interpctl",
+     "label": "interpctl head_sweep (Engine, in-process)",
+     "median_s": 2.0644,
+     "min_s": 2.0611,
+     "n_runs": 5,
+     "runs_s": [
+      2.0644,
+      2.065,
+      2.0612,
+      2.0611,
+      2.2315
+     ],
+     "max_abs_diff_vs_interpctl": 0.0,
+     "tokens_src": 13,
+     "tokens_dst": 13
+    },
+    {
+     "key": "naive",
+     "label": "plain nnsight: one trace per head, full prompt each time",
+     "median_s": 12.4617,
+     "min_s": 12.4559,
+     "n_runs": 5,
+     "runs_s": [
+      12.4693,
+      12.4599,
+      12.4626,
+      12.4617,
+      12.4559
+     ],
+     "max_abs_diff_vs_interpctl": 7.431841651235702e-07,
+     "tokens_src": 13,
+     "tokens_dst": 13
+    },
+    {
+     "key": "batched",
+     "label": "plain nnsight: 64 heads per trace, full prompt each time",
+     "median_s": 1.1134,
+     "min_s": 1.1131,
+     "n_runs": 5,
+     "runs_s": [
+      1.1131,
+      1.1136,
+      1.1134,
+      1.1134,
+      1.1133
+     ],
+     "max_abs_diff_vs_interpctl": 2.1366544747304e-06,
+     "tokens_src": 13,
+     "tokens_dst": 13,
+     "heads_per_trace": 64
+    },
+    {
+     "key": "prefix",
+     "label": "plain nnsight + hand-written prefix-KV reuse: suffix only, 64 heads per trace",
+     "median_s": 0.3131,
+     "min_s": 0.3128,
+     "n_runs": 5,
+     "runs_s": [
+      0.3134,
+      0.3128,
+      0.3128,
+      0.3131,
+      0.3131
+     ],
+     "max_abs_diff_vs_interpctl": 1.9022737248013122e-06,
+     "tokens_src": 13,
+     "tokens_dst": 13,
+     "heads_per_trace": 64
+    }
+   ]
+  },
+  {
+   "model": "Qwen/Qwen3-1.7B",
+   "context": "long357",
+   "context_label": "long prompt: 'red' vs 'black' lamp, ' yes' vs ' no' (the earlier bench's contexts)",
+   "context_tokens": 357,
+   "layers": 28,
+   "heads_per_layer": 16,
+   "heads": 448,
+   "metric": "logit(' yes') - logit(' no') at the last token",
+   "m_src": 6.040470600128174,
+   "m_dst": 1.8927955627441406,
+   "top3_heads_interpctl": [
+    [
+     17,
+     1,
+     0.1698
+    ],
+    [
+     19,
+     7,
+     -0.1609
+    ],
+    [
+     18,
+     15,
+     0.1253
+    ]
+   ],
+   "implementations": [
+    {
+     "key": "interpctl",
+     "label": "interpctl head_sweep (Engine, in-process)",
+     "median_s": 1.1849,
+     "min_s": 1.1537,
+     "n_runs": 5,
+     "runs_s": [
+      1.1849,
+      1.1542,
+      1.1537,
+      1.1856,
+      1.379
+     ],
+     "max_abs_diff_vs_interpctl": 0.0,
+     "tokens_src": 357,
+     "tokens_dst": 357
+    },
+    {
+     "key": "naive",
+     "label": "plain nnsight: one trace per head, full prompt each time",
+     "median_s": 35.029,
+     "min_s": 35.028,
+     "n_runs": 5,
+     "runs_s": [
+      35.0307,
+      35.0293,
+      35.029,
+      35.028,
+      35.0285
+     ],
+     "max_abs_diff_vs_interpctl": 1.379579933774767e-05,
+     "tokens_src": 357,
+     "tokens_dst": 357
+    },
+    {
+     "key": "batched",
+     "label": "plain nnsight: 64 heads per trace, full prompt each time",
+     "median_s": 25.6859,
+     "min_s": 25.6847,
+     "n_runs": 5,
+     "runs_s": [
+      25.6879,
+      25.6876,
+      25.6855,
+      25.6859,
+      25.6847
+     ],
+     "max_abs_diff_vs_interpctl": 4.04676498894657e-05,
+     "tokens_src": 357,
+     "tokens_dst": 357,
+     "heads_per_trace": 64
+    },
+    {
+     "key": "prefix",
+     "label": "plain nnsight + hand-written prefix-KV reuse: suffix only, 64 heads per trace",
+     "median_s": 0.4987,
+     "min_s": 0.4987,
+     "n_runs": 5,
+     "runs_s": [
+      0.4987,
+      0.4987,
+      0.4987,
+      0.4988,
+      0.4987
+     ],
+     "max_abs_diff_vs_interpctl": 2.330955190445183e-05,
+     "tokens_src": 357,
+     "tokens_dst": 357,
+     "heads_per_trace": 64
+    }
+   ]
+  },
+  {
+   "model": "Qwen/Qwen3-8B",
+   "context": "case1",
+   "context_label": "case 1: Eiffel Tower -> Colosseum, ' Paris' vs ' Rome' (short prompt)",
+   "context_tokens": 13,
+   "layers": 36,
+   "heads_per_layer": 32,
+   "heads": 1152,
+   "metric": "logit(' Paris') - logit(' Rome') at the last token",
+   "m_src": 22.186349868774414,
+   "m_dst": -24.136241912841797,
+   "top3_heads_interpctl": [
+    [
+     24,
+     26,
+     0.2085
+    ],
+    [
+     31,
+     3,
+     0.1656
+    ],
+    [
+     26,
+     20,
+     0.0575
+    ]
+   ],
+   "implementations": [
+    {
+     "key": "interpctl",
+     "label": "interpctl head_sweep (Engine, in-process)",
+     "median_s": 18.5868,
+     "min_s": 18.582,
+     "n_runs": 5,
+     "runs_s": [
+      18.5868,
+      18.582,
+      18.7491,
+      18.6379,
+      18.5857
+     ],
+     "max_abs_diff_vs_interpctl": 0.0,
+     "tokens_src": 13,
+     "tokens_dst": 13
+    },
+    {
+     "key": "naive",
+     "label": "plain nnsight: one trace per head, full prompt each time",
+     "median_s": 50.1926,
+     "min_s": 50.1894,
+     "n_runs": 5,
+     "runs_s": [
+      50.1926,
+      50.2394,
+      50.5946,
+      50.1925,
+      50.1894
+     ],
+     "max_abs_diff_vs_interpctl": 1.1529096206560653e-06,
+     "tokens_src": 13,
+     "tokens_dst": 13
+    },
+    {
+     "key": "batched",
+     "label": "plain nnsight: 64 heads per trace, full prompt each time",
+     "median_s": 12.2786,
+     "min_s": 12.2772,
+     "n_runs": 5,
+     "runs_s": [
+      12.2786,
+      12.2772,
+      12.2794,
+      12.2868,
+      12.2783
+     ],
+     "max_abs_diff_vs_interpctl": 3.0058000824247804e-06,
+     "tokens_src": 13,
+     "tokens_dst": 13,
+     "heads_per_trace": 64
+    },
+    {
+     "key": "prefix",
+     "label": "plain nnsight + hand-written prefix-KV reuse: suffix only, 64 heads per trace",
+     "median_s": 1.7143,
+     "min_s": 1.7139,
+     "n_runs": 5,
+     "runs_s": [
+      1.7144,
+      1.7139,
+      1.7143,
+      1.7142,
+      1.7145
+     ],
+     "max_abs_diff_vs_interpctl": 2.635187607183848e-06,
+     "tokens_src": 13,
+     "tokens_dst": 13,
+     "heads_per_trace": 64
+    }
+   ]
+  },
+  {
+   "model": "Qwen/Qwen3-8B",
+   "context": "long357",
+   "context_label": "long prompt: 'red' vs 'black' lamp, ' yes' vs ' no' (the earlier bench's contexts)",
+   "context_tokens": 357,
+   "layers": 36,
+   "heads_per_layer": 32,
+   "heads": 1152,
+   "metric": "logit(' yes') - logit(' no') at the last token",
+   "m_src": 0.7038631439208984,
+   "m_dst": -4.124238967895508,
+   "top3_heads_interpctl": [
+    [
+     22,
+     5,
+     0.1743
+    ],
+    [
+     23,
+     25,
+     0.1469
+    ],
+    [
+     27,
+     8,
+     0.1029
+    ]
+   ],
+   "implementations": [
+    {
+     "key": "interpctl",
+     "label": "interpctl head_sweep (Engine, in-process)",
+     "median_s": 5.856,
+     "min_s": 5.8147,
+     "n_runs": 5,
+     "runs_s": [
+      6.0391,
+      5.8147,
+      5.856,
+      5.8387,
+      5.912
+     ],
+     "max_abs_diff_vs_interpctl": 0.0,
+     "tokens_src": 357,
+     "tokens_dst": 357
+    },
+    {
+     "key": "naive",
+     "label": "plain nnsight: one trace per head, full prompt each time",
+     "median_s": 387.6873,
+     "min_s": 387.6668,
+     "n_runs": 5,
+     "runs_s": [
+      388.039,
+      387.6668,
+      387.6807,
+      388.1033,
+      387.6873
+     ],
+     "max_abs_diff_vs_interpctl": 5.530719989128196e-06,
+     "tokens_src": 357,
+     "tokens_dst": 357
+    },
+    {
+     "key": "batched",
+     "label": "plain nnsight: 64 heads per trace, full prompt each time",
+     "median_s": 314.8385,
+     "min_s": 314.8338,
+     "n_runs": 5,
+     "runs_s": [
+      314.839,
+      314.8385,
+      314.8338,
+      314.9408,
+      314.8338
+     ],
+     "max_abs_diff_vs_interpctl": 2.133277710092299e-05,
+     "tokens_src": 357,
+     "tokens_dst": 357,
+     "heads_per_trace": 64
+    },
+    {
+     "key": "prefix",
+     "label": "plain nnsight + hand-written prefix-KV reuse: suffix only, 64 heads per trace",
+     "median_s": 3.0066,
+     "min_s": 3.0064,
+     "n_runs": 5,
+     "runs_s": [
+      3.0072,
+      3.0064,
+      3.0066,
+      3.0064,
+      3.0067
+     ],
+     "max_abs_diff_vs_interpctl": 2.3701758790886402e-05,
+     "tokens_src": 357,
+     "tokens_dst": 357,
+     "heads_per_trace": 64
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+[project]
+name = "interpctl"
+version = "0.1.0"
+description = "A persistent model server and CLI for running mechanistic-interpretability operations one call at a time, with built-in controls and identity checks; built so coding agents can drive it."
+readme = "README.md"
+requires-python = ">=3.11"  # transformers 5.22 needs 3.11
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Kirill Dubovikov" }]
+keywords = ["interpretability", "mechanistic-interpretability", "activation-patching", "transformers", "llm", "agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.4",
+    "transformers>=5.22,<5.23",  # transformers 5 attention / masking interfaces, Qwen3.5 classes; 5.23.0 breaks the Qwen3.5-hybrid paths
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "safetensors>=0.4",
+    "huggingface_hub>=0.30",
+    "nnsight>=0.8.4",  # the execution layer: every forward is an nnsight trace
+    "nnterp>=2.0",  # one module vocabulary across HF families (StandardizedTransformer)
+]
+
+[project.optional-dependencies]
+fla = ["flash-linear-attention>=0.6"]  # fla DeltaNet / Gated DeltaNet / RWKV-7 / transformer models (CUDA)
+lora = ["peft>=0.13"]  # `edit_export_lora`: peft writes the adapter config and loads / merges the adapter for the verify round trip
+examples = ["peft>=0.13"]  # `verbalize reader=oracle` (PEFT adapters); examples/vllm needs a separate vLLM environment
+dev = ["pytest>=8", "build>=1.2", "peft>=0.13", "ruff>=0.6"]
+
+[project.scripts]
+interpctl = "interpctl.cli:main"
+
+[project.urls]
+Homepage = "https://kdubovikov.github.io/interpctl/"
+Repository = "https://github.com/kdubovikov/interpctl"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/interpctl"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/interpctl", "tests", "scripts", "docs", "README.md", "CONTRIBUTING.md", "CITATION.cff", "THIRD_PARTY_NOTICES.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: builds wheels / venvs or needs a GPU", "clean_install: installs the built wheel into a fresh venv"]
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E741", "E731"]  # `l` is the layer index everywhere; short lambdas are used as local helpers

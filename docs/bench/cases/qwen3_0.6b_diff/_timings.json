@@ -1,0 +1,11 @@
+{
+ "ctx_capital": 0.34,
+ "ctx_who": 0.28,
+ "ctx_phish": 0.29,
+ "ctx_fact": 0.29,
+ "from_model": 8.75,
+ "diff_run": 2.98,
+ "dir_vocab": 0.53,
+ "edit_rollback": 1.85,
+ "info": 0.31
+}

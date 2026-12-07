@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "interpctl: tested interpretability methods for researchers and coding agents"
+type: software
+authors:
+  - family-names: "Dubovikov"
+    given-names: "Kirill"
+version: 0.1.0
+date-released: "2026-12-01"
+repository-code: "https://github.com/kdubovikov/interpctl"
+url: "https://kdubovikov.github.io/interpctl/"
+license: Apache-2.0

@@ -1,0 +1,5 @@
+{
+ "family_col": "fla_gdn",
+ "model": "mock-fla-gdn",
+ "unavailable": "fla is not installed (laptop); the fla mocks also need CUDA"
+}

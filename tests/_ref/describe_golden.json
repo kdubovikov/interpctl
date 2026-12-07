@@ -1,0 +1,681 @@
+{
+ "gemma2": {
+  "H": 4,
+  "KV": 2,
+  "L": 4,
+  "base": "model",
+  "d": 64,
+  "embed": "model.embed_tokens",
+  "family": "hf_softmax",
+  "final_norm": "model.norm",
+  "flags": {
+   "backend": true,
+   "chat": true,
+   "drop_mask": false,
+   "edges": true,
+   "generate": true,
+   "head_math": true,
+   "hf_attention": true,
+   "input_norm": true,
+   "prefix_cache": true,
+   "rope_positions": true,
+   "separate_qkv": true,
+   "token_embed_input": true,
+   "uniform_heads": true,
+   "vfirst": false
+  },
+  "hd": 16,
+  "heads": [
+   [
+    4,
+    16
+   ],
+   [
+    4,
+    16
+   ],
+   [
+    4,
+    16
+   ],
+   [
+    4,
+    16
+   ]
+  ],
+  "hybrid": false,
+  "kind": [
+   "softmax",
+   "softmax",
+   "softmax",
+   "softmax"
+  ],
+  "kv": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "layers": "model.layers",
+  "ln_attn": [
+   "model.layers.0.input_layernorm",
+   "model.layers.1.input_layernorm",
+   "model.layers.2.input_layernorm",
+   "model.layers.3.input_layernorm"
+  ],
+  "ln_mlp": [
+   "model.layers.0.post_attention_layernorm",
+   "model.layers.1.post_attention_layernorm",
+   "model.layers.2.post_attention_layernorm",
+   "model.layers.3.post_attention_layernorm"
+  ],
+  "mixer": [
+   "model.layers.0.self_attn",
+   "model.layers.1.self_attn",
+   "model.layers.2.self_attn",
+   "model.layers.3.self_attn"
+  ],
+  "mlp": [
+   "model.layers.0.mlp",
+   "model.layers.1.mlp",
+   "model.layers.2.mlp",
+   "model.layers.3.mlp"
+  ],
+  "oproj": [
+   "model.layers.0.self_attn.o_proj",
+   "model.layers.1.self_attn.o_proj",
+   "model.layers.2.self_attn.o_proj",
+   "model.layers.3.self_attn.o_proj"
+  ],
+  "paths": [
+   {
+    "kind": "softmax",
+    "ln_attn": "input_layernorm",
+    "ln_mlp": "post_attention_layernorm",
+    "mixer": "self_attn",
+    "mlp": "mlp",
+    "oproj": "self_attn.o_proj"
+   },
+   {
+    "kind": "softmax",
+    "ln_attn": "input_layernorm",
+    "ln_mlp": "post_attention_layernorm",
+    "mixer": "self_attn",
+    "mlp": "mlp",
+    "oproj": "self_attn.o_proj"
+   },
+   {
+    "kind": "softmax",
+    "ln_attn": "input_layernorm",
+    "ln_mlp": "post_attention_layernorm",
+    "mixer": "self_attn",
+    "mlp": "mlp",
+    "oproj": "self_attn.o_proj"
+   },
+   {
+    "kind": "softmax",
+    "ln_attn": "input_layernorm",
+    "ln_mlp": "post_attention_layernorm",
+    "mixer": "self_attn",
+    "mlp": "mlp",
+    "oproj": "self_attn.o_proj"
+   }
+  ],
+  "reuse_reason": null,
+  "row_cache_bytes": [
+   1024,
+   17408,
+   102400
+  ]
+ },
+ "llama": {
+  "H": 4,
+  "KV": 2,
+  "L": 4,
+  "base": "model",
+  "d": 64,
+  "embed": "model.embed_tokens",
+  "family": "hf_softmax",
+  "final_norm": "model.norm",
+  "flags": {
+   "backend": true,
+   "chat": true,
+   "drop_mask": false,
+   "edges": true,
+   "generate": true,
+   "head_math": true,
+   "hf_attention": true,
+   "input_norm": true,
+   "prefix_cache": true,
+   "rope_positions": true,
+   "separate_qkv": true,
+   "token_embed_input": true,
+   "uniform_heads": true,
+   "vfirst": false
+  },
+  "hd": 16,
+  "heads": [
+   [
+    4,
+    16
+   ],
+   [
+    4,
+    16
+   ],
+   [
+    4,
+    16
+   ],
+   [
+    4,
+    16
+   ]
+  ],
+  "hybrid": false,
+  "kind": [
+   "softmax",
+   "softmax",
+   "softmax",
+   "softmax"
+  ],
+  "kv": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "layers": "model.layers",
+  "ln_attn": [
+   "model.layers.0.input_layernorm",
+   "model.layers.1.input_layernorm",
+   "model.layers.2.input_layernorm",
+   "model.layers.3.input_layernorm"
+  ],
+  "ln_mlp": [
+   "model.layers.0.post_attention_layernorm",
+   "model.layers.1.post_attention_layernorm",
+   "model.layers.2.post_attention_layernorm",
+   "model.layers.3.post_attention_layernorm"
+  ],
+  "mixer": [
+   "model.layers.0.self_attn",
+   "model.layers.1.self_attn",
+   "model.layers.2.self_attn",
+   "model.layers.3.self_attn"
+  ],
+  "mlp": [
+   "model.layers.0.mlp",
+   "model.layers.1.mlp",
+   "model.layers.2.mlp",
+   "model.layers.3.mlp"
+  ],
+  "oproj": [
+   "model.layers.0.self_attn.o_proj",
+   "model.layers.1.self_attn.o_proj",
+   "model.layers.2.self_attn.o_proj",
+   "model.layers.3.self_attn.o_proj"
+  ],
+  "paths": [
+   {
+    "kind": "softmax",
+    "ln_attn": "input_layernorm",
+    "ln_mlp": "post_attention_layernorm",
+    "mixer": "self_attn",
+    "mlp": "mlp",
+    "oproj": "self_attn.o_proj"
+   },
+   {
+    "kind": "softmax",
+    "ln_attn": "input_layernorm",
+    "ln_mlp": "post_attention_layernorm",
+    "mixer": "self_attn",
+    "mlp": "mlp",
+    "oproj": "self_attn.o_proj"
+   },
+   {
+    "kind": "softmax",
+    "ln_attn": "input_layernorm",
+    "ln_mlp": "post_attention_layernorm",
+    "mixer": "self_attn",
+    "mlp": "mlp",
+    "oproj": "self_attn.o_proj"
+   },
+   {
+    "kind": "softmax",
+    "ln_attn": "input_layernorm",
+    "ln_mlp": "post_attention_layernorm",
+    "mixer": "self_attn",
+    "mlp": "mlp",
+    "oproj": "self_attn.o_proj"
+   }
+  ],
+  "reuse_reason": null,
+  "row_cache_bytes": [
+   1024,
+   17408,
+   102400
+  ]
+ },
+ "mamba2": {
+  "H": 4,
+  "KV": 4,
+  "L": 2,
+  "base": "backbone",
+  "d": 64,
+  "embed": "backbone.embeddings",
+  "family": "hf_mamba2",
+  "final_norm": "backbone.norm_f",
+  "flags": {
+   "backend": false,
+   "chat": true,
+   "drop_mask": true,
+   "edges": false,
+   "generate": false,
+   "head_math": false,
+   "hf_attention": false,
+   "input_norm": true,
+   "prefix_cache": false,
+   "rope_positions": false,
+   "separate_qkv": false,
+   "token_embed_input": true,
+   "uniform_heads": true,
+   "vfirst": false
+  },
+  "hd": 32,
+  "heads": [
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ]
+  ],
+  "hybrid": false,
+  "kind": [
+   "ssd",
+   "ssd"
+  ],
+  "kv": [
+   4,
+   4
+  ],
+  "layers": "backbone.layers",
+  "ln_attn": [
+   "backbone.layers.0.norm",
+   "backbone.layers.1.norm"
+  ],
+  "ln_mlp": [
+   null,
+   null
+  ],
+  "mixer": [
+   "backbone.layers.0.mixer",
+   "backbone.layers.1.mixer"
+  ],
+  "mlp": [
+   null,
+   null
+  ],
+  "oproj": [
+   "backbone.layers.0.mixer.out_proj",
+   "backbone.layers.1.mixer.out_proj"
+  ],
+  "paths": [
+   {
+    "kind": "ssd",
+    "ln_attn": "norm",
+    "ln_mlp": null,
+    "mixer": "mixer",
+    "mlp": null,
+    "oproj": "mixer.out_proj"
+   },
+   {
+    "kind": "ssd",
+    "ln_attn": "norm",
+    "ln_mlp": null,
+    "mixer": "mixer",
+    "mlp": null,
+    "oproj": "mixer.out_proj"
+   }
+  ],
+  "reuse_reason": "HF Mamba2 keeps cache_params / cache_position, not past_key_values",
+  "row_cache_bytes": [
+   21504,
+   21504,
+   21504
+  ]
+ },
+ "qwen3": {
+  "H": 4,
+  "KV": 2,
+  "L": 4,
+  "base": "model",
+  "d": 64,
+  "embed": "model.embed_tokens",
+  "family": "hf_softmax",
+  "final_norm": "model.norm",
+  "flags": {
+   "backend": true,
+   "chat": true,
+   "drop_mask": false,
+   "edges": true,
+   "generate": true,
+   "head_math": true,
+   "hf_attention": true,
+   "input_norm": true,
+   "prefix_cache": true,
+   "rope_positions": true,
+   "separate_qkv": true,
+   "token_embed_input": true,
+   "uniform_heads": true,
+   "vfirst": false
+  },
+  "hd": 16,
+  "heads": [
+   [
+    4,
+    16
+   ],
+   [
+    4,
+    16
+   ],
+   [
+    4,
+    16
+   ],
+   [
+    4,
+    16
+   ]
+  ],
+  "hybrid": false,
+  "kind": [
+   "softmax",
+   "softmax",
+   "softmax",
+   "softmax"
+  ],
+  "kv": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "layers": "model.layers",
+  "ln_attn": [
+   "model.layers.0.input_layernorm",
+   "model.layers.1.input_layernorm",
+   "model.layers.2.input_layernorm",
+   "model.layers.3.input_layernorm"
+  ],
+  "ln_mlp": [
+   "model.layers.0.post_attention_layernorm",
+   "model.layers.1.post_attention_layernorm",
+   "model.layers.2.post_attention_layernorm",
+   "model.layers.3.post_attention_layernorm"
+  ],
+  "mixer": [
+   "model.layers.0.self_attn",
+   "model.layers.1.self_attn",
+   "model.layers.2.self_attn",
+   "model.layers.3.self_attn"
+  ],
+  "mlp": [
+   "model.layers.0.mlp",
+   "model.layers.1.mlp",
+   "model.layers.2.mlp",
+   "model.layers.3.mlp"
+  ],
+  "oproj": [
+   "model.layers.0.self_attn.o_proj",
+   "model.layers.1.self_attn.o_proj",
+   "model.layers.2.self_attn.o_proj",
+   "model.layers.3.self_attn.o_proj"
+  ],
+  "paths": [
+   {
+    "kind": "softmax",
+    "ln_attn": "input_layernorm",
+    "ln_mlp": "post_attention_layernorm",
+    "mixer": "self_attn",
+    "mlp": "mlp",
+    "oproj": "self_attn.o_proj"
+   },
+   {
+    "kind": "softmax",
+    "ln_attn": "input_layernorm",
+    "ln_mlp": "post_attention_layernorm",
+    "mixer": "self_attn",
+    "mlp": "mlp",
+    "oproj": "self_attn.o_proj"
+   },
+   {
+    "kind": "softmax",
+    "ln_attn": "input_layernorm",
+    "ln_mlp": "post_attention_layernorm",
+    "mixer": "self_attn",
+    "mlp": "mlp",
+    "oproj": "self_attn.o_proj"
+   },
+   {
+    "kind": "softmax",
+    "ln_attn": "input_layernorm",
+    "ln_mlp": "post_attention_layernorm",
+    "mixer": "self_attn",
+    "mlp": "mlp",
+    "oproj": "self_attn.o_proj"
+   }
+  ],
+  "reuse_reason": null,
+  "row_cache_bytes": [
+   1024,
+   17408,
+   102400
+  ]
+ },
+ "qwen35_hybrid": {
+  "H": 4,
+  "KV": 4,
+  "L": 3,
+  "base": "model",
+  "d": 64,
+  "embed": "model.embed_tokens",
+  "family": "hf_linear",
+  "final_norm": "model.norm",
+  "flags": {
+   "backend": false,
+   "chat": true,
+   "drop_mask": false,
+   "edges": false,
+   "generate": true,
+   "head_math": false,
+   "hf_attention": false,
+   "input_norm": true,
+   "prefix_cache": false,
+   "rope_positions": false,
+   "separate_qkv": true,
+   "token_embed_input": true,
+   "uniform_heads": false,
+   "vfirst": false
+  },
+  "hd": 16,
+  "heads": [
+   [
+    4,
+    16
+   ],
+   [
+    2,
+    32
+   ],
+   [
+    4,
+    16
+   ]
+  ],
+  "hybrid": true,
+  "kind": [
+   "delta",
+   "softmax",
+   "delta"
+  ],
+  "kv": [
+   4,
+   1,
+   4
+  ],
+  "layers": "model.layers",
+  "ln_attn": [
+   "model.layers.0.input_layernorm",
+   "model.layers.1.input_layernorm",
+   "model.layers.2.input_layernorm"
+  ],
+  "ln_mlp": [
+   "model.layers.0.post_attention_layernorm",
+   "model.layers.1.post_attention_layernorm",
+   "model.layers.2.post_attention_layernorm"
+  ],
+  "mixer": [
+   "model.layers.0.linear_attn",
+   "model.layers.1.self_attn",
+   "model.layers.2.linear_attn"
+  ],
+  "mlp": [
+   "model.layers.0.mlp",
+   "model.layers.1.mlp",
+   "model.layers.2.mlp"
+  ],
+  "oproj": [
+   "model.layers.0.linear_attn.out_proj",
+   "model.layers.1.self_attn.o_proj",
+   "model.layers.2.linear_attn.out_proj"
+  ],
+  "paths": [
+   {
+    "kind": "delta",
+    "ln_attn": "input_layernorm",
+    "ln_mlp": "post_attention_layernorm",
+    "mixer": "linear_attn",
+    "mlp": "mlp",
+    "oproj": "linear_attn.out_proj"
+   },
+   {
+    "kind": "softmax",
+    "ln_attn": "input_layernorm",
+    "ln_mlp": "post_attention_layernorm",
+    "mixer": "self_attn",
+    "mlp": "mlp",
+    "oproj": "self_attn.o_proj"
+   },
+   {
+    "kind": "delta",
+    "ln_attn": "input_layernorm",
+    "ln_mlp": "post_attention_layernorm",
+    "mixer": "linear_attn",
+    "mlp": "mlp",
+    "oproj": "linear_attn.out_proj"
+   }
+  ],
+  "reuse_reason": "a hybrid's softmax layers run kvmask.attend, which assumes Tq == Tk",
+  "row_cache_bytes": [
+   12544,
+   16640,
+   37888
+  ]
+ },
+ "qwen3next_linear": {
+  "H": 2,
+  "KV": 2,
+  "L": 2,
+  "base": "model",
+  "d": 64,
+  "embed": "model.embed_tokens",
+  "family": "hf_linear",
+  "final_norm": "model.norm",
+  "flags": {
+   "backend": false,
+   "chat": true,
+   "drop_mask": false,
+   "edges": false,
+   "generate": true,
+   "head_math": false,
+   "hf_attention": false,
+   "input_norm": true,
+   "prefix_cache": true,
+   "rope_positions": false,
+   "separate_qkv": false,
+   "token_embed_input": true,
+   "uniform_heads": true,
+   "vfirst": false
+  },
+  "hd": 16,
+  "heads": [
+   [
+    2,
+    16
+   ],
+   [
+    2,
+    16
+   ]
+  ],
+  "hybrid": false,
+  "kind": [
+   "delta",
+   "delta"
+  ],
+  "kv": [
+   2,
+   2
+  ],
+  "layers": "model.layers",
+  "ln_attn": [
+   "model.layers.0.input_layernorm",
+   "model.layers.1.input_layernorm"
+  ],
+  "ln_mlp": [
+   "model.layers.0.post_attention_layernorm",
+   "model.layers.1.post_attention_layernorm"
+  ],
+  "mixer": [
+   "model.layers.0.linear_attn",
+   "model.layers.1.linear_attn"
+  ],
+  "mlp": [
+   "model.layers.0.mlp",
+   "model.layers.1.mlp"
+  ],
+  "oproj": [
+   "model.layers.0.linear_attn.out_proj",
+   "model.layers.1.linear_attn.out_proj"
+  ],
+  "paths": [
+   {
+    "kind": "delta",
+    "ln_attn": "input_layernorm",
+    "ln_mlp": "post_attention_layernorm",
+    "mixer": "linear_attn",
+    "mlp": "mlp",
+    "oproj": "linear_attn.out_proj"
+   },
+   {
+    "kind": "delta",
+    "ln_attn": "input_layernorm",
+    "ln_mlp": "post_attention_layernorm",
+    "mixer": "linear_attn",
+    "mlp": "mlp",
+    "oproj": "linear_attn.out_proj"
+   }
+  ],
+  "reuse_reason": null,
+  "row_cache_bytes": [
+   7168,
+   7168,
+   7168
+  ]
+ }
+}

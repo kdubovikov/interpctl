@@ -1,0 +1,1 @@
+{"dataset":"landmarks_gate","n":20,"contexts":["landmarks_gate_0","landmarks_gate_1","landmarks_gate_2","landmarks_gate_3","landmarks_gate_4"],"n_missing_spans":{},"lengths":{"min":10,"max":14,"mean":12.1},"warnings":[]}

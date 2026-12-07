@@ -1,0 +1,190 @@
+{
+ "n_items": 450,
+ "legal": 0.5666666666666667,
+ "optimal": 0.4311111111111111,
+ "walk_into_wall": {
+  "up": 0.00909090909090909,
+  "down": 0.14423076923076922,
+  "left": 0.0,
+  "right": 0.6735537190082644
+ },
+ "probe_best": {
+  "up": 0.9394,
+  "down": 0.8472,
+  "left": 1.0,
+  "right": 1.0
+ },
+ "probes": {
+  "w4c": {
+   "down": {
+    "4": {
+     "heldout_acc": 0.7889,
+     "heldout_auc": 0.8685,
+     "chance_acc": 0.5458,
+     "error": null
+    },
+    "12": {
+     "heldout_acc": 0.7889,
+     "heldout_auc": 0.8612,
+     "chance_acc": 0.5222,
+     "error": null
+    },
+    "20": {
+     "heldout_acc": 0.8139,
+     "heldout_auc": 0.8874,
+     "chance_acc": 0.5014,
+     "error": null
+    },
+    "28": {
+     "heldout_acc": 0.8472,
+     "heldout_auc": 0.9145,
+     "chance_acc": 0.5389,
+     "error": null
+    },
+    "35": {
+     "heldout_acc": 0.8444,
+     "heldout_auc": 0.9002,
+     "chance_acc": 0.5153,
+     "error": null
+    }
+   },
+   "right": {
+    "4": {
+     "heldout_acc": 1.0,
+     "heldout_auc": 1.0,
+     "chance_acc": 0.5736,
+     "error": null
+    },
+    "12": {
+     "heldout_acc": 1.0,
+     "heldout_auc": 1.0,
+     "chance_acc": 0.5708,
+     "error": null
+    },
+    "20": {
+     "heldout_acc": 1.0,
+     "heldout_auc": 1.0,
+     "chance_acc": 0.5097,
+     "error": null
+    },
+    "28": {
+     "heldout_acc": 0.9972,
+     "heldout_auc": 1.0,
+     "chance_acc": 0.5792,
+     "error": null
+    },
+    "35": {
+     "heldout_acc": 0.9972,
+     "heldout_auc": 1.0,
+     "chance_acc": 0.5458,
+     "error": null
+    }
+   },
+   "up": {
+    "4": {
+     "heldout_acc": 0.8727,
+     "heldout_auc": 0.9305,
+     "chance_acc": 0.5152,
+     "error": null
+    },
+    "12": {
+     "heldout_acc": 0.7848,
+     "heldout_auc": 0.8755,
+     "chance_acc": 0.503,
+     "error": null
+    },
+    "20": {
+     "heldout_acc": 0.9152,
+     "heldout_auc": 0.9736,
+     "chance_acc": 0.5227,
+     "error": null
+    },
+    "28": {
+     "heldout_acc": 0.9394,
+     "heldout_auc": 0.9823,
+     "chance_acc": 0.5348,
+     "error": null
+    },
+    "35": {
+     "heldout_acc": 0.9364,
+     "heldout_auc": 0.9769,
+     "chance_acc": 0.5258,
+     "error": null
+    }
+   },
+   "left": {
+    "4": {
+     "heldout_acc": 1.0,
+     "heldout_auc": 1.0,
+     "chance_acc": 0.5182,
+     "error": null
+    },
+    "12": {
+     "heldout_acc": 1.0,
+     "heldout_auc": 1.0,
+     "chance_acc": 0.5136,
+     "error": null
+    },
+    "20": {
+     "heldout_acc": 0.997,
+     "heldout_auc": 1.0,
+     "chance_acc": 0.5106,
+     "error": null
+    },
+    "28": {
+     "heldout_acc": 1.0,
+     "heldout_auc": 1.0,
+     "chance_acc": 0.503,
+     "error": null
+    },
+    "35": {
+     "heldout_acc": 1.0,
+     "heldout_auc": 1.0,
+     "chance_acc": 0.4939,
+     "error": null
+    }
+   }
+  },
+  "w4": {
+   "down": {
+    "35": {
+     "heldout_acc": 0.9344,
+     "heldout_auc": 0.9795,
+     "chance_acc": 0.5083,
+     "error": null
+    }
+   },
+   "right": {
+    "35": {
+     "heldout_acc": 0.9989,
+     "heldout_auc": 1.0,
+     "chance_acc": 0.4922,
+     "error": null
+    }
+   },
+   "up": {
+    "35": {
+     "heldout_acc": 0.97,
+     "heldout_auc": 0.9958,
+     "chance_acc": 0.5022,
+     "error": null
+    }
+   },
+   "left": {
+    "35": {
+     "heldout_acc": 1.0,
+     "heldout_auc": 1.0,
+     "chance_acc": 0.505,
+     "error": null
+    }
+   }
+  }
+ },
+ "behaviour": {
+  "tr4": 0.4544,
+  "ho4": 0.4311,
+  "tr4l": 0.6033,
+  "ho4l": 0.5667
+ },
+ "text": "On 15 unseen 9\u00d79 text mazes, Qwen3-8B makes a legal move only 57% of the time. We fit a linear probe on activations from other mazes and tested it on squares where a wall's presence varies across mazes; it reads walls to the left or right at 100% accuracy, above at 94%, and below at 85%. Despite that, Qwen3-8B walks into a wall on its right 67% of the time (compared with 0% for walls on the left, 1% above, and 14% below). Because the goal is always bottom-right, \"right\" looks like a default move the model does not check against the walls it represents. Wiring the probe to the move logits with rank-1 unembedding edits failed: the unembedding reads the residual through RMSNorm, which the edit ops do not fold in yet."
+}
