@@ -29,7 +29,8 @@ def init_toy(e):
 
 
 def tol(e, cpu, gpu=1e-5):
-    """'Exact' on CPU; across batch shapes on a GPU, 1e-5."""
+    """'Exact' on CPU; across batch shapes on a GPU, 1e-5. Two ops that agree in exact arithmetic but run different
+    batch shapes get 1e-5 on CPU too: float32 rounding depends on the CPU's kernels (1.9e-6 seen on a CI runner)."""
     return cpu if e.device == "cpu" else gpu
 
 
@@ -96,7 +97,7 @@ def test_layer0_resid_patch_everywhere_gives_source(eng):
 def test_head_sweep_together_equals_attn_patch(eng, l):
     hs = eng.op_head_sweep("r_src", "r_dst", pos="all", heads=[[l, h] for h in range(eng.H)], together=True)["recovery"]
     ps = np.load(eng.op_patch_sweep("r_src", "r_dst", site="attn", layers=[l], pos=["all"])["array"])[0, 0]
-    assert abs(hs - ps) <= tol(eng, 1e-6)
+    assert abs(hs - ps) <= tol(eng, 1e-5)
 
 
 def test_head_sweep_prefix_reuse_on_vs_off(eng):
@@ -164,12 +165,12 @@ def test_path_patch_identities(eng):
         r = eng.op_path_patch("r_src", "r_dst", [["mlp", last]], "logits")
         c = eng.ctx["r_dst"]
         plain = eng._eval_metric(c, eng._metric(c, None), [eng._resolve_ivs(c, [iv("mlp", last, "r_src")])])[0]
-        assert abs(r["m_patched"] - plain) <= tol(eng, 1e-6) and abs(r["effect"]) > 1e-4
+        assert abs(r["m_patched"] - plain) <= tol(eng, 1e-5) and abs(r["effect"]) > 1e-4
     else:  # no MLP: a last-layer head sender reaches the logits only directly
         r = eng.op_path_patch("r_src", "r_dst", [[last, 1]], "logits")
         c = eng.ctx["r_dst"]
         plain = eng._eval_metric(c, eng._metric(c, None), [eng._resolve_ivs(c, [iv("head", last, "r_src", 1)])])[0]
-        assert abs(r["m_patched"] - plain) <= tol(eng, 1e-6) and abs(r["effect"]) > 1e-4
+        assert abs(r["m_patched"] - plain) <= tol(eng, 1e-5) and abs(r["effect"]) > 1e-4
 
 
 def test_qkv_receiver_on_recurrent_layer_refused(eng):
