@@ -1,5 +1,5 @@
 {
- "model": "/var/folders/c3/z6v167_51_g8kn45n5dghzz40000gq/T/sup_phi3_5avi338o/phi3_ckpt",
+ "model": "/dev/shm/interp-regen/sup_phi3_6j2jwxal/phi3_ckpt",
  "family": "hf_softmax",
  "kinds": [
   "softmax"
@@ -41,7 +41,7 @@
   },
   "composition": {
    "status": "refused",
-   "error": "composition is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama and Gemma-2 decoder layers (support matrix: docs/support_matrix.md). Use path_patch with MLP / logits receivers."
+   "error": "composition is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama, Gemma-2, Mistral and Qwen2 decoder layers (support matrix: docs/support_matrix.md). Use path_patch with MLP / logits receivers."
   },
   "controls": {
    "status": "ok",
@@ -68,7 +68,7 @@
   },
   "das": {
    "status": "refused",
-   "error": "das is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama and Gemma-2 decoder layers (support matrix: docs/support_matrix.md). Use probe_train / dir_diffmeans with patch_sweep (residual-level)."
+   "error": "das is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama, Gemma-2, Mistral and Qwen2 decoder layers (support matrix: docs/support_matrix.md). Use probe_train / dir_diffmeans with patch_sweep (residual-level)."
   },
   "dataset_acts": {
    "status": "ran"
@@ -131,7 +131,7 @@
   },
   "dla": {
    "status": "ok",
-   "identity": "|sum(contrib) + embed + const - actual| = 3.55e-07",
+   "identity": "|sum(contrib) + embed + const - actual| = 4.14e-07",
    "identity_ok": true
   },
   "edit_apply": {
@@ -213,11 +213,11 @@
   },
   "head_qk": {
    "status": "refused",
-   "error": "head_qk is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama and Gemma-2 decoder layers (support matrix: docs/support_matrix.md). Use dla and head_sweep."
+   "error": "head_qk is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama, Gemma-2, Mistral and Qwen2 decoder layers (support matrix: docs/support_matrix.md). Use dla and head_sweep."
   },
   "head_sources": {
    "status": "refused",
-   "error": "head_sources is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama and Gemma-2 decoder layers (support matrix: docs/support_matrix.md). Use dla and head_sweep (per-head output)."
+   "error": "head_sources is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama, Gemma-2, Mistral and Qwen2 decoder layers (support matrix: docs/support_matrix.md). Use dla and head_sweep (per-head output)."
   },
   "head_stats": {
    "status": "refused",
@@ -267,6 +267,11 @@
   "note": {
    "status": "ran"
   },
+  "null_test": {
+   "status": "ok",
+   "identity": "patch where src == dst, loaded weights and 2 null draws: max |metric change| = 0.00e+00",
+   "identity_ok": true
+  },
   "patch_sweep": {
    "status": "ok",
    "identity": "prefix patch max |metric change| = 0.00e+00; full layer-0 patch: |m - m_src| = 0.00e+00 (rec 1.000000)",
@@ -290,7 +295,7 @@
   },
   "qk_attrib": {
    "status": "refused",
-   "error": "qk_attrib is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama and Gemma-2 decoder layers (support matrix: docs/support_matrix.md). Use dla and head_sweep."
+   "error": "qk_attrib is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama, Gemma-2, Mistral and Qwen2 decoder layers (support matrix: docs/support_matrix.md). Use dla and head_sweep."
   },
   "run": {
    "status": "ok",

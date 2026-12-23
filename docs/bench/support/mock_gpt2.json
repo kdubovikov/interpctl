@@ -1,5 +1,5 @@
 {
- "model": "/var/folders/c3/z6v167_51_g8kn45n5dghzz40000gq/T/sup_gpt2_eze5q5j3/gpt2_ckpt",
+ "model": "/dev/shm/interp-regen/sup_gpt2_xqriajq1/gpt2_ckpt",
  "family": "hf_softmax",
  "kinds": [
   "softmax"
@@ -234,7 +234,7 @@
   },
   "lens": {
    "status": "ok",
-   "identity": "last-layer lens logit diff vs run metric: 2.51e-04",
+   "identity": "last-layer lens logit diff vs run metric: 2.52e-04",
    "identity_ok": true
   },
   "lens_fit": {
@@ -262,6 +262,11 @@
   },
   "note": {
    "status": "ran"
+  },
+  "null_test": {
+   "status": "ok",
+   "identity": "patch where src == dst, loaded weights and 2 null draws: max |metric change| = 0.00e+00",
+   "identity_ok": true
   },
   "patch_sweep": {
    "status": "ok",

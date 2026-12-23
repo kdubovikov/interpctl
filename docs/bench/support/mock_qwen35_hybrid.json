@@ -112,7 +112,7 @@
   },
   "dir_project": {
    "status": "ok",
-   "identity": "proj(p) - proj(q) - ||diffmeans(p, q)|| = 0.00e+00",
+   "identity": "proj(p) - proj(q) - ||diffmeans(p, q)|| = 7.45e-09",
    "identity_ok": true
   },
   "dir_save": {
@@ -129,7 +129,7 @@
   },
   "dla": {
    "status": "ok",
-   "identity": "|sum(contrib) + embed + const - actual| = 6.32e-07",
+   "identity": "|sum(contrib) + embed + const - actual| = 6.14e-07",
    "identity_ok": true
   },
   "edit_apply": {
@@ -213,12 +213,12 @@
   },
   "head_sources": {
    "status": "ok",
-   "identity": "recon rel err 4.0e-07; |dla sum - actual| 9.9e-10",
+   "identity": "recon rel err 2.5e-07; |dla sum - actual| 6.3e-10",
    "identity_ok": true
   },
   "head_stats": {
    "status": "ok",
-   "identity": "recon rel err 8.22e-07",
+   "identity": "recon rel err 7.95e-07",
    "identity_ok": true
   },
   "head_sweep": {
@@ -264,6 +264,11 @@
   },
   "note": {
    "status": "ran"
+  },
+  "null_test": {
+   "status": "ok",
+   "identity": "patch where src == dst, loaded weights and 2 null draws: max |metric change| = 0.00e+00",
+   "identity_ok": true
   },
   "patch_sweep": {
    "status": "ok",

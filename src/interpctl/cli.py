@@ -191,7 +191,7 @@ def main(argv=None):
         p.add_argument("--tf32", action="store_true", help="TF32 matmuls on CUDA (fp32 model ~3-8x faster; check `controls`)")
         p.add_argument("--check", nargs="?", const="quick", choices=("quick", "full"), default=None,
                        help="run the support harness on the model before serving and cache the report (`interpctl check`); "
-                            "quick (default) skips composition, edit_from_model, diff_run, edit_export_lora and mlp_cov")
+                            "quick (default) skips composition, edit_from_model, diff_run, edit_export_lora, mlp_cov and null_test")
         a = p.parse_args(argv[1:])
         serve(a.model, a.host, a.port, a.device, a.dtype, a.workdir, a.allow_trace, a.tf32, no_token=a.no_token, check=a.check)
         return 0

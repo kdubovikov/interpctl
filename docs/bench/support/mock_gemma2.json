@@ -41,7 +41,7 @@
   },
   "composition": {
    "status": "ok",
-   "identity": "folded W_Q/W_K/W_V/W_O vs the model's q/k/v/o paths (up to per-position RMS scalars): rel dev 2.9e-07",
+   "identity": "folded W_Q/W_K/W_V/W_O vs the model's q/k/v/o paths (up to per-position RMS scalars): rel dev 1.6e-07",
    "identity_ok": true
   },
   "controls": {
@@ -69,7 +69,7 @@
   },
   "das": {
    "status": "ok",
-   "identity": "training path vs engine forward (no interchange / full patch / das subspace): max |d metric| 9.5e-07",
+   "identity": "training path vs engine forward (no interchange / full patch / das subspace): max |d metric| 0.0e+00",
    "identity_ok": true
   },
   "dataset_acts": {
@@ -99,7 +99,7 @@
   },
   "dir_cos": {
    "status": "ok",
-   "identity": "cos(d, d) - 1 = 0.00e+00",
+   "identity": "cos(d, d) - 1 = 1.19e-07",
    "identity_ok": true
   },
   "dir_diffmeans": {
@@ -116,7 +116,7 @@
   },
   "dir_project": {
    "status": "ok",
-   "identity": "proj(p) - proj(q) - ||diffmeans(p, q)|| = 2.38e-07",
+   "identity": "proj(p) - proj(q) - ||diffmeans(p, q)|| = 7.15e-07",
    "identity_ok": true
   },
   "dir_save": {
@@ -212,12 +212,12 @@
   },
   "head_qk": {
    "status": "ok",
-   "identity": "logits vs the model's layer-0 logit on [src, .., dst] rows: rel err 1.1e-08",
+   "identity": "logits vs the model's layer-0 logit on [src, .., dst] rows: rel err 1.5e-08",
    "identity_ok": true
   },
   "head_sources": {
    "status": "ok",
-   "identity": "sum A - 1 = -6.0e-08; head output recon rel err 4.3e-08; contrib 1.2e-07; weights vs the model's attention 3.7e-09",
+   "identity": "sum A - 1 = -6.0e-08; head output recon rel err 8.8e-08; contrib 1.7e-07; weights vs the model's attention 3.7e-09",
    "identity_ok": true
   },
   "head_stats": {
@@ -241,7 +241,7 @@
   },
   "lens": {
    "status": "ok",
-   "identity": "last-layer lens logit diff vs run metric: 4.18e-04",
+   "identity": "last-layer lens logit diff vs run metric: 4.19e-04",
    "identity_ok": true
   },
   "lens_fit": {
@@ -267,6 +267,11 @@
   "note": {
    "status": "ran"
   },
+  "null_test": {
+   "status": "ok",
+   "identity": "patch where src == dst, loaded weights and 2 null draws: max |metric change| = 0.00e+00",
+   "identity_ok": true
+  },
   "patch_sweep": {
    "status": "ok",
    "identity": "prefix patch max |metric change| = 0.00e+00; full layer-0 patch: |m - m_src| = 0.00e+00 (rec 1.000000)",
@@ -288,7 +293,7 @@
   },
   "qk_attrib": {
    "status": "ok",
-   "identity": "score recon rel err 0.0e+00; softmax(recomputed) vs eager 0.0e+00; vs model logits (pre-softcap): sum of components rel err 1.9e-08, mass 3.7e-09 (0 masked keys)",
+   "identity": "score recon rel err 0.0e+00; softmax(recomputed) vs eager 0.0e+00; vs model logits (pre-softcap): sum of components rel err 2.5e-08, mass 3.7e-09 (0 masked keys)",
    "identity_ok": true
   },
   "run": {

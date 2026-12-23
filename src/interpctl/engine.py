@@ -49,6 +49,7 @@ from .ops_diff import DiffOps
 from .ops_edit import EditOps
 from .ops_lmedit import LmEditOps
 from .ops_lstsq import LstsqOps
+from .ops_null import NullOps
 from .ops_verbalize import VerbalizeOps
 from .ops_lens import LensOps
 from .ops_eap import EapOps
@@ -100,7 +101,7 @@ class _ActCache(dict):
 
 
 class Engine(NoiseOps, PatternOps, SourceOps, PathOps, CompositionOps, SubspaceOps, TraceOps, EditOps, QKOps, ClaimOps, PositionOps, LoraOps, DatasetOps, DeltaOps, LmEditOps,
-             LstsqOps, VerbalizeOps, LensOps, EapOps, SteerOptOps, EraseOps, StateOps, DiffOps):
+             LstsqOps, VerbalizeOps, LensOps, EapOps, SteerOptOps, EraseOps, StateOps, DiffOps, NullOps):
     def __init__(self, model: str, device: str | None = None, dtype: str | None = None, workdir: str = "interpctl_runs",
                  tf32: bool = False):
         from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -1366,7 +1367,7 @@ class Engine(NoiseOps, PatternOps, SourceOps, PathOps, CompositionOps, SubspaceO
         vec = self.W_U[ta].float().cpu()
         if b:
             vec = vec - self.W_U[self._enc(b)[0]].float().cpu()
-        self.dirs[name] = {"vec": vec, "how": f"unembed {a!r} - {b!r}", "norm": float(vec.norm())}
+        self.dirs[name] = {"vec": vec, "how": f"unembed {a!r} - {b!r}", "unembed": True, "norm": float(vec.norm())}
         return {"name": name, "norm": float(vec.norm())}
 
     def op_dir_save(self, name: str, vector: list, note: str = "", dim: int | None = None):
@@ -1522,6 +1523,8 @@ class Engine(NoiseOps, PatternOps, SourceOps, PathOps, CompositionOps, SubspaceO
         return {"entries": [json.loads(x) for x in lines]}
 
     def _save(self, arr, stem):
+        if self.__dict__.get("_save_off"):  # inside a null run (ops_null.py): hundreds of sweeps, no files
+            return None
         p = self.workdir / "arrays" / f"{stem}_{int(time.time() * 1000) % 10**8}.npy"
         np.save(p, arr)
         return str(p.resolve())

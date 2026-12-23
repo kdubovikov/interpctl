@@ -17,7 +17,7 @@ from . import arch
 COMPARES = (">=", "<=", "between")
 _PLACEHOLDER = re.compile(r"\{([A-Za-z_]\w*)\}")
 ITEM_FIELDS = ("ctx", "i", "group", "source")  # fields every dataset item has; meta keys are fields too (these win on a clash)
-_FORBIDDEN_OPS = {"claim_register", "claim_test", "claims", "controls", "weights_edit", "weights_reset", "note", "journal",
+_FORBIDDEN_OPS = {"null_test", "claim_register", "claim_test", "claims", "controls", "weights_edit", "weights_reset", "note", "journal",
                   "ctx_add", "metric_add", "dataset_add", "dataset_drop", "dataset_from_contexts"}
 # ops whose context-name arguments are not "looking" (no model output on the context): see _claim_note_call
 _NO_LOOK = {"ctx_add", "ctx_show", "ctx_positions_show", "dataset_add", "dataset_from_contexts", "dataset_show", "dataset_drop",
@@ -123,6 +123,33 @@ def _num(v):
     except (TypeError, ValueError):
         return None
     return v if np.isfinite(v) else None
+
+
+def _check_measure(m, where: str):
+    from .engine import LabError
+
+    ok = isinstance(m, str) or (isinstance(m, dict) and (isinstance(m.get("path"), str) or
+                                                         (isinstance(m.get("minus"), list) and len(m["minus"]) == 2)))
+    if not ok:
+        raise LabError(f"{where}: measure is a path string, {{'path': p, 'abs': bool}} or {{'minus': [p, q], 'abs': bool}}; "
+                       "'effect': true turns a recovery fraction into a metric change")
+
+
+def _measure(res, m):
+    """The number a measure spec reads from an op result; None when it is missing, null or not finite."""
+    if isinstance(m, str):
+        return _num(_path(res, m))
+    if "path" in m:
+        v = _num(_path(res, m["path"]))
+    else:
+        x, y = (_num(_path(res, q)) for q in m["minus"])
+        v = None if x is None or y is None else x - y
+    if v is not None and m.get("effect"):  # recovery fraction -> metric change m_patched - m_dst
+        s, d = _num(_path(res, "m_src")), _num(_path(res, "m_dst"))
+        # atp site=edge `control` holds magnitudes (|x / (m_src - m_dst)|): the sign of the denominator must not flip them
+        size = all(str(q).startswith("control.") for q in ([m["path"]] if "path" in m else m["minus"]))
+        v = None if s is None or d is None or abs(s - d) <= 1e-6 else v * (abs(s - d) if size else s - d)
+    return abs(v) if v is not None and m.get("abs") else v
 
 
 def _cmp(v: float, compare: str, thr) -> bool:
@@ -333,7 +360,7 @@ class ClaimOps:
         miss = [k for k in ("id", "op", "measure", "compare") if k not in p]
         if miss:
             raise LabError(f"prediction {i}: missing {miss}")
-        extra = set(p) - {"id", "op", "args", "measure", "compare", "threshold", "thresholds", "aggregate", "where", "minus_where", "pair_on"}
+        extra = set(p) - {"id", "op", "args", "measure", "compare", "threshold", "thresholds", "aggregate", "where", "minus_where", "pair_on", "null"}
         if extra:
             raise LabError(f"prediction {i}: unknown keys {sorted(extra)}")
         q = {"id": str(p["id"]), "op": str(p["op"]), "args": p.get("args") or {}, "measure": p["measure"], "compare": p["compare"],
@@ -359,10 +386,7 @@ class ClaimOps:
         if not (a in ("mean", "all") or re.fullmatch(r"frac>=(0(\.\d+)?|1(\.0+)?)", str(a))):
             raise LabError(f"prediction {q['id']}: aggregate must be 'mean', 'all' or 'frac>=x' (0<=x<=1)")
         m = q["measure"]
-        ok = isinstance(m, str) or (isinstance(m, dict) and (isinstance(m.get("path"), str) or
-                                                             (isinstance(m.get("minus"), list) and len(m["minus"]) == 2)))
-        if not ok:
-            raise LabError(f"prediction {q['id']}: measure is a path string, {{'path': p, 'abs': bool}} or {{'minus': [p, q], 'abs': bool}}")
+        _check_measure(m, f"prediction {q['id']}")
         if q["op"] in _FORBIDDEN_OPS or not hasattr(self, f"op_{q['op']}"):
             raise LabError(f"prediction {q['id']}: op {q['op']!r} is unknown or not allowed in predictions")
         common = set.intersection(*(set(f) for f in fields))
@@ -381,6 +405,8 @@ class ClaimOps:
             sig.bind(**_fill(q["args"], fields[0]))
         except TypeError as e:
             raise LabError(f"prediction {q['id']}: bad args for op {q['op']}: {e}") from None
+        if p.get("null") is not None:
+            q["null"] = self._claim_check_null(q, p["null"], [_fill(q["args"], f) for f in fields], dataset)
         for k in ("where", "minus_where"):
             if k in q:
                 unk = set(q[k]) - every
@@ -421,7 +447,7 @@ class ClaimOps:
           "unseen". Items from the same document / template instance must share a source. Use at least 10 distinct
           sources: with fewer, claim_test cannot return 'supported'.
         predictions: list of {id, op, args, measure, compare, threshold, aggregate[, where, minus_where, pair_on]}:
-          op/args: any lab op (not claim_* / controls / ctx_add / metric_add / dataset_add / dataset_drop / dataset_from_contexts
+          op/args: any lab op (not null_test / claim_* / controls / ctx_add / metric_add / dataset_add / dataset_drop / dataset_from_contexts
             / weights_edit / weights_reset / note / journal), run once per held-out item. In string values, {ctx} (the
             item's context name), {i} (its index), {group}, {source} and {<meta key>} (any key of the item's meta that every
             held-out item has, e.g. dataset_add items with "meta": {"pair": "c3", "corrupt": "c3_b"}) are replaced per item,
@@ -448,6 +474,14 @@ class ClaimOps:
             being the unique minus_where item that agrees on the fields `pair_on` (default ["source"]; fields named in either
             filter are left out). Filter keys must be item fields and each filter must match at least one item, and a
             contrast at least one pair (checked at registration on metadata only).
+          null (optional): {} or {"draws": 19, "alpha": 0.05, "seed": 0, "refit": [...], "kind": "init"}: the prediction passes only
+            if it meets its threshold AND the same aggregate, computed on `draws` untrained copies of the model, reaches the
+            observed value rarely enough (p <= alpha; one-sided, in the direction of compare). Needs compare ">=" or "<=",
+            aggregate "mean" and an op null_test accepts; recovery fractions need "effect": true in measure (then the threshold is
+            in metric units). A direction the args use must be made by a `refit` step, on data that is not held out: the
+            prediction is then evaluated with the refitted direction, on the loaded model and on every draw. A head or layer
+            you chose by exploring the loaded model is a search the draws do not repeat, also on fresh prompts, so p is then too
+            small. See null_test for what this does and does not show. Costs (draws + 1) x the prediction.
         Returns {name, version, hash, registered_at, dataset, n_items, n_heldout_sources, predictions: ids, warnings}.
         Cost: none (no forward pass).
         Example (CLI): interpctl claim_register name=late_heads statement="heads 3.1 and 3.2 carry the answer" heldout=fresh
@@ -507,15 +541,7 @@ class ClaimOps:
             k = (p["op"], json.dumps(args, sort_keys=True, default=str), f["i"])
             if k not in cache:
                 cache[k] = fn(**copy.deepcopy(args))
-            res = cache[k]
-            if isinstance(measure, str):
-                v, ab = _num(_path(res, measure)), False
-            elif "path" in measure:
-                v, ab = _num(_path(res, measure["path"])), bool(measure.get("abs"))
-            else:
-                x, y = (_num(_path(res, q)) for q in measure["minus"])
-                v, ab = (None if x is None or y is None else x - y), bool(measure.get("abs"))
-            return None if v is None else abs(v) if ab else v
+            return _measure(cache[k], measure)
         a = [f for f in fs if _match(f, p.get("where"))]
         rows, groups, n_unpaired = [], [], 0
         if p.get("minus_where") is None:
@@ -575,7 +601,8 @@ class ClaimOps:
         compare/threshold on the point estimate), ci_supports (the WHOLE ci95 is on the passing side; null without an
         interval), n_sources (clusters used), n / n_missing (items with a null/nan measure; under 'all' and 'frac' they count
         as failures, under 'mean' they are dropped), n_unpaired (minus_where items without a unique partner, dropped) and
-        per-item rows (in the stored result file).
+        per-item rows (in the stored result file). A prediction registered with `null` also has threshold_passed and null {p,
+        beats_null, null mean / sd / min / max, excess, ...}; its passed needs both.
         verdict: 'supported' = every prediction passed, every ci_supports is true, and every prediction rests on at least 10
         independent sources (a single source, or any prediction without an interval, can never support a claim); 'partially' =
         some passed, or all passed but a CI crosses a threshold / too few sources (see verdict_notes: the data fit but cannot
@@ -605,6 +632,10 @@ class ClaimOps:
             raise LabError(f"dataset {rec['heldout']!r} differs from the registered held-out set ({nd} items differ in context name, "
                            f"source or tokens; {len(now)} vs {len(rec['heldout_items'])} items): re-add exactly the registered items; "
                            f"the claim was not tested")
+        if any("null" in p for p in rec["predictions"]):
+            self._null_supported()  # refuse now (e.g. too little host memory), not after the held-out set is spent
+            for p in rec["predictions"]:
+                self._null_check_heldout(f"prediction {p['id']}: null", p.get("null", {}).get("refit", []), rec["heldout"])
         label = f"claimtest:{name}.v{rec['version']}"  # the test's own reads; any other label touching the items is a late look
         warnings = []
         ctl = st["controls"]
@@ -651,7 +682,9 @@ class ClaimOps:
         preds, notes, cache = [], [], {}
         try:
             for p in rec["predictions"]:
-                r = self._claim_run_pred(p, items, n_boot, cache)
+                r = self._claim_run_null(p, items, n_boot) if "null" in p else self._claim_run_pred(p, items, n_boot, cache)
+                if "null" in p and r["threshold_passed"] and not r["passed"]:
+                    notes.append(f"{p['id']}: the threshold is met but untrained copies of the model do too (p = {r['null'].get('p')})")
                 if r["n_missing"]:
                     warnings.append(f"{p['id']}: {r['n_missing']} of {r['n']} items had a missing measure")
                 if r["n_unpaired"]:

@@ -1,5 +1,5 @@
 {
- "model": "/var/folders/c3/z6v167_51_g8kn45n5dghzz40000gq/T/sup_mistral_7e4fla_g/mistral_ckpt",
+ "model": "/dev/shm/interp-regen/sup_mistral_47izymg3/mistral_ckpt",
  "family": "hf_softmax",
  "kinds": [
   "softmax"
@@ -41,7 +41,7 @@
   },
   "composition": {
    "status": "ok",
-   "identity": "folded W_Q/W_K/W_V/W_O vs the model's q/k/v/o paths (up to per-position RMS scalars): rel dev 2.9e-07",
+   "identity": "folded W_Q/W_K/W_V/W_O vs the model's q/k/v/o paths (up to per-position RMS scalars): rel dev 0.0e+00",
    "identity_ok": true
   },
   "controls": {
@@ -116,7 +116,7 @@
   },
   "dir_project": {
    "status": "ok",
-   "identity": "proj(p) - proj(q) - ||diffmeans(p, q)|| = 2.24e-08",
+   "identity": "proj(p) - proj(q) - ||diffmeans(p, q)|| = 7.45e-09",
    "identity_ok": true
   },
   "dir_save": {
@@ -133,7 +133,7 @@
   },
   "dla": {
    "status": "ok",
-   "identity": "|sum(contrib) + embed + const - actual| = 6.80e-07",
+   "identity": "|sum(contrib) + embed + const - actual| = 2.17e-07",
    "identity_ok": true
   },
   "edit_apply": {
@@ -214,12 +214,12 @@
   },
   "head_qk": {
    "status": "ok",
-   "identity": "logits vs the model's layer-0 logit on [src, .., dst] rows: rel err 3.7e-09",
+   "identity": "logits vs the model's layer-0 logit on [src, .., dst] rows: rel err 1.4e-08",
    "identity_ok": true
   },
   "head_sources": {
    "status": "ok",
-   "identity": "sum A - 1 = 0.0e+00; head output recon rel err 1.3e-07; contrib 1.8e-07; weights vs the model's attention 3.7e-09",
+   "identity": "sum A - 1 = -6.0e-08; head output recon rel err 1.4e-07; contrib 1.6e-07; weights vs the model's attention 0.0e+00",
    "identity_ok": true
   },
   "head_stats": {
@@ -243,7 +243,7 @@
   },
   "lens": {
    "status": "ok",
-   "identity": "last-layer lens logit diff vs run metric: 6.98e-05",
+   "identity": "last-layer lens logit diff vs run metric: 6.88e-05",
    "identity_ok": true
   },
   "lens_fit": {
@@ -269,6 +269,11 @@
   "note": {
    "status": "ran"
   },
+  "null_test": {
+   "status": "ok",
+   "identity": "patch where src == dst, loaded weights and 2 null draws: max |metric change| = 0.00e+00",
+   "identity_ok": true
+  },
   "patch_sweep": {
    "status": "ok",
    "identity": "prefix patch max |metric change| = 0.00e+00; full layer-0 patch: |m - m_src| = 0.00e+00 (rec 1.000000)",
@@ -292,7 +297,7 @@
   },
   "qk_attrib": {
    "status": "ok",
-   "identity": "score recon rel err 0.0e+00; softmax(recomputed) vs eager 0.0e+00; vs model logits (pre-softcap): sum of components rel err 2.8e-08, mass 3.7e-09 (0 masked keys)",
+   "identity": "score recon rel err 0.0e+00; softmax(recomputed) vs eager 0.0e+00; vs model logits (pre-softcap): sum of components rel err 2.2e-08, mass 3.7e-09 (0 masked keys)",
    "identity_ok": true
   },
   "run": {

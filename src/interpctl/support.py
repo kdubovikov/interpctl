@@ -231,6 +231,8 @@ CASES = {
     "claim_test": lambda e, S: (e.call("claim_register", _claim_args(e, S)), {"name": "c", "n_boot": 10})[1],
     "claims": lambda e, S: {},
     "controls": lambda e, S: {"which": "patch", "src": "p", "dst": "q"},
+    "null_test": lambda e, S: {"op": "run", "args": {"ctx": "q", "ivs": [{"kind": "patch", "site": "resid", "layer": 0, "pos": BEFORE, "src": "p"}]},
+                               "measure": {"minus": ["metric_intervened", "metric"], "abs": True}, "draws": 2, "precision": "full"},
     "trace": lambda e, S: {"code": "result = int(input_ids.shape[1])", "ctx": "p"},
     # ---- linear-attention ops
     "kernel_sweep": lambda e, S: {"src": "p", "dst": "q", "arg": "q", "pos": BEFORE, "heads": [[0, 0]], "precision": "full"},
@@ -584,6 +586,12 @@ def _id_controls(e, S, r):
     return all(v.get("passed") for v in c.values()), json.dumps({k: v.get("passed") for k, v in c.items()})
 
 
+def _id_null_test(e, S, r):
+    """Patching where src == dst changes nothing, whatever the weights: the observed value and every draw are ~0."""
+    v = max(r["observed"], r["null"]["max"])
+    return r["null"]["n_undefined"] == 0 and v <= _tol(e), f"patch where src == dst, loaded weights and {r['draws']} null draws: max |metric change| = {v:.2e}"
+
+
 IDENT = {
     "run": _id_run, "patch_sweep": _id_patch_sweep,
     "head_sweep": lambda e, S, r: _rec_zero(_flat_heads(r["top"]), r, e),
@@ -603,7 +611,7 @@ IDENT = {
     "weights_reset": _id_weights_reset, "weights_edit": lambda e, S, r: _same_lp(e, S),
     "edit_apply": lambda e, S, r: _same_lp(e, S), "edit_lstsq": lambda e, S, r: _same_lp(e, S), "edit_from_model": lambda e, S, r: _same_lp(e, S),
     "edit_check_inert": _id_check_inert, "edit_export_lora": _id_lora, "edit_ivs": _id_edit_ivs, "edit_head_dir": _id_head_dir,
-    "dir_cos": _id_dir_cos, "controls": _id_controls,
+    "dir_cos": _id_dir_cos, "controls": _id_controls, "null_test": _id_null_test,
 }
 
 
@@ -943,7 +951,7 @@ def build_tiny(col: str, d: Path) -> str:
 # The harness on the loaded model, for a user who wants to know which ops to trust on it. It needs a fresh session: the
 # cases add contexts p / q / cl_a ..., datasets, directions and edit sessions under fixed names. check() refuses a used
 # session, runs in a scratch workdir, and empties the session again in a finally block.
-QUICK_SKIP = ("composition", "edit_from_model", "diff_run", "edit_export_lora", "mlp_cov")  # slow, or load a second model copy
+QUICK_SKIP = ("composition", "edit_from_model", "diff_run", "edit_export_lora", "mlp_cov", "null_test")  # slow, or load a second model copy
 HEAD_OPS = ("composition", "das", "head_qk", "head_sources", "qk_attrib")  # the ops behind arch flag head_math
 # per-session state the ops create lazily in Engine.__dict__ (stashed before a check, dropped after it)
 _LAZY = ("_datasets", "_metrics", "_claim_st", "_lenses", "_delta_store_d", "_covs", "_gate_base", "_ids_sha_memo", "_nf_cache",

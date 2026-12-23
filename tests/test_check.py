@@ -136,11 +136,12 @@ def test_unjudged_dtype_reports_no_trusted(eng, rep):
 
 def test_text_view(rep):
     s = support.summarize(rep)
+    flat = " ".join(s.split())  # the text view wraps long lines
     assert s.startswith("interpctl check: mock-tiny-qwen3 (model_type qwen3, family hf_softmax), float32 on cpu, quick mode")
     for line in (f"Trusted ({len(rep['trusted'])}): ran, and its identity check held",
                  f"Unverified ({len(rep['unverified'])}): returned without error; nothing checked the numbers",
                  "Failed (0)", "  kernel_sweep: use head_sweep / patch_sweep", "not checked (full=true)"):
-        assert line in s, line
+        assert " ".join(line.split()) in flat, line
 
 
 def test_real_record_matches_support_real_format(rep):

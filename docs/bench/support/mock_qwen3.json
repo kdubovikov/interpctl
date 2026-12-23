@@ -41,7 +41,7 @@
   },
   "composition": {
    "status": "ok",
-   "identity": "folded W_Q/W_K/W_V/W_O vs the model's q/k/v/o paths (up to per-position RMS scalars): rel dev 3.0e-07",
+   "identity": "folded W_Q/W_K/W_V/W_O vs the model's q/k/v/o paths (up to per-position RMS scalars): rel dev 2.6e-07",
    "identity_ok": true
   },
   "controls": {
@@ -69,7 +69,7 @@
   },
   "das": {
    "status": "ok",
-   "identity": "training path vs engine forward (no interchange / full patch / das subspace): max |d metric| 0.0e+00",
+   "identity": "training path vs engine forward (no interchange / full patch / das subspace): max |d metric| 9.5e-07",
    "identity_ok": true
   },
   "dataset_acts": {
@@ -133,7 +133,7 @@
   },
   "dla": {
    "status": "ok",
-   "identity": "|sum(contrib) + embed + const - actual| = 6.46e-07",
+   "identity": "|sum(contrib) + embed + const - actual| = 6.00e-07",
    "identity_ok": true
   },
   "edit_apply": {
@@ -214,12 +214,12 @@
   },
   "head_qk": {
    "status": "ok",
-   "identity": "logits vs the model's layer-0 logit on [src, .., dst] rows: rel err 1.1e-07",
+   "identity": "logits vs the model's layer-0 logit on [src, .., dst] rows: rel err 4.8e-07",
    "identity_ok": true
   },
   "head_sources": {
    "status": "ok",
-   "identity": "sum A - 1 = 1.2e-07; head output recon rel err 9.0e-08; contrib 1.3e-07; weights vs the model's attention 1.5e-08",
+   "identity": "sum A - 1 = -6.0e-08; head output recon rel err 1.3e-07; contrib 1.4e-07; weights vs the model's attention 6.0e-08",
    "identity_ok": true
   },
   "head_stats": {
@@ -269,6 +269,11 @@
   "note": {
    "status": "ran"
   },
+  "null_test": {
+   "status": "ok",
+   "identity": "patch where src == dst, loaded weights and 2 null draws: max |metric change| = 0.00e+00",
+   "identity_ok": true
+  },
   "patch_sweep": {
    "status": "ok",
    "identity": "prefix patch max |metric change| = 0.00e+00; full layer-0 patch: |m - m_src| = 0.00e+00 (rec 1.000000)",
@@ -292,7 +297,7 @@
   },
   "qk_attrib": {
    "status": "ok",
-   "identity": "score recon rel err 0.0e+00; softmax(recomputed) vs eager 0.0e+00; vs model logits (pre-softcap): sum of components rel err 7.0e-07, mass 4.5e-08 (0 masked keys)",
+   "identity": "score recon rel err 0.0e+00; softmax(recomputed) vs eager 0.0e+00; vs model logits (pre-softcap): sum of components rel err 1.1e-06, mass 3.7e-08 (0 masked keys)",
    "identity_ok": true
   },
   "run": {

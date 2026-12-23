@@ -6,7 +6,7 @@ call: register a context, read a metric, patch activations, sweep heads, fit a p
 Each answer comes back as JSON, usually within seconds, so a researcher, or a coding agent working through a shell, can
 look at the result and decide what to try next without writing or re-running a batch script.
 
-It was built so that coding agents can do interpretability work through a small, stable vocabulary of ops (84,
+It was built so that coding agents can do interpretability work through a small, stable vocabulary of ops (85,
 each documented in full by `interpctl help <op>`), with the checks that keep the numbers honest built in: patch
 identities, random-direction and same-norm controls, a weight-edit gate, and a check that an edit changes the forward
 pass at all.
@@ -132,7 +132,7 @@ with `INTERPCTL_URL` / `INTERPCTL_TOKEN`, preferably through an SSH tunnel. `exa
 | model diffing | `edit_from_model` (a fine-tune or PEFT adapter of the loaded base as an edit session; partial / scaled application), `diff_run` (base vs fine-tuned on the same contexts) |
 | edits as interventions | `edit_ivs` (a weight edit as `delta` activation interventions, accepted by `run`, `generate`, the sweeps ...: what a backend without weight access needs) |
 | recurrent models | `kernel_sweep`, `state_sweep`, `conv_sweep`, `state_attn` (exact implicit attention), `head_stats` |
-| validation | `controls`, `claim_register` / `claim_test` / `claims` (predictions tested once on a held-out dataset) |
+| validation | `controls`, `null_test` (does the result beat untrained copies of the model?), `claim_register` / `claim_test` / `claims` (predictions tested once on a held-out dataset) |
 | record | `note`, `journal`, `precision` |
 | escape hatch | `trace` (an nnsight snippet in the server process; only with `serve --allow-trace`) |
 
@@ -154,6 +154,13 @@ The ops are meant to be trusted only as far as their checks go, and the checks a
   vs exact patching; on recurrent models implicit-attention reconstruction and state-removal identities. They run on a
   built-in one-word minimal pair (plain text, any tokenizer that encodes it as two equal-length contexts) or on your own
   pair (`src=` / `dst=`).
+- **`null_test`.** Re-runs an analysis (a probe, a patch, a head sweep, including any fit and any search over layers)
+  on copies of the model whose decoder blocks are re-initialised, and gives the Monte Carlo p-value of the observed
+  number. The idea follows Méloux et al., "The Dead Salmons of AI Interpretability" (arXiv 2512.18792). Untrained
+  models give good-looking results: with trained embeddings and random blocks, a probe for animals vs tools on
+  Qwen3-0.6B reached 0.78-0.97 held-out accuracy (20 draws, layers 6 / 14 / 27). A claim prediction can require the
+  same (`"null": {}`). It does not show that a component is the right one, only that an untrained model does not do as
+  well.
 - **Edit gate.** `edit_eval` compares base and edited weights on held-out dataset items against a same-norm
   random edit, with specificity (KL on unrelated prompts), capability (built-in multiple-choice items) and generation
   checks, against thresholds declared before the call. `edit_keep` refuses an edit the gate did not pass.

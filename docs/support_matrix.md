@@ -2,7 +2,7 @@
 
 # Support matrix
 
-interpctl runs each of its 84 ops on a tiny random-weight model of 15 model families and on 8 real
+interpctl runs each of its 85 ops on a tiny random-weight model of 15 model families and on 8 real
 checkpoints. Where an op has an exact identity, the run also checks it. This page lists the outcome for every op on every
 model.
 
@@ -47,21 +47,21 @@ Each row is one family's tiny model. The refused column names every op the famil
 
 | family | what sets it apart | tiny model runs on | ok / run / refused | refused on the tiny model | real checkpoint |
 |---|---|---|---|---|---|
-| `qwen3` | dense softmax attention with per-head q/k norms | CPU | 34 / 44 / 6 | state ops | Qwen3-1.7B |
-| `gemma2` | dense, sandwich norms, attention logit softcap, sliding-window layers | CPU | 30 / 44 / 10 | state ops, `dla` (grd), `edit_head_dir` (grd), `path_patch` (grd), `path_sweep` (grd) | Gemma-2-2B-it |
-| `llama` | dense, grouped-query attention, no q/k norms | CPU | 34 / 44 / 6 | state ops | Llama-3.2-1B |
-| `qwen3next_linear` | Qwen3-Next built from gated DeltaNet layers only | CPU | 29 / 46 / 9 | `composition`, `ctx_positions`, `ctx_positions_show`, `das`, `edit_export_lora`, `edit_ivs`, `head_ov`, `head_qk`, `qk_attrib` | none |
-| `mamba2` | state-space model (Mamba-2), no MLP | CPU | 26 / 40 / 18 | `composition`, `conv_sweep`, `ctx_positions`, `ctx_positions_show`, `das`, `edit_export_lora`, `edit_ivs`, `generate`, `head_ov`, `head_part_patch`, `head_qk`, `mlp_cov`, `mlp_key`, `neuron`, `qk_attrib`, `state_sweep`, `verbalize`, `write_strength` | Mamba2-1.3B |
-| `qwen35_hybrid` | Qwen3.5: gated DeltaNet layers mixed with softmax layers | CPU | 29 / 46 / 9 | `composition`, `ctx_positions`, `ctx_positions_show`, `das`, `edit_export_lora`, `edit_ivs`, `head_ov`, `head_qk`, `qk_attrib` | Qwen3.5-0.8B |
+| `qwen3` | dense softmax attention with per-head q/k norms | CPU | 35 / 44 / 6 | state ops | Qwen3-1.7B |
+| `gemma2` | dense, sandwich norms, attention logit softcap, sliding-window layers | CPU | 31 / 44 / 10 | state ops, `dla` (grd), `edit_head_dir` (grd), `path_patch` (grd), `path_sweep` (grd) | Gemma-2-2B-it |
+| `llama` | dense, grouped-query attention, no q/k norms | CPU | 35 / 44 / 6 | state ops | Llama-3.2-1B |
+| `qwen3next_linear` | Qwen3-Next built from gated DeltaNet layers only | CPU | 30 / 46 / 9 | `composition`, `ctx_positions`, `ctx_positions_show`, `das`, `edit_export_lora`, `edit_ivs`, `head_ov`, `head_qk`, `qk_attrib` | none |
+| `mamba2` | state-space model (Mamba-2), no MLP | CPU | 27 / 40 / 18 | `composition`, `conv_sweep`, `ctx_positions`, `ctx_positions_show`, `das`, `edit_export_lora`, `edit_ivs`, `generate`, `head_ov`, `head_part_patch`, `head_qk`, `mlp_cov`, `mlp_key`, `neuron`, `qk_attrib`, `state_sweep`, `verbalize`, `write_strength` | Mamba2-1.3B |
+| `qwen35_hybrid` | Qwen3.5: gated DeltaNet layers mixed with softmax layers | CPU | 30 / 46 / 9 | `composition`, `ctx_positions`, `ctx_positions_show`, `das`, `edit_export_lora`, `edit_ivs`, `head_ov`, `head_qk`, `qk_attrib` | Qwen3.5-0.8B |
 | `fla_deltanet` | DeltaNet (fla) | A100 (fla needs CUDA) | 29 / 44 / 11 | `composition`, `ctx_positions`, `ctx_positions_show`, `das`, `edit_export_lora`, `edit_ivs`, `head_ov`, `head_qk`, `mlp_cov`, `mlp_key`, `qk_attrib` | DeltaNet-1.3B |
 | `fla_gdn` | Gated DeltaNet (fla) | A100 (fla needs CUDA) | 29 / 44 / 11 | `composition`, `ctx_positions`, `ctx_positions_show`, `das`, `edit_export_lora`, `edit_ivs`, `head_ov`, `head_qk`, `mlp_cov`, `mlp_key`, `qk_attrib` | GDN-1.3B |
 | `fla_rwkv7` | RWKV-7 (fla) | A100 (fla needs CUDA) | 23 / 47 / 14 | `composition`, `conv_sweep`, `ctx_positions`, `ctx_positions_show`, `das`, `edit_export_lora`, `edit_ivs`, `head_ov`, `head_qk`, `mlp_cov`, `mlp_key`, `neuron`, `path_sweep`, `qk_attrib` | RWKV7-1.47B |
 | `fla_transformer` | softmax transformer (fla) | A100 (fla needs CUDA) | 28 / 42 / 14 | `composition`, `conv_sweep`, `ctx_positions`, `ctx_positions_show`, `das`, `edit_export_lora`, `edit_ivs`, `head_part_patch`, `head_qk`, `mlp_cov`, `mlp_key`, `qk_attrib`, `state_attn`, `write_strength` | none |
-| `mistral` | dense, grouped-query attention | CPU | 34 / 44 / 6 | state ops | none |
-| `qwen2` | dense, q/k/v biases | CPU | 34 / 44 / 6 | state ops | none |
-| `gpt2` | learned position embeddings, LayerNorm, fused qkv projection | CPU | 22 / 39 / 23 | state ops, head-math ops, `attn`, `ctx_positions`, `ctx_positions_show`, `dla`, `edit_export_lora`, `edit_ivs`, `edit_lstsq`, `head_ov`, `head_part_patch`, `mlp_cov`, `mlp_key`, `neuron` | none |
-| `phi3` | fused qkv projection | CPU | 29 / 42 / 13 | state ops, head-math ops, `head_ov`, `neuron` | none |
-| `olmo2` | norms after attention and MLP instead of before | CPU | 25 / 43 / 16 | state ops, head-math ops, `dla` (grd), `edit_head_dir` (grd), `head_ov`, `path_patch` (grd), `path_sweep` (grd) | none |
+| `mistral` | dense, grouped-query attention | CPU | 35 / 44 / 6 | state ops | none |
+| `qwen2` | dense, q/k/v biases | CPU | 35 / 44 / 6 | state ops | none |
+| `gpt2` | learned position embeddings, LayerNorm, fused qkv projection | CPU | 23 / 39 / 23 | state ops, head-math ops, `attn`, `ctx_positions`, `ctx_positions_show`, `dla`, `edit_export_lora`, `edit_ivs`, `edit_lstsq`, `head_ov`, `head_part_patch`, `mlp_cov`, `mlp_key`, `neuron` | none |
+| `phi3` | fused qkv projection | CPU | 30 / 42 / 13 | state ops, head-math ops, `head_ov`, `neuron` | none |
+| `olmo2` | norms after attention and MLP instead of before | CPU | 26 / 43 / 16 | state ops, head-math ops, `dla` (grd), `edit_head_dir` (grd), `head_ov`, `path_patch` (grd), `path_sweep` (grd) | none |
 
 State ops: `conv_sweep`, `head_stats`, `kernel_sweep`, `state_attn`, `state_sweep`, `write_strength`. They read or patch a recurrent state, so pure softmax families refuse them. Head-math ops: `composition`, `das`, `head_qk`, `head_sources`, `qk_attrib`. They recompute the attention block by hand (see [Family-specific behaviour](#family-specific-behaviour)). `grd` marks a guarded op.
 
@@ -71,11 +71,11 @@ A real checkpoint usually gives the same outcome as the tiny model of its family
 
 | real checkpoint | tiny model | ops whose outcome differs (tiny → real) |
 |---|---|---|
-| Qwen3-1.7B | `qwen3` | none |
-| Gemma-2-2B-it | `gemma2` | none |
-| Llama-3.2-1B | `llama` | `composition` ok → ·, `das` ok → ·, `head_qk` ok → ·, `head_sources` ok → ·, `qk_attrib` ok → · |
-| Mamba2-1.3B | `mamba2` | none |
-| Qwen3.5-0.8B | `qwen35_hybrid` | `diff_run` ok → ref, `edit_from_model` ok → ref |
+| Qwen3-1.7B | `qwen3` | `null_test` ok → · |
+| Gemma-2-2B-it | `gemma2` | `null_test` ok → · |
+| Llama-3.2-1B | `llama` | `composition` ok → ·, `das` ok → ·, `head_qk` ok → ·, `head_sources` ok → ·, `null_test` ok → ·, `qk_attrib` ok → · |
+| Mamba2-1.3B | `mamba2` | `null_test` ok → · |
+| Qwen3.5-0.8B | `qwen35_hybrid` | `diff_run` ok → ref, `edit_from_model` ok → ref, `null_test` ok → · |
 | DeltaNet-1.3B | `fla_deltanet` | none |
 | GDN-1.3B | `fla_gdn` | `diff_run` ok → ref, `edit_from_model` ok → ref |
 | RWKV7-1.47B | `fla_rwkv7` | `atp` run → ok, `head_sweep` run → ok, `kernel_sweep` run → ok, `patch_sweep` run → ok, `path_patch` run → ok, `path_sweep` ref → ok |
@@ -154,6 +154,7 @@ One random-weight model per family, fp32. CPU columns: `tests/test_lab_support.p
 | `mlp_key` | run | run | run | run | ref<sup>73</sup> | run | ref<sup>74</sup> | ref<sup>74</sup> | ref<sup>75</sup> | ref<sup>74</sup> | run | run | ref<sup>76</sup> | run | run |
 | `neuron` | run | run | run | run | ref<sup>77</sup> | run | run | run | ref<sup>78</sup> | run | run | run | ref<sup>79</sup> | ref<sup>79</sup> | run |
 | `note` | run | run | run | run | run | run | run | run | run | run | run | run | run | run | run |
+| `null_test` | ok | ok | ok | ok | ok | ok | · | · | · | · | ok | ok | ok | ok | ok |
 | `patch_sweep` | ok | ok | ok | ok | ok | ok | ok | ok | run | ok | ok | ok | ok | ok | ok |
 | `path_patch` | ok | grd<sup>80</sup> | ok | ok | ok | ok | ok | ok | run | ok | ok | ok | ok | ok | grd<sup>80</sup> |
 | `path_sweep` | ok | grd<sup>81</sup> | ok | ok | ok | ok | ok | ok | ref<sup>82</sup> | ok | ok | ok | ok | ok | grd<sup>81</sup> |
@@ -245,6 +246,7 @@ GPU job 378359 / 378360 / 386616, one A100, fp32. Results in `docs/bench/support
 | `mlp_key` | run | run | run | ref<sup>73</sup> | run | ref<sup>74</sup> | ref<sup>74</sup> | ref<sup>75</sup> |
 | `neuron` | run | run | run | ref<sup>77</sup> | run | run | run | ref<sup>78</sup> |
 | `note` | run | run | run | run | run | run | run | run |
+| `null_test` | · | · | · | · | · | · | · | · |
 | `patch_sweep` | ok | ok | ok | ok | ok | ok | ok | ok |
 | `path_patch` | ok | grd<sup>80</sup> | ok | ok | ok | ok | ok | ok |
 | `path_sweep` | ok | grd<sup>81</sup> | ok | ok | ok | ok | ok | ok |
@@ -266,29 +268,29 @@ GPU job 378359 / 378360 / 386616, one A100, fp32. Results in `docs/bench/support
 
 | column | ok | run | ref | grd | grd* | CRASH | BROKEN | · |
 |---|---|---|---|---|---|---|---|---|
-| qwen3 | 34 | 44 | 6 | 0 | 0 | 0 | 0 | 0 |
-| gemma2 | 30 | 44 | 6 | 4 | 0 | 0 | 0 | 0 |
-| llama | 34 | 44 | 6 | 0 | 0 | 0 | 0 | 0 |
-| qwen3next_linear | 29 | 46 | 9 | 0 | 0 | 0 | 0 | 0 |
-| mamba2 | 26 | 40 | 18 | 0 | 0 | 0 | 0 | 0 |
-| qwen35_hybrid | 29 | 46 | 9 | 0 | 0 | 0 | 0 | 0 |
-| fla_deltanet | 29 | 44 | 11 | 0 | 0 | 0 | 0 | 0 |
-| fla_gdn | 29 | 44 | 11 | 0 | 0 | 0 | 0 | 0 |
-| fla_rwkv7 | 23 | 47 | 14 | 0 | 0 | 0 | 0 | 0 |
-| fla_transformer | 28 | 42 | 14 | 0 | 0 | 0 | 0 | 0 |
-| mistral | 34 | 44 | 6 | 0 | 0 | 0 | 0 | 0 |
-| qwen2 | 34 | 44 | 6 | 0 | 0 | 0 | 0 | 0 |
-| gpt2 | 22 | 39 | 23 | 0 | 0 | 0 | 0 | 0 |
-| phi3 | 29 | 42 | 8 | 5 | 0 | 0 | 0 | 0 |
-| olmo2 | 25 | 43 | 7 | 9 | 0 | 0 | 0 | 0 |
-| Qwen3-1.7B | 34 | 44 | 6 | 0 | 0 | 0 | 0 | 0 |
-| Gemma-2-2B-it | 30 | 44 | 6 | 4 | 0 | 0 | 0 | 0 |
-| Llama-3.2-1B | 29 | 44 | 6 | 0 | 0 | 0 | 0 | 5 |
-| Mamba2-1.3B | 26 | 40 | 18 | 0 | 0 | 0 | 0 | 0 |
-| Qwen3.5-0.8B | 27 | 46 | 11 | 0 | 0 | 0 | 0 | 0 |
-| DeltaNet-1.3B | 29 | 44 | 11 | 0 | 0 | 0 | 0 | 0 |
-| GDN-1.3B | 27 | 44 | 13 | 0 | 0 | 0 | 0 | 0 |
-| RWKV7-1.47B | 29 | 42 | 13 | 0 | 0 | 0 | 0 | 0 |
+| qwen3 | 35 | 44 | 6 | 0 | 0 | 0 | 0 | 0 |
+| gemma2 | 31 | 44 | 6 | 4 | 0 | 0 | 0 | 0 |
+| llama | 35 | 44 | 6 | 0 | 0 | 0 | 0 | 0 |
+| qwen3next_linear | 30 | 46 | 9 | 0 | 0 | 0 | 0 | 0 |
+| mamba2 | 27 | 40 | 18 | 0 | 0 | 0 | 0 | 0 |
+| qwen35_hybrid | 30 | 46 | 9 | 0 | 0 | 0 | 0 | 0 |
+| fla_deltanet | 29 | 44 | 11 | 0 | 0 | 0 | 0 | 1 |
+| fla_gdn | 29 | 44 | 11 | 0 | 0 | 0 | 0 | 1 |
+| fla_rwkv7 | 23 | 47 | 14 | 0 | 0 | 0 | 0 | 1 |
+| fla_transformer | 28 | 42 | 14 | 0 | 0 | 0 | 0 | 1 |
+| mistral | 35 | 44 | 6 | 0 | 0 | 0 | 0 | 0 |
+| qwen2 | 35 | 44 | 6 | 0 | 0 | 0 | 0 | 0 |
+| gpt2 | 23 | 39 | 23 | 0 | 0 | 0 | 0 | 0 |
+| phi3 | 30 | 42 | 8 | 5 | 0 | 0 | 0 | 0 |
+| olmo2 | 26 | 43 | 7 | 9 | 0 | 0 | 0 | 0 |
+| Qwen3-1.7B | 34 | 44 | 6 | 0 | 0 | 0 | 0 | 1 |
+| Gemma-2-2B-it | 30 | 44 | 6 | 4 | 0 | 0 | 0 | 1 |
+| Llama-3.2-1B | 29 | 44 | 6 | 0 | 0 | 0 | 0 | 6 |
+| Mamba2-1.3B | 26 | 40 | 18 | 0 | 0 | 0 | 0 | 1 |
+| Qwen3.5-0.8B | 27 | 46 | 11 | 0 | 0 | 0 | 0 | 1 |
+| DeltaNet-1.3B | 29 | 44 | 11 | 0 | 0 | 0 | 0 | 1 |
+| GDN-1.3B | 27 | 44 | 13 | 0 | 0 | 0 | 0 | 1 |
+| RWKV7-1.47B | 29 | 42 | 13 | 0 | 0 | 0 | 0 | 1 |
 
 ## What each identity check tests
 
@@ -298,15 +300,15 @@ An op is `ok` when this identity holds (`support.IDENT`). Ops without an entry h
 |---|---|---|
 | `atp` | AtP estimate at the shared prefix: 0 | max \|metric change\| = 0.00e+00 (max \|recovery\| 0.00e+00; patch where src == dst) |
 | `attn` | softmax layers: attention mass over all positions = 1 | attention mass over all positions - 1 (fp16 weights): 5.72e-05 |
-| `composition` | folded W_Q / W_K / W_V / W_O reproduce the model's q / k / v / (post-norm) o paths up to per-position RMS scalars (the scores are invariant to them) | folded W_Q/W_K/W_V/W_O vs the model's q/k/v/o paths (up to per-position RMS scalars): rel dev 3.0e-07 |
+| `composition` | folded W_Q / W_K / W_V / W_O reproduce the model's q / k / v / (post-norm) o paths up to per-position RMS scalars (the scores are invariant to them) | folded W_Q/W_K/W_V/W_O vs the model's q/k/v/o paths (up to per-position RMS scalars): rel dev 2.6e-07 |
 | `controls` | controls which=patch passes (src == dst identities, complete patch = source) | {"patch": true} |
 | `ctx_positions` | moves=[] gives the plain context's metric | moves=[] vs plain context: 0.00e+00 |
-| `das` | training path (hand-written decoder layers) = engine forward for no interchange, the full patch and the learned subspace | training path vs engine forward (no interchange / full patch / das subspace): max \|d metric\| 0.0e+00 |
+| `das` | training path (hand-written decoder layers) = engine forward for no interchange, the full patch and the learned subspace | training path vs engine forward (no interchange / full patch / das subspace): max \|d metric\| 9.5e-07 |
 | `dataset_eval` | one-item dataset mean = run metric | \|dataset mean (one item) - run metric\| = 0.00e+00 |
 | `diff_run` | zero-diff fine-tune (the model itself): per-layer residual change 0 | max per-layer rel change for a zero-diff fine-tune = 0.00e+00 |
 | `dir_cos` | cos(d, d) = 1 | cos(d, d) - 1 = -5.96e-08 |
 | `dir_project` | proj(p) - proj(q) on diffmeans(p, q) = its norm | proj(p) - proj(q) - \|\|diffmeans(p, q)\|\| = 1.49e-08 |
-| `dla` | sum of head + MLP contributions + embedding term (+ LayerNorm const) = logit difference (frozen final norm) | \|sum(contrib) + embed + const - actual\| = 6.46e-07 |
+| `dla` | sum of head + MLP contributions + embedding term (+ LayerNorm const) = logit difference (frozen final norm) | \|sum(contrib) + embed + const - actual\| = 6.00e-07 |
 | `edit_apply` | zero-delta (factor 1) edit: log-probs = base bit-exactly | max \|d logp\| = 0.00e+00 vs base (zero-delta edit) |
 | `edit_check_inert` | zero-delta session reported inert | zero-delta session: inert=True, max \|d logp\| = 0.0 |
 | `edit_export_lora` | LoRA reload + merge reproduces the edit (verify) | verify reproduced=True |
@@ -318,17 +320,18 @@ An op is `ok` when this identity holds (`support.IDENT`). Ops without an entry h
 | `edit_rollback` | bit-exact base after a 0.5-scale edit | bit_exact_base=True; max \|d logp\| = 0.00e+00 vs base (zero-delta edit) |
 | `generate` | same text as run(generate=3) | generate text == run(generate=3): '集体 García好吗' vs '集体 García好吗' |
 | `head_part_patch` | each part (pattern / value / query / key / output) at the shared prefix: change 0 | max \|metric change\| of every part patched where src == dst = 0.00e+00 |
-| `head_qk` | src / dst as the only tokens of a row (offset apart) at layer 0: logits = the model's own pre-softcap logits | logits vs the model's layer-0 logit on [src, .., dst] rows: rel err 1.1e-07 |
-| `head_sources` | softmax: sum A = 1, recomputed head output = captured, source weights = the model's eager attention; recurrent: sum_j a v = o_t and DLA sum = actual | sum A - 1 = 1.2e-07; head output recon rel err 9.0e-08; contrib 1.3e-07; weights vs the model's attention 1.5e-08 |
-| `head_stats` | implicit-attention reconstruction rel err | recon rel err 4.85e-07 |
+| `head_qk` | src / dst as the only tokens of a row (offset apart) at layer 0: logits = the model's own pre-softcap logits | logits vs the model's layer-0 logit on [src, .., dst] rows: rel err 4.8e-07 |
+| `head_sources` | softmax: sum A = 1, recomputed head output = captured, source weights = the model's eager attention; recurrent: sum_j a v = o_t and DLA sum = actual | sum A - 1 = -6.0e-08; head output recon rel err 1.3e-07; contrib 1.4e-07; weights vs the model's attention 6.0e-08 |
+| `head_stats` | implicit-attention reconstruction rel err | recon rel err 5.11e-07 |
 | `head_sweep` | every head patched at the shared prefix: recovery 0 | max \|metric change\| = 0.00e+00 (max \|recovery\| 0.00e+00; patch where src == dst) |
 | `kernel_sweep` | kernel q patched at the shared prefix: recovery 0 | max \|metric change\| = 0.00e+00 (max \|recovery\| 0.00e+00; patch where src == dst) |
 | `lens` | last-layer lens = the model's metric (lens rounds to 3 decimals: tol 1e-3) | last-layer lens logit diff vs run metric: 3.32e-04 |
 | `lens_fit` | tuned lens at its identity init (steps=0) = logit lens | tuned lens at identity init (steps=0) vs logit lens: 0.00e+00 |
+| `null_test` |  | patch where src == dst, loaded weights and 2 null draws: max \|metric change\| = 0.00e+00 |
 | `patch_sweep` | prefix patch: recovery 0; complete layer-0 residual patch: recovery 1 | prefix patch max \|metric change\| = 0.00e+00; full layer-0 patch: \|m - m_src\| = 0.00e+00 (rec 1.000000) |
 | `path_patch` | sender patched at the shared prefix: recovery 0 | max \|metric change\| = 0.00e+00 (max \|recovery\| 0.00e+00; patch where src == dst) |
 | `path_sweep` | senders at the shared prefix: recovery 0 | max \|metric change\| = 0.00e+00 (max \|recovery\| 0.00e+00; patch where src == dst) |
-| `qk_attrib` | recomputed scores = model scores; softmax of them = eager attention (verify=true); every key of the last token on the last layer: summed components = the model's own pre-softcap logit (read from its eager softmax / tanh input), mass = its attention weight, masked keys None | score recon rel err 0.0e+00; softmax(recomputed) vs eager 0.0e+00; vs model logits (pre-softcap): sum of components rel err 7.0e-07, mass 4. |
+| `qk_attrib` | recomputed scores = model scores; softmax of them = eager attention (verify=true); every key of the last token on the last layer: summed components = the model's own pre-softcap logit (read from its eager softmax / tanh input), mass = its attention weight, masked keys None | score recon rel err 0.0e+00; softmax(recomputed) vs eager 0.0e+00; vs model logits (pre-softcap): sum of components rel err 1.1e-06, mass 3. |
 | `run` | prefix self-patch (resid, layer 0, positions where p == q) leaves the metric unchanged | \|metric with prefix self-patch - clean\| = 0.00e+00 |
 | `state_attn` | implicit-attention reconstruction rel err |  |
 | `state_sweep` | removing an empty entry set: change 0 | removing an empty entry set: max \|change\| = 0.00e+00 |
@@ -376,7 +379,7 @@ dimension 256. The reference gradient matches a float64 computation to 2e-7 rela
 5. `composition`: composition is not available for fla_rwkv7 models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use path_patch with MLP / logits receivers.
 6. `composition`: composition is not available for fla_softmax models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use path_patch with MLP / logits receivers.
 7. `composition`: composition is not available for hf_softmax models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use path_patch with MLP / logits receivers.
-8. `composition`: composition is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama and Gemma-2 
+8. `composition`: composition is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama, Gemma-2, Mi
 9. `conv_sweep`: conv_tap is not available for hf_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use kernel ivs.
 10. `conv_sweep`: conv_tap is not available for hf_mamba2 layer 0 (ssd): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use kernel ivs.
 11. `conv_sweep`: conv_tap on RWKV-7: arg 'k' with tap -1 (the token shift's previous-token part) only
@@ -399,7 +402,7 @@ dimension 256. The reference gradient matches a float64 computation to 2e-7 rela
 28. `das`: das is not available for fla_rwkv7 models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use probe_train / dir_diffmeans with patch_sweep (residual-level).
 29. `das`: das is not available for fla_softmax models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use probe_train / dir_diffmeans with patch_sweep (residual-level).
 30. `das`: das is not available for hf_softmax models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use probe_train / dir_diffmeans with patch_sweep (residual-level).
-31. `das`: das is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama and Gemma-2 decoder 
+31. `das`: das is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama, Gemma-2, Mistral an
 32. `dla`: dla assumes head/MLP outputs add straight into the residual; this model normalises them first (Gemma-2 post-attention / post-feedforward norms), so per-head DLA is not additive. Use ablate_sweep or head_sweep instead
 33. `dla`: dla is not available for hf_softmax models: the residual stream starts from the token embedding plus learned position embeddings, which the decomposition does not count. Use head_sweep / patch_sweep / dla.
 34. `edit_export_lora`: edit_export_lora is not available for hf_linear models: this export / edit-as-intervention path is written for HF softmax decoder layers. Use edit_export (full weights).
@@ -432,9 +435,9 @@ dimension 256. The reference gradient matches a float64 computation to 2e-7 rela
 61. `head_qk`: head_qk is not available for fla_rwkv7 models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use dla and head_sweep.
 62. `head_qk`: head_qk is not available for fla_softmax models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use dla and head_sweep.
 63. `head_qk`: head_qk is not available for hf_softmax models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use dla and head_sweep.
-64. `head_qk`: head_qk is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama and Gemma-2 deco
+64. `head_qk`: head_qk is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama, Gemma-2, Mistra
 65. `head_sources`: head_sources is not available for hf_softmax models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use dla and head_sweep (per-head output).
-66. `head_sources`: head_sources is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama and Gemma-2
+66. `head_sources`: head_sources is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama, Gemma-2, M
 67. `head_stats`: head_stats is not available for hf_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use head_sweep / patch_sweep / dla.
 68. `kernel_sweep`: kernel_sweep is not available for hf_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use head_sweep / patch_sweep.
 69. `mlp_cov`: mlp site is not available for hf_mamba2 layer 0 (ssd): the layer has no MLP. Use the attn or resid site.
@@ -457,7 +460,7 @@ dimension 256. The reference gradient matches a float64 computation to 2e-7 rela
 86. `qk_attrib`: qk_attrib is not available for fla_rwkv7 models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use dla and head_sweep.
 87. `qk_attrib`: qk_attrib is not available for fla_softmax models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use dla and head_sweep.
 88. `qk_attrib`: qk_attrib is not available for hf_softmax models: it needs the HF attention interface (attention probabilities, q/k scores) of a softmax layer. Use dla and head_sweep.
-89. `qk_attrib`: qk_attrib is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama and Gemma-2 de
+89. `qk_attrib`: qk_attrib is not available for hf_softmax models: it re-implements the attention block by hand (q/k norms, score scale, logit softcap, sliding window, sandwich norms) and is only validated for Qwen3, Llama, Gemma-2, Mist
 90. `state_attn`: state_attn is not available for hf_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use attn / head_sources (softmax) or head_sweep.
 91. `state_attn`: state_attn is not available for fla_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use attn / head_sources (softmax) or head_sweep.
 92. `state_sweep`: state iv is not available for hf_softmax layer 0 (softmax): only delta-rule / DPLR layers have a recurrence kernel with q / k / v / beta / o arguments. Use kernel ivs or patch_sweep.

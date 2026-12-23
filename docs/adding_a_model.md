@@ -29,7 +29,7 @@ The report puts every op in one group.
 | `failed` | the op crashed, failed its identity check, or left state on the model | do not use it; open an issue with the `detail` entry |
 | `not_checked` | the op was skipped in this run | see the reason |
 
-Quick mode skips `composition`, `edit_from_model`, `diff_run`, `edit_export_lora` and `mlp_cov`. These five are slow, or
+Quick mode skips `composition`, `edit_from_model`, `diff_run`, `edit_export_lora`, `mlp_cov` and `null_test`. These six are slow, or
 load a second copy of the model. `interpctl check full=true` (or `serve --check=full`) runs them too. A full run on
 Qwen3-1.7B takes about two and a half minutes on an A100 in fp32, and `composition` accounts for most of it. The `trace` op
 is checked only on a server started with `--allow-trace`.

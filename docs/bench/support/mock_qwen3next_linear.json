@@ -128,7 +128,7 @@
   },
   "dla": {
    "status": "ok",
-   "identity": "|sum(contrib) + embed + const - actual| = 2.82e-07",
+   "identity": "|sum(contrib) + embed + const - actual| = 2.92e-07",
    "identity_ok": true
   },
   "edit_apply": {
@@ -212,12 +212,12 @@
   },
   "head_sources": {
    "status": "ok",
-   "identity": "recon rel err 2.9e-07; |dla sum - actual| 1.4e-09",
+   "identity": "recon rel err 1.8e-07; |dla sum - actual| 1.4e-09",
    "identity_ok": true
   },
   "head_stats": {
    "status": "ok",
-   "identity": "recon rel err 4.85e-07",
+   "identity": "recon rel err 5.11e-07",
    "identity_ok": true
   },
   "head_sweep": {
@@ -263,6 +263,11 @@
   },
   "note": {
    "status": "ran"
+  },
+  "null_test": {
+   "status": "ok",
+   "identity": "patch where src == dst, loaded weights and 2 null draws: max |metric change| = 0.00e+00",
+   "identity_ok": true
   },
   "patch_sweep": {
    "status": "ok",

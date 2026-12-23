@@ -124,5 +124,5 @@ class LmEditOps:
             WU = self.W_U.float().cpu()
             return (WU[:, ids] if WU.shape[0] == self.d else WU[ids].T).mean(1)
         v = rows(tokens) - (rows(minus) if minus else 0.0)
-        self.dirs[name] = {"vec": v, "how": f"unembed {tokens} - {minus}", "norm": float(v.norm())}
+        self.dirs[name] = {"vec": v, "how": f"unembed {tokens} - {minus}", "unembed": True, "norm": float(v.norm())}
         return {"name": name, "norm": float(v.norm()), "dim": int(v.numel())}
