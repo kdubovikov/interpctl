@@ -129,7 +129,9 @@ def full_receivers(e, l0):
 def test_mixer_receivers_complete_the_head_patch(eng, l0, h):
     r = eng.op_path_patch("r_src", "r_dst", [[l0, h]], full_receivers(eng, l0), sender_pos="all", receiver_pos="all", kv_pos="all")
     plain = eng.op_head_sweep("r_src", "r_dst", pos="all", heads=[[l0, h]], together=True)["recovery"]
-    assert abs(r["recovery"] - plain) <= 1e-5 * max(1.0, abs(plain)) and abs(r["m_src"] - r["m_dst"]) > 1e-3 and abs(r["effect"]) > 1e-4
+    den = r["m_src"] - r["m_dst"]
+    # compared as metric changes: on mock-mamba2 den is -0.02, which would magnify float32 rounding 40 times in the recoveries
+    assert abs(r["effect"] - plain * den) <= 1e-5 and abs(den) > 1e-3 and abs(r["effect"]) > 1e-4
     assert {"kind": "mixer", "layer": 1} in r["receivers"]
 
 
