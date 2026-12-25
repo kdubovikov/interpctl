@@ -272,6 +272,10 @@ Real-checkpoint support results: `python scripts/support_real.py --out DIR MODEL
 
 See `CONTRIBUTING.md`.
 
+## Acknowledgements
+
+This project was developed during research collaboration between MBZUAI and Inception42.
+
 ## Citation
 
 See `CITATION.cff`.
